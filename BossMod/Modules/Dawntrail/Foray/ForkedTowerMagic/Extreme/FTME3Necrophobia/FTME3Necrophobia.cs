@@ -1,7 +1,7 @@
-﻿namespace BossMod.Dawntrail.Foray.ForkedTowerMagic.Extreme.FTME3Necrophobia;
+namespace BossMod.Dawntrail.Foray.ForkedTowerMagic.Extreme.FTME3Necrophobia;
 
 // does it always have 2 instances of each damage eventcast? or is it only when there are 24+ players in tower?
-sealed class HailOfHellflares(BossModule module) : Components.RaidwideCast(module, (uint)AID.HailOfHellflares, "Raidwide x5");
+sealed class HailOfHellflares(BossModule module) : Components.RaidwideCast(module, (uint)AID.HailOfHellflares, "全屏伤害 ×5");
 sealed class FireIII(BossModule module) : Components.SimpleAOEGroups(module, [(uint)AID.AncientFire1, (uint)AID.AncientFire2, (uint)AID.SeveredFire], 18f);
 sealed class BlizzardIII(BossModule module) : Components.SimpleAOEGroups(module, [(uint)AID.AncientBlizzard1, (uint)AID.AncientBlizzard2, (uint)AID.SeveredBlizzard], new AOEShapeCross(45f, 7.5f));
 sealed class ThunderIII(BossModule module) : Components.SimpleAOEGroups(module, [(uint)AID.AncientThunder1, (uint)AID.AncientThunder2, (uint)AID.SeveredThunder], new AOEShapeCone(60f, 22.5f.Degrees()));

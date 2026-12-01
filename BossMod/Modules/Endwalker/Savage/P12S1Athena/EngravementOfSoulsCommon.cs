@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P12S1Athena;
+namespace BossMod.Endwalker.Savage.P12S1Athena;
 
 sealed class EngravementOfSoulsTethers(BossModule module) : Components.GenericBaitAway(module)
 {
@@ -19,7 +19,7 @@ sealed class EngravementOfSoulsTethers(BossModule module) : Components.GenericBa
     {
         base.AddHints(slot, actor, hints);
         if (States[slot].TooClose)
-            hints.Add("Stretch the tether!");
+            hints.Add("拉长连线！");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.VariantCriterion.C03AAI.C031Ketuduke;
+namespace BossMod.Endwalker.VariantCriterion.C03AAI.C031Ketuduke;
 
 abstract class C031KetudukeStates : StateMachineBuilder
 {
@@ -77,7 +77,7 @@ abstract class C031KetudukeStates : StateMachineBuilder
         Cast(id + 0x20u, AID.BlowingBubbles, 3.1f, 4.2f)
             .ActivateOnEnter<BlowingBubbles>();
         Cast(id + 0x30u, AID.Hydrobomb, 5.0f, 2.2f);
-        ComponentCondition<Hydrobomb>(id + 0x40u, 1.1f, static comp => comp.Casters.Count > 0, "Puddles bait")
+        ComponentCondition<Hydrobomb>(id + 0x40u, 1.1f, static comp => comp.Casters.Count > 0, "引导地面范围攻击")
             .ActivateOnEnter<NHydrobomb>(!_savage)
             .ActivateOnEnter<SHydrobomb>(_savage)
             .SetHint(StateMachine.StateHint.PositioningStart);

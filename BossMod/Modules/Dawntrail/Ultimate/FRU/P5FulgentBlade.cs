@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Ultimate.FRU;
+namespace BossMod.Dawntrail.Ultimate.FRU;
 
 sealed class P5FulgentBlade : Components.Exaflare
 {
@@ -89,7 +89,7 @@ sealed class P5FulgentBlade : Components.Exaflare
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}");
         }
     }
 

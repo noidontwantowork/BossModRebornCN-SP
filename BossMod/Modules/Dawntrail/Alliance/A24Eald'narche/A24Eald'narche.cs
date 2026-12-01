@@ -7,7 +7,7 @@ sealed class CronosSlingDonut(BossModule module) : Components.SimpleAOEs(module,
 sealed class EmpyrealVortexOmegaJavelin(BossModule module) : Components.SimpleAOEGroups(module, [(uint)AID.EmpyrealVortexAOE, (uint)AID.OmegaJavelinAOE], 6f);
 sealed class TornadoFlareBurst(BossModule module) : Components.SimpleAOEGroups(module, [(uint)AID.TornadoAOE, (uint)AID.FlareCircle, (uint)AID.Burst], 5f);
 sealed class EmpyrealVortexSpread(BossModule module) : Components.SpreadFromCastTargets(module, (uint)AID.EmpyrealVortexSpread, 5f);
-sealed class EmpyrealVortexRW(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.EmpyrealVortexVisual1, (uint)AID.EmpyrealVortexRW, 1d, "Raidwide x5")
+sealed class EmpyrealVortexRW(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.EmpyrealVortexVisual1, (uint)AID.EmpyrealVortexRW, 1d, "全屏伤害 ×5")
 {
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {

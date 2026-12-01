@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P12S2PallasAthena;
+namespace BossMod.Endwalker.Savage.P12S2PallasAthena;
 
 // TODO: allow invulning instead
 // TODO: not sure at what point target is snapshotted - assume first hit is on primary target when cast starts, second on current main target?..
@@ -11,15 +11,15 @@ sealed class PalladianGrasp(BossModule module) : Components.CastCounter(module, 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Module.PrimaryActor.TargetID == _firstPrimaryTarget && actor.Role == Role.Tank)
-            hints.Add(actor.InstanceID != _firstPrimaryTarget ? "Taunt!" : "Pass aggro!");
+            hints.Add(actor.InstanceID != _firstPrimaryTarget ? "Taunt!" : "转移仇恨！");
 
         var target = Target();
         if (target != null)
         {
             if (actor.InstanceID == target.InstanceID)
             {
-                if (Raid.WithoutSlot(false, true, true).Exclude(actor).InShape(_shape, Origin(target), default).Count != 0)
-                    hints.Add("Bait away from raid!");
+                if (Raid.WithoutSlot(false, true, true).AnyInShape(_shape, Origin(target), default, actor))
+                    hints.Add("远离队友引导！");
             }
             else
             {

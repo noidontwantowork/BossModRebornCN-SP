@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Alliance.A34Eulogia;
+namespace BossMod.Endwalker.Alliance.A34Eulogia;
 
 sealed class AsAboveSoBelow(BossModule module) : Components.Exaflare(module, 6f)
 {
@@ -50,7 +50,7 @@ sealed class AsAboveSoBelow(BossModule module) : Components.Exaflare(module, 6f)
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}, {pos} / {dir}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}, {pos} / {dir}");
         }
     }
 }

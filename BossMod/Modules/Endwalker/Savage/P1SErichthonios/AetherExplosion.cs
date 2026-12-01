@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P1SErichthonios;
+namespace BossMod.Endwalker.Savage.P1SErichthonios;
 
 // state related to aether explosion mechanics, done as part of aetherflails, aetherchain and shackles of time abilities
 sealed class AetherExplosion(BossModule module) : BossComponent(module)
@@ -63,7 +63,7 @@ sealed class AetherExplosion(BossModule module) : BossComponent(module)
                     _ => Cell.None
                 };
                 if (_explodingCells == Cell.None)
-                    ReportError($"Unexpected aether explosion param {status.Extra:X2}");
+                    ReportError($"意外的以太爆炸参数：{status.Extra:X2}");
                 if (_memberWithSOT != null)
                 {
                     ReportError("Unexpected forced explosion while SOT is active");

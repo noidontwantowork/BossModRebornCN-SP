@@ -48,7 +48,7 @@ public enum SID : uint
     RoundelTimer = 2193 // none->RadiantRoundel, extra=0x36A
 }
 
-sealed class Shockwave(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.ShockwaveVisual1, (uint)AID.Shockwave, 0.8f, "Raidwide x3");
+sealed class Shockwave(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.ShockwaveVisual1, (uint)AID.Shockwave, 0.8f, "全屏伤害 ×3");
 sealed class FearsomeGlint(BossModule module) : Components.SimpleAOEs(module, (uint)AID.FearsomeGlint, new AOEShapeCone(60f, 45f.Degrees()));
 sealed class FallingRock(BossModule module) : Components.SimpleAOEs(module, (uint)AID.FallingRock, 10f);
 sealed class Decompress(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Decompress, 12f);
@@ -129,5 +129,5 @@ public sealed class CE114OnTheHunt(WorldState ws, Actor primary) : BossModule(ws
 {
     public static readonly WPos ArenaCenter = new(636f, -54f);
 
-    protected override bool CheckPull() => base.CheckPull() && Raid.Player()!.Position.InCircle(Arena.Center, 30f);
+    protected override bool CheckPull() => base.CheckPull() && Raid.Player() is Actor player && player.Position.InCircle(Arena.Center, 30f);
 }

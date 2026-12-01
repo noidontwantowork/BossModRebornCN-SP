@@ -91,7 +91,7 @@ public class TankbusterTether(BossModule module, uint aid, uint tetherID, AOESha
                     var enemyPos = t.Enemy.Position;
                     if (Shape.Check(playerPos, centerAtTarget ? playerPos : enemyPos, centerAtTarget ? default : Angle.FromDirection(playerPos - enemyPos)))
                     {
-                        hints.Add("GTFO from raid!");
+                        hints.Add("远离队友！");
                         return;
                     }
                 }
@@ -365,7 +365,7 @@ public class InterceptTetherAOE(BossModule module, uint aid, uint tetherID, floa
 
             if (p.Position.InCircle(actor.Position, Radius))
             {
-                hints.Add("GTFO from raid!");
+                hints.Add("远离队友！");
                 break;
             }
         }
@@ -626,7 +626,7 @@ public class StretchTetherDuo(BossModule module, float minimumDistance, double a
     public readonly List<(Actor, uint)> TetherOnActor = [];
     public readonly List<(Actor, DateTime)> ActivationDelayOnActor = [];
     public readonly double ActivationDelay = activationDelay;
-    public const string HintGood = "Tether is stretched!";
+    public const string HintGood = "连线已拉长！";
     public const string HintBad = "Stretch tether further!";
     public const string HintKnockbackImmmunityGood = "Immune against tether mechanic!";
     public const string HintKnockbackImmmunityBad = "Tether can be ignored with knockback immunity!";
@@ -1004,7 +1004,7 @@ public class InterceptTetherStatus(BossModule module, uint aid, uint tetherID, u
 
             if (p.Position.InCircle(actor.Position, Radius))
             {
-                hints.Add("GTFO from raid!");
+                hints.Add("远离队友！");
                 break;
             }
         }

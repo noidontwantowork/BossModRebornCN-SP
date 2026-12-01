@@ -73,6 +73,6 @@ sealed class CurtainCall(BossModule module) : BossComponent(module)
         //return player.Name;
         var status = player.FindStatus((uint)SID.Thornpricked);
         var remaining = status != null ? (status.Value.ExpireAt - WorldState.CurrentTime).TotalSeconds : 0;
-        return $"{player.Name} ({remaining:f1}s)";
+        return $"{player.Name} ({remaining:f1}秒）";
     }
 }

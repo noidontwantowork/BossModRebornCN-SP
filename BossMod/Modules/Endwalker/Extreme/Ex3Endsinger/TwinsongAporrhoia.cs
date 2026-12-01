@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Extreme.Ex3Endsigner;
+namespace BossMod.Endwalker.Extreme.Ex3Endsigner;
 
 sealed class TwinsongAporrhoia(BossModule module) : BossComponent(module)
 {
@@ -39,7 +39,7 @@ sealed class TwinsongAporrhoia(BossModule module) : BossComponent(module)
         }
 
         if (inAOE)
-            hints.Add("GTFO from aoe!");
+            hints.Add("躲开范围攻击！");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

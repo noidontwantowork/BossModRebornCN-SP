@@ -6,28 +6,33 @@ namespace BossMod.RebornUI;
 public sealed class InterfaceConfig : ConfigNode, IM3Settings
 {
     [SectionStart("主题")]
-    [PropertyDisplay("强调色", tooltip: "BossMod Reborn 窗口的所有颜色均由此颜色生成。灰色或黑色会回退为默认颜色。")]
+    [PropertyDisplay("Accent color", tooltip: "The whole color scheme is built from this one color. Pick a preset, or the last swatch for your own color.")]
     public Color AccentColor = Color.FromRGBA(0x5BA7B7FF);
 
-    [SectionStart("尺寸")]
-    [PropertyDisplay("文字大小", tooltip: "在 Dalamud 字号基础上缩放主题窗口的文字。")]
-    [PropertySlider(0.5f, 3f)]
+    [PropertyDisplay("Text size", tooltip: "Scales the text, on top of Dalamud's own font size.")]
+    [PropertySlider(0.75f, 2f)]
     public float TextScale = 1f;
 
-    [PropertyDisplay("控件大小", tooltip: "缩放按钮、开关、输入框等控件。")]
-    [PropertySlider(0.5f, 2.5f)]
+    [PropertyDisplay("Control size", tooltip: "Scales buttons, switches, fields and the other controls.")]
+    [PropertySlider(0.75f, 2f)]
     public float ElementScale = 1f;
 
-    [PropertyDisplay("间距", tooltip: "缩放控件周围及控件之间的间距，不改变控件大小。")]
-    [PropertySlider(0f, 3f)]
+    [PropertyDisplay("Spacing", tooltip: "Scales the space around and between things, without resizing them.")]
+    [PropertySlider(0.5f, 2f)]
     public float PaddingScale = 1f;
 
-    [PropertyDisplay("动画时长", tooltip: "调整主题窗口的动画时长，设为 0 可关闭动画。")]
-    [PropertySlider(0f, 3f)]
+    [PropertyDisplay("Animation length", tooltip: "How long animations take, such as folding a window or opening a card. 0% turns them off.")]
+    [PropertySlider(0f, 2f)]
     public float MotionScale = 1f;
 
-    [PropertyDisplay("紧凑设置窗口", tooltip: "缩小设置窗口的间距，以显示更多内容。")]
+    [PropertyDisplay("Compact layout", tooltip: "Tighter padding and shorter rows, so more fits on screen.")]
     public bool CompactSettings = false;
+
+    [PropertyDisplay("Inline descriptions", tooltip: "Show each setting's description under its name. Turn it off to show descriptions on hover instead.")]
+    public bool InlineDescriptions = true;
+
+    [PropertyDisplay("Icons-only sidebar", tooltip: "Turn the sidebar into a narrow strip of icons. Hover an icon to see its name.")]
+    public bool IconSidebar = false;
 
     Vector4 IM3Settings.UiAccentColor
     {
@@ -58,4 +63,12 @@ public sealed class InterfaceConfig : ConfigNode, IM3Settings
         get => MotionScale;
         set => MotionScale = value;
     }
+
+    bool IM3Settings.UiIconSidebar
+    {
+        get => IconSidebar;
+        set => IconSidebar = value;
+    }
+
+    bool IM3Settings.UiDescriptionTooltips => !InlineDescriptions;
 }

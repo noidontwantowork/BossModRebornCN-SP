@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Extreme.Ex6Golbez;
+namespace BossMod.Endwalker.Extreme.Ex6Golbez;
 
 sealed class Ex6GolbezStates : StateMachineBuilder
 {
@@ -63,9 +63,9 @@ sealed class Ex6GolbezStates : StateMachineBuilder
     private void LingeringSparkEnd(uint id, float delay)
     {
         CastEnd(id, delay);
-        ComponentCondition<LingeringSpark>(id + 1u, 1.2f, static comp => comp.Casters.Count > 0, "Puddles bait")
+        ComponentCondition<LingeringSpark>(id + 1u, 1.2f, static comp => comp.Casters.Count > 0, "引导地面范围攻击")
             .ActivateOnEnter<LingeringSpark>();
-        ComponentCondition<LingeringSpark>(id + 2u, 3f, static comp => comp.NumCasts > 0, "Puddles resolve")
+        ComponentCondition<LingeringSpark>(id + 2u, 3f, static comp => comp.NumCasts > 0, "地面范围攻击结算")
             .DeactivateOnExit<LingeringSpark>();
     }
 
@@ -186,7 +186,7 @@ sealed class Ex6GolbezStates : StateMachineBuilder
     {
         Cast(id, AID.AzdajasShadowEnrage, delay, 5f);
         Cast(id + 0x10u, AID.BlackFangEnrage, 5.1f, 4);
-        ComponentCondition<BlackFang>(id + 0x20u, 3.8f, static comp => comp.NumCasts > 0, "Raidwide x5")
+        ComponentCondition<BlackFang>(id + 0x20u, 3.8f, static comp => comp.NumCasts > 0, "全屏伤害 ×5")
             .ActivateOnEnter<BlackFang>()
             .SetHint(StateMachine.StateHint.Raidwide);
         ComponentCondition<BlackFang>(id + 0x30u, 3.1f, static comp => comp.NumCasts >= 6, "Enrage");
@@ -251,7 +251,7 @@ sealed class Ex6GolbezStates : StateMachineBuilder
     private void VoidStardustAbyssalQuasarStart(uint id, float delay)
     {
         Cast(id, AID.VoidStardust, delay, 3f);
-        ComponentCondition<VoidStardust>(id + 0x10u, 6.3f, static comp => comp.NumCasts > 0, "Exaflares start")
+        ComponentCondition<VoidStardust>(id + 0x10u, 6.3f, static comp => comp.NumCasts > 0, "连续扩散范围开始")
             .ActivateOnEnter<VoidStardust>()
             .ActivateOnEnter<AbyssalQuasar>(); // casts start ~4.3s after boss cast end
         ComponentCondition<VoidStardust>(id + 0x20u, 2.9f, static comp => comp.NumCasts >= 16, "Exaflares end")

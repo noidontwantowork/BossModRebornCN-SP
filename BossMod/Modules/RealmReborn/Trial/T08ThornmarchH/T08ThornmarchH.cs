@@ -1,4 +1,4 @@
-﻿namespace BossMod.RealmReborn.Trial.T08ThornmarchH;
+namespace BossMod.RealmReborn.Trial.T08ThornmarchH;
 
 public enum OID : uint
 {
@@ -100,7 +100,7 @@ class T08ThornmarchHStates : StateMachineBuilder
 {
     public T08ThornmarchHStates(BossModule module) : base(module)
     {
-        SimplePhase(0, id => { SimpleState(id, 10000, "Enrage"); }, "Single phase")
+        SimplePhase(0, id => { SimpleState(id, 10000, "Enrage"); }, "单阶段")
             .ActivateOnEnter<SpinningMogshield>()
             .ActivateOnEnter<ThousandKuponzeSwipe>()
             .ActivateOnEnter<MograinOfDeath>()

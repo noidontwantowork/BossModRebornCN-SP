@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Extreme.Ex5Rubicante;
+namespace BossMod.Endwalker.Extreme.Ex5Rubicante;
 
 sealed class Ex5RubicanteStates : StateMachineBuilder
 {
@@ -99,12 +99,12 @@ sealed class Ex5RubicanteStates : StateMachineBuilder
     private void Flamesent(uint id, float delay)
     {
         Targetable(id, false, delay, "Boss disappear");
-        ComponentCondition<Flamesent>(id + 0x10u, 4.9f, static comp => comp.ActiveActorsCount != 0, "Adds appear")
+        ComponentCondition<Flamesent>(id + 0x10u, 4.9f, static comp => comp.ActiveActorsCount != 0, "小怪出现")
             .ActivateOnEnter<Flamesent>()
             .SetHint(StateMachine.StateHint.DowntimeEnd);
         // TODO: consider adding more states here, mechanics are well timed it seems...
         // note: there is no exit transition, we either wipe (?) or transition to next phase
-        SimpleState(id + 0x1000u, 60f, "Adds enrage")
+        SimpleState(id + 0x1000u, 60f, "小怪狂暴")
             .ActivateOnEnter<GhastlyTorch>()
             .ActivateOnEnter<ShatteringHeatAdd>()
             .ActivateOnEnter<GhastlyWind>()

@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Savage.M01SBlackCat;
+namespace BossMod.Dawntrail.Savage.M01SBlackCat;
 
 sealed class M01SBlackCatStates : StateMachineBuilder
 {
@@ -79,8 +79,8 @@ sealed class M01SBlackCatStates : StateMachineBuilder
         CastMulti(id + 0x10u, [AID.OneTwoPawBossRL, AID.OneTwoPawBossLR], 2, 5)
             .ActivateOnEnter<OneTwoPawBoss>()
             .ActivateOnEnter<OneTwoPawShade>();
-        ComponentCondition<OneTwoPawBoss>(id + 0x20u, 1f, static comp => comp.NumCasts > 0, "Cleave 1");
-        ComponentCondition<OneTwoPawBoss>(id + 0x21u, 3f, static comp => comp.NumCasts > 1, "Cleave 2")
+        ComponentCondition<OneTwoPawBoss>(id + 0x20u, 1f, static comp => comp.NumCasts > 0, "顺劈 1");
+        ComponentCondition<OneTwoPawBoss>(id + 0x21u, 3f, static comp => comp.NumCasts > 1, "顺劈 2")
             .DeactivateOnExit<OneTwoPawBoss>();
         Cast(id + 0x30u, AID.Soulshade, 1.1f, 3f);
         Cast(id + 0x40u, AID.NineLives, 11.4f, 3f);
@@ -120,8 +120,8 @@ sealed class M01SBlackCatStates : StateMachineBuilder
         Cast(id, AID.NineLives, delay, 3f);
         CastMulti(id + 0x10u, [AID.LeapingOneTwoPawBossLRL, AID.LeapingOneTwoPawBossLLR, AID.LeapingOneTwoPawBossRRL, AID.LeapingOneTwoPawBossRLR], 2.1f, 5)
             .ActivateOnEnter<LeapingOneTwoPaw>();
-        ComponentCondition<LeapingOneTwoPaw>(id + 0x20u, 1.8f, static comp => comp.NumCasts > 0, "Cleave 1");
-        ComponentCondition<LeapingOneTwoPaw>(id + 0x21u, 2f, static comp => comp.NumCasts > 1, "Cleave 2");
+        ComponentCondition<LeapingOneTwoPaw>(id + 0x20u, 1.8f, static comp => comp.NumCasts > 0, "顺劈 1");
+        ComponentCondition<LeapingOneTwoPaw>(id + 0x21u, 2f, static comp => comp.NumCasts > 1, "顺劈 2");
         Cast(id + 0x30u, AID.Soulshade, 2.2f, 3);
         Cast(id + 0x40u, AID.NineLives, 2.1f, 3);
 
@@ -153,7 +153,7 @@ sealed class M01SBlackCatStates : StateMachineBuilder
         Cast(id + 0x10u, AID.TempestuousTear, 10.3f, 5f);
         ComponentCondition<LeapingOneTwoPaw>(id + 0x20u, 0.8f, static comp => comp.NumCasts > 2, "Cleave 1 + Line stacks")
             .DeactivateOnExit<TempestuousTear>(); // resolves at the same time
-        ComponentCondition<LeapingOneTwoPaw>(id + 0x30u, 2.0f, static comp => comp.NumCasts > 3, "Cleave 2")
+        ComponentCondition<LeapingOneTwoPaw>(id + 0x30u, 2.0f, static comp => comp.NumCasts > 3, "顺劈 2")
             .DeactivateOnExit<LeapingOneTwoPaw>();
     }
 
@@ -292,9 +292,9 @@ sealed class M01SBlackCatStates : StateMachineBuilder
         ComponentCondition<PredaceousPounce>(id + 0x20u, 13.5f, static comp => comp.NumCasts > 0, "Jumps start"); // 12 aoes happen every ~0.5s
         CastMulti(id + 0x30u, [AID.OneTwoPawBossRL, AID.OneTwoPawBossLR], 0.2f, 5)
             .ActivateOnEnter<OneTwoPawBoss>();
-        ComponentCondition<OneTwoPawBoss>(id + 0x40u, 1, static comp => comp.NumCasts > 0, "Cleave 1")
+        ComponentCondition<OneTwoPawBoss>(id + 0x40u, 1, static comp => comp.NumCasts > 0, "顺劈 1")
             .DeactivateOnExit<PredaceousPounce>(); // resolves right before first cleave
-        ComponentCondition<OneTwoPawBoss>(id + 0x41u, 3, static comp => comp.NumCasts > 1, "Cleave 2")
+        ComponentCondition<OneTwoPawBoss>(id + 0x41u, 3, static comp => comp.NumCasts > 1, "顺劈 2")
             .DeactivateOnExit<OneTwoPawBoss>();
     }
 }

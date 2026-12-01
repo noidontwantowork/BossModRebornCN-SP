@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.VariantCriterion.C03AAI.C032Lala;
+namespace BossMod.Endwalker.VariantCriterion.C03AAI.C032Lala;
 
 sealed class Analysis(BossModule module) : BossComponent(module)
 {
@@ -125,7 +125,7 @@ sealed class TargetedLight(BossModule module) : Components.GenericGaze(module)
     {
         if (_rotation[slot] != default)
         {
-            hints.Add($"Rotation: {(_rotation[slot].Rad < 0 ? "CW" : "CCW")}", false);
+            hints.Add($"旋转方向：{(_rotation[slot].Rad < 0 ? "CW" : "CCW")}", false);
         }
         base.AddHints(slot, actor, hints);
     }

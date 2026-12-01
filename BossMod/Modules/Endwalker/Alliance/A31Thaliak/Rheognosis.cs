@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Alliance.A31Thaliak;
+namespace BossMod.Endwalker.Alliance.A31Thaliak;
 
 sealed class RheognosisKnockback(BossModule module) : Components.GenericKnockback(module)
 {
@@ -59,7 +59,7 @@ sealed class RheognosisCrash : Components.Exaflare
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}");
         }
     }
 }

@@ -18,6 +18,7 @@ sealed class A13ArkAngelsStates : StateMachineBuilder
             .ActivateOnEnter<LightsChain>()
             .ActivateOnEnter<Meteor>()
             .ActivateOnEnter<Utsusemi>()
+            .ActivateOnEnter<MijinGakure>()
             .ActivateOnEnter<HavokSpiral>()
             .ActivateOnEnter<SpiralFinish>()
             .ActivateOnEnter<Dragonfall>()
@@ -222,14 +223,14 @@ sealed class A13ArkAngelsStates : StateMachineBuilder
     private void CriticalReaver(uint id, float delay)
     {
         ActorCast(id, _module.BossHM, AID.MightyStrikesBoss, delay, 5f, true);
-        ComponentCondition<CriticalReaverRaidwide>(id + 0x10u, 2.1f, static comp => comp.NumCasts >= 1, "Raidwide 1")
+        ComponentCondition<CriticalReaverRaidwide>(id + 0x10u, 2.1f, static comp => comp.NumCasts >= 1, "全屏伤害 1")
             .ActivateOnEnter<CriticalReaverRaidwide>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<CriticalReaverRaidwide>(id + 0x11u, 2.1f, static comp => comp.NumCasts >= 2, "Raidwide 2")
+        ComponentCondition<CriticalReaverRaidwide>(id + 0x11u, 2.1f, static comp => comp.NumCasts >= 2, "全屏伤害 2")
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<CriticalReaverRaidwide>(id + 0x12u, 2.1f, static comp => comp.NumCasts >= 3, "Raidwide 3")
+        ComponentCondition<CriticalReaverRaidwide>(id + 0x12u, 2.1f, static comp => comp.NumCasts >= 3, "全屏伤害 3")
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<CriticalReaverRaidwide>(id + 0x13u, 2.1f, static comp => comp.NumCasts >= 4, "Raidwide 4")
+        ComponentCondition<CriticalReaverRaidwide>(id + 0x13u, 2.1f, static comp => comp.NumCasts >= 4, "全屏伤害 4")
             .DeactivateOnExit<CriticalReaverRaidwide>()
             .SetHint(StateMachine.StateHint.Raidwide);
         ActorCast(id + 0x20u, _module.BossHM, AID.CriticalReaverEnrage, 2.1f, 10f, true, "Interrupt", true)

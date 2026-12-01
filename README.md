@@ -1,17 +1,17 @@
 # BossModReborn 合并版（国服本地化 + 斗兽奇弈 + 博兹雅）
 
-上游项目：[FFXIV-CombatReborn/BossmodReborn](https://github.com/FFXIV-CombatReborn/BossmodReborn) —— 本版本在其 **7.5.8.6** 源码基线之上构建，再合并国服本地化、斗兽奇弈支持与博兹雅增强。上游的一切功劳归 The Combat Reborn Team 及其贡献者。
+上游项目：[FFXIV-CombatReborn/BossmodReborn](https://github.com/FFXIV-CombatReborn/BossmodReborn) —— 本版本在其 **7.5.8.13** 源码基线之上构建，再合并国服本地化、斗兽奇弈支持与博兹雅增强。上游的一切功劳归 The Combat Reborn Team 及其贡献者。
 
-以 **7.5.8.6 国服本地化版**（[NiGuangOwO/DalamudPlugins](https://github.com/NiGuangOwO/DalamudPlugins/tree/main/plugins/BossModReborn)）为本地化与独有功能基线，合入 **7.5.6.17 斗兽版**独有的「斗兽奇弈（Crucible of the Unbroken / Beastmaster）」副本支持，以及 **7.5.6.21 博兹雅版**（[duyaxxx/BossmodRebornCN](https://github.com/duyaxxx/BossmodRebornCN)，分支 `codex/bzy-ce-fate-updates`）对南方博兹雅战线 / 扎杜诺尔高原的机制绘制与 AI 避让增强，产出一个可直接被卫月（Dalamud）加载的插件。
+以 **7.5.8.13 国服本地化版**（[NiGuangOwO/DalamudPlugins](https://github.com/NiGuangOwO/DalamudPlugins/tree/main/plugins/BossModReborn)）为本地化与独有功能基线，合入 **7.5.6.17 斗兽版**独有的「斗兽奇弈（Crucible of the Unbroken / Beastmaster）」副本支持，以及 **7.5.6.21 博兹雅版**（[duyaxxx/BossmodRebornCN](https://github.com/duyaxxx/BossmodRebornCN)，分支 `codex/bzy-ce-fate-updates`）对南方博兹雅战线 / 扎杜诺尔高原的机制绘制与 AI 避让增强，产出一个可直接被卫月（Dalamud）加载的插件。
 
 ## 产物
 
 | 文件 | 说明 |
 | --- | --- |
 | `BossModReborn.dll` | 主插件（约 105 MB，内嵌 456 个资源：字体、着色器、寻路障碍图） |
-| `BossModReborn.json` | 插件清单（`InternalName` = `BossModReborn`，`AssemblyVersion` = `7.5.8.6`） |
+| `BossModReborn.json` | 插件清单（`InternalName` = `BossModReborn`，`AssemblyVersion` = `7.5.8.13`） |
 | `BossModReborn.pdb` | 调试符号（可选，便于异常栈定位） |
-| `RebornMaterial.dll` | UI 材质依赖（RebornMaterial 7.5.8.1） |
+| `RebornMaterial.dll` | UI 材质依赖（RebornMaterial 7.5.8.7） |
 | `DefaultRotationPresets.json` | 自动循环默认预设 |
 | `RebornPresets.json` | 附加预设 |
 
@@ -196,9 +196,31 @@ public RelSimplifiedComplexPolygon ClipCone(WDir centerOffset, float innerRadius
 
 `ContentsFinderIndicator` 的中文配置项文案（「在任务搜索器中标记已支持的副本」）随上游新功能一并落地。
 
+### 9. 升级到上游 7.5.8.13
+
+以上游 `FFXIV-CombatReborn/BossmodReborn` 标签 `7.5.8.13` 为新基线（7.5.8.6 → 7.5.8.13），再次做三方合并（基线 7.5.8.6、新上游 7.5.8.13、本合并树）：
+
+- 上游新增 **150** 个文件、修改 **867** 个、删除 **4** 个；
+- 删除的 4 个：`Modules/Dawntrail/Unreal/Un2Shinryu/` 的 3 个文件（上游移除该幻巧战模块）、`Modules/Global/CrucibleOfTheUnbroken/02SecondBoard/LooserfroxInkyjots.cs`（上游把拼写更正为 `LoosefroxInkyjots.cs`，新文件已随上游带入）；
+- 冲突 **132** 个，按类型分别处理：
+  - **71 个**三方合并无冲突，直接采用合并结果（上游新逻辑与本树增强落在不同位置）；
+  - **32 个**斗兽棋盘子模块（`Modules/Global/CrucibleOfTheUnbroken/`）：取上游 7.5.8.13 版本（本次上游对棋子有 2 521 行改进，并已自行补上 `GroupID = 1088…1092`），再逐文件补回 `Expansion = BossModuleInfo.Expansion.Dawntrail`。上游此时从 41 个棋子增至 **43** 个（新增 `KingAhrimanPiece`，并把 `LooserfroxInkyjots` 更正拼写）；
+  - **22 个**非博兹雅冲突文件：取上游新版，再回填本树的功能改动（`Service.LuminaSheet` 走 `ChineseSimplified`、`ReplayManagementConfig` 的 `RememberReplays` / `RememberReplayTimes` / `ReplayHistory`、`SettingsLayout` 的近战/远程最大距离两项、`AIConfig` 拆分后的字段引用等）；
+  - **6 个**博兹雅 CE 冲突（`CE21` / `CE23` / `CE51` / `CE53` / `CE54` / `CE62`）：逐行合并 —— 保留本树的 `SafeRadius` / `SafeHalfSize` / `ArenaRadius` 常量与 AI 增强，同时接受上游的 `Raid.Player() is Actor player` 空引用保护；`CE23` 的 `CantTouchThis` 上游已重写（含完整 `AddAIHints`），整体取上游。
+
+本地化回灌（对照国服 7.5.8.13 二进制 LDSTR 序列）：
+
+| 类别 | 合并后 | 回灌后 | 说明 |
+| --- | --- | --- | --- |
+| `ENleftZH`（国服中文、本版英文） | 1 185 | **320 → 已补 90 条安全项** | 首轮 741 条映射替换 1 356 处；次轮仅收录「国服侧该英文出现 ≤2 次」的 90 条（125 处），其余 214 条为国服自身在多数位置保留英文的术语（如 `Raidwide` 在国服出现 1 152 次英文），不强行回灌 |
+| `ZHdiffZH`（双方中文、译法不同） | 8 | **8** | 均为本版刻意保留项（博兹雅分组名去空格、新增功能帮助文案等） |
+| `ZHoverEN`（国服英文、本版中文） | 332 | 2 254 | 本版比国服多中文化的战斗提示文本（如「躲开范围攻击！」「踩塔！」「首领消失」）。国服 7.5.8.13 在大量 `*States` 的 hint 上仍保留英文，本版维持既有中文提示，属纯显示差异，不影响功能与分组 |
+
+新增依赖：`RebornMaterial` 7.5.8.7、`TerraFX.Interop.Windows` 10.0.28000（与上游 7.5.8.13 的 `csproj` 一致），随附 `RebornMaterial.dll` 387 072 B 与国服版同源。
+
 ## 版本号说明
 
-插件版本为 **7.5.8.6**（与国服本地化版号保持一致），`BossModReborn.json` 的 `AssemblyVersion` 与 DLL 的 `AssemblyVersion` / `FileVersion` / `ProductVersion` 全部为 `7.5.8.6`。
+插件版本为 **7.5.8.13**（与国服本地化版号保持一致），`BossModReborn.json` 的 `AssemblyVersion` 与 DLL 的 `AssemblyVersion` / `FileVersion` / `ProductVersion` 全部为 `7.5.8.13`。
 
 卫月的 `PluginManifest.AssemblyVersion` 是 `System.Version` 类型，最多 4 段，因此不能使用 `7.5.8.1.1` 这类五段版本号（清单反序列化阶段会抛异常导致插件无法加载；MSBuild 的 `<Version>` 同样只接受 4 段，写成 5 段会让 NuGet 还原静默失败）。
 
@@ -233,7 +255,7 @@ public RelSimplifiedComplexPolygon ClipCone(WDir centerOffset, float innerRadius
 ## 已知行为
 
 - XBMB01–45 与 `Global\CrucibleOfTheUnbroken`（棋子棋盘）共用 `PrimaryActorOID`。`BossModuleRegistry` 采用先注册者胜，生成注册表的顺序为 `Dawntrail` 先于 `Global`，**运行时由 XBMB 模块接管**，与 7.5.6.17 斗兽版行为一致。编译期会因此产生 32 对 `BMSG005` 警告，属预期。
-- `RebornMaterial.dll` 与上游 7.5.8.6 的 `csproj` 引用一致（上游仍用 `RebornMaterial 7.5.8.1`，363 520 B），与国服版随附文件同源。
+- `RebornMaterial.dll` 与上游 7.5.8.13 的 `csproj` 引用一致（`RebornMaterial 7.5.8.7`，387 072 B），与国服版随附文件同源。
 
 ## 复现构建
 

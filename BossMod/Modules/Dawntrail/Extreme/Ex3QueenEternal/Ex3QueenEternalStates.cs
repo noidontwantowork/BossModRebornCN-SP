@@ -113,7 +113,7 @@ sealed class Ex3QueenEternalStates : StateMachineBuilder
     private void P1AbsoluteAuthority(uint id, float delay)
     {
         Cast(id, AID.AbsoluteAuthorityPuddles, delay, 10f);
-        ComponentCondition<AbsoluteAuthorityPuddles>(id + 0x10u, 0.1f, static comp => comp.Casters.Count > 0, "Puddles bait")
+        ComponentCondition<AbsoluteAuthorityPuddles>(id + 0x10u, 0.1f, static comp => comp.Casters.Count > 0, "引导地面范围攻击")
             .ActivateOnEnter<AbsoluteAuthorityPuddles>();
         ComponentCondition<AbsoluteAuthorityExpansionBoot>(id + 0x20u, 10f, static comp => comp.NumCasts > 0, "Spread/stack")
             .ActivateOnEnter<AbsoluteAuthorityExpansionBoot>()
@@ -153,7 +153,7 @@ sealed class Ex3QueenEternalStates : StateMachineBuilder
 
         Cast(id + 0x300u, AID.WorldShatterP1, 3f, 5f, "Raidwide + platform end")
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<AeroquellTwister>(id + 0x310u, 2.6f, comp => !comp.Sources(Module).Any())
+        ComponentCondition<AeroquellTwister>(id + 0x310u, 2.6f, _ => Module.Enemies((uint)OID.Twister).Count == 0)
             .DeactivateOnExit<AeroquellTwister>();
 
         P1ProsecutionOfWar(id + 0x1000u, 4.5f);
@@ -273,7 +273,7 @@ sealed class Ex3QueenEternalStates : StateMachineBuilder
     {
         ActorCast(id, _module.BossP2, AID.DimensionalDistortion, delay, 4f, true)
             .ActivateOnEnter<DimensionalDistortion>();
-        ComponentCondition<DimensionalDistortion>(id + 0x10u, 1f, static comp => comp.NumCasts > 0, "Exaflares start");
+        ComponentCondition<DimensionalDistortion>(id + 0x10u, 1f, static comp => comp.NumCasts > 0, "连续扩散范围开始");
 
         ActorCast(id + 0x100u, _module.BossP2, AID.TyrannysGrasp, 5.2f, 5f, true, "Front half cleave")
             .ActivateOnEnter<TyrannysGraspAOE>()
@@ -289,7 +289,7 @@ sealed class Ex3QueenEternalStates : StateMachineBuilder
 
     private void P2DyingMemory(uint id, float delay)
     {
-        ComponentCondition<DyingMemory>(id, delay, static comp => comp.NumCasts > 0, "Raidwide 1")
+        ComponentCondition<DyingMemory>(id, delay, static comp => comp.NumCasts > 0, "全屏伤害 1")
             .ActivateOnEnter<DyingMemory>()
             .DeactivateOnExit<DyingMemory>()
             .SetHint(StateMachine.StateHint.Raidwide);

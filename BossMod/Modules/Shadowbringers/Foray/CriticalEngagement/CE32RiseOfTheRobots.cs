@@ -1,4 +1,4 @@
-namespace BossMod.Shadowbringers.Foray.CriticalEngagement.CE32RiseOfTheRobots;
+﻿namespace BossMod.Shadowbringers.Foray.CriticalEngagement.CE32RiseOfTheRobots;
 
 public enum OID : uint
 {
@@ -347,5 +347,5 @@ public sealed class CE32RiseOfTheRobots(WorldState ws, Actor primary) : BossModu
         _sprint = null;
     }
 
-    protected override bool CheckPull() => base.CheckPull() && Raid.Player()!.Position.InCircle(Arena.Center, 30f);
+    protected override bool CheckPull() => base.CheckPull() && Raid.Player() is Actor player && player.Position.InCircle(Arena.Center, 30f);
 }

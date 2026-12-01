@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Ultimate.TOP;
+namespace BossMod.Endwalker.Ultimate.TOP;
 
 sealed class P6WaveCannonPuddle(BossModule module) : Components.SimpleAOEs(module, (uint)AID.P6WaveCannonPuddle, 6f);
 
@@ -30,7 +30,7 @@ sealed class P6WaveCannonExaflare(BossModule module) : Components.Exaflare(modul
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}");
         }
     }
 }

@@ -116,7 +116,7 @@ sealed class P2StrengthOfTheWard2Charges(DSW2 module) : Components.CastCounter(m
         if (actor.Role == Role.Tank)
         {
             if (tetherSource == null)
-                hints.Add("Grab tether!");
+                hints.Add("接住连线！");
             else if (ChargeHitsNonTanks(tetherSource, actor))
                 hints.Add("Move away from raid!");
         }

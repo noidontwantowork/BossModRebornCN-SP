@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Savage.M09SVampFatale;
+namespace BossMod.Dawntrail.Savage.M09SVampFatale;
 
 sealed class M09SVampFataleStates : StateMachineBuilder
 {
@@ -161,8 +161,8 @@ sealed class M09SVampFataleStates : StateMachineBuilder
 
     private void HalfMoon(uint id, float delay)
     {
-        ComponentCondition<HalfMoon>(id, delay, static comp => comp.NumCasts > 0, "Cleave 1");
-        ComponentCondition<HalfMoon>(id + 0x10u, 3f, static comp => comp.NumCasts > 1, "Cleave 2")
+        ComponentCondition<HalfMoon>(id, delay, static comp => comp.NumCasts > 0, "顺劈 1");
+        ComponentCondition<HalfMoon>(id + 0x10u, 3f, static comp => comp.NumCasts > 1, "顺劈 2")
             .DeactivateOnExit<HalfMoon>()
             .ActivateOnExit<BrutalRain>();
 
@@ -304,8 +304,8 @@ sealed class M09SVampFataleStates : StateMachineBuilder
         CurseOfTheBombpyre(id, delay);
 
         // no party stack after thie one; take party stack out of HalfMoon above?
-        ComponentCondition<HalfMoon>(id + 0x10u, 4.8f, static comp => comp.NumCasts > 0, "Cleave 1");
-        ComponentCondition<HalfMoon>(id + 0x20u, 3f, static comp => comp.NumCasts > 1, "Cleave 2")
+        ComponentCondition<HalfMoon>(id + 0x10u, 4.8f, static comp => comp.NumCasts > 0, "顺劈 1");
+        ComponentCondition<HalfMoon>(id + 0x20u, 3f, static comp => comp.NumCasts > 1, "顺劈 2")
             .DeactivateOnExit<HalfMoon>()
             .ActivateOnExit<SanguineScratch>();
 

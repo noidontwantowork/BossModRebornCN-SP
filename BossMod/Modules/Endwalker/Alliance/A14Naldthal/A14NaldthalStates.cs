@@ -73,7 +73,7 @@ public sealed class A14NaldthalStates : StateMachineBuilder
         CastStart(id, AID.HeavensTrial, delay);
         CastEnd(id + 1u, 5f);
         ComponentCondition<HeavensTrialStack>(id + 2u, 0.5f, static comp => !comp.Active, "Stack");
-        ComponentCondition<HeavensTrialCone>(id + 3u, 0.4f, static comp => comp.NumCasts != 0, "Baited cones")
+        ComponentCondition<HeavensTrialCone>(id + 3u, 0.4f, static comp => comp.NumCasts != 0, "引导扇形")
             .ExecOnExit<HeavensTrialCone>(static comp => comp.NumCasts = 0);
     }
 
@@ -115,7 +115,7 @@ public sealed class A14NaldthalStates : StateMachineBuilder
     {
         // unfortunately, one of the boss casts ends 1s earlier - just use actual casts instead
         CastStartMulti(id, [AID.OnceAboveEverBelowThalNald, AID.OnceAboveEverBelowThal, AID.OnceAboveEverBelowNaldThal, AID.OnceAboveEverBelowNald], delay);
-        ComponentCondition<OnceAboveEverBelow>(id + 2u, 12.6f, static comp => comp.NumCasts != 0, "Exaflares start")
+        ComponentCondition<OnceAboveEverBelow>(id + 2u, 12.6f, static comp => comp.NumCasts != 0, "连续扩散范围开始")
             .SetHint(StateMachine.StateHint.BossCastEnd);
     }
 
@@ -208,9 +208,9 @@ public sealed class A14NaldthalStates : StateMachineBuilder
     {
         Cast(id, AID.SoulsMeasure, delay, 6f);
         Targetable(id + 0x10u, false, 1.1f, "首领消失");
-        ComponentCondition<SoulVessel>(id + 0x20u, 20.6f, static comp => comp.ActiveActorsCount != 0, "Adds appear")
+        ComponentCondition<SoulVessel>(id + 0x20u, 20.6f, static comp => comp.ActiveActorsCount != 0, "小怪出现")
             .SetHint(StateMachine.StateHint.DowntimeEnd);
-        ComponentCondition<SoulVessel>(id + 0x30u, 100, static comp => comp.ActiveActorsCount == 0, "Adds enrage")
+        ComponentCondition<SoulVessel>(id + 0x30u, 100, static comp => comp.ActiveActorsCount == 0, "小怪狂暴")
             .DeactivateOnExit<Twingaze>()
             .DeactivateOnExit<MagmaticSpell>()
             .DeactivateOnExit<SoulVessel>()

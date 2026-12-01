@@ -1,4 +1,4 @@
-﻿using Dalamud.Interface.Utility.Raii;
+using Dalamud.Interface.Utility.Raii;
 using FFXIVClientStructs.FFXIV.Client.System.Framework;
 using FFXIVClientStructs.FFXIV.Common.Component.BGCollision;
 using FFXIVClientStructs.FFXIV.Common.Component.BGCollision.Math;
@@ -1410,7 +1410,7 @@ public sealed unsafe class DebugCollision() : IDisposable
                     var cast = (ColliderBox*)coll;
                     _tree.LeafNode2($"Translation: {Vec3Str(cast->Translation)}");
                     var rotation = cast->Rotation;
-                    _tree.LeafNode2($"Rotation: {Vec3Str(rotation)} (Yaw: {HeadingDegFromWorld(ref cast->World)}°)");
+                    _tree.LeafNode2($"旋转方向：{Vec3Str(rotation)} (Yaw: {HeadingDegFromWorld(ref cast->World)}°)");
                     _tree.LeafNode2($"Scale: {Vec3Str(cast->Scale)}");
                     DrawMat4x3("World", ref cast->World);
                     DrawMat4x3("InvWorld", ref cast->InvWorld);
@@ -1421,7 +1421,7 @@ public sealed unsafe class DebugCollision() : IDisposable
                     var cast = (ColliderCylinder*)coll;
                     _tree.LeafNode2($"Translation: {Vec3Str(cast->Translation)}");
                     var rotation = cast->Rotation;
-                    _tree.LeafNode2($"Rotation: {Vec3Str(rotation)} (Yaw: {HeadingDegFromWorld(ref cast->World)}°)");
+                    _tree.LeafNode2($"旋转方向：{Vec3Str(rotation)} (Yaw: {HeadingDegFromWorld(ref cast->World)}°)");
                     _tree.LeafNode2($"Scale: {Vec3Str(cast->Scale)}");
                     _tree.LeafNode2($"Radius: {cast->Radius:f3}");
                     DrawMat4x3("World", ref cast->World);
@@ -1433,7 +1433,7 @@ public sealed unsafe class DebugCollision() : IDisposable
                     var cast = (ColliderSphere*)coll;
                     _tree.LeafNode2($"Translation: {Vec3Str(cast->Translation)}");
                     var rotation = cast->Rotation;
-                    _tree.LeafNode2($"Rotation: {Vec3Str(rotation)} (Yaw: {HeadingDegFromWorld(ref cast->World)}°)");
+                    _tree.LeafNode2($"旋转方向：{Vec3Str(rotation)} (Yaw: {HeadingDegFromWorld(ref cast->World)}°)");
                     _tree.LeafNode2($"Scale: {Vec3Str(cast->Scale)}");
                     DrawMat4x3("World", ref cast->World);
                     DrawMat4x3("InvWorld", ref cast->InvWorld);
@@ -1446,7 +1446,7 @@ public sealed unsafe class DebugCollision() : IDisposable
                     _tree.LeafNode2($"Normal: {cast->World.Row2 / cast->Scale.Z:f3}");
                     _tree.LeafNode2($"Translation: {Vec3Str(cast->Translation)}");
                     var rotation = cast->Rotation;
-                    _tree.LeafNode2($"Rotation: {Vec3Str(rotation)} (Yaw: {HeadingDegFromWorld(ref cast->World)}°)");
+                    _tree.LeafNode2($"旋转方向：{Vec3Str(rotation)} (Yaw: {HeadingDegFromWorld(ref cast->World)}°)");
                     _tree.LeafNode2($"Scale: {Vec3Str(cast->Scale)}");
                     DrawMat4x3("World", ref cast->World);
                     DrawMat4x3("InvWorld", ref cast->InvWorld);
@@ -1460,7 +1460,7 @@ public sealed unsafe class DebugCollision() : IDisposable
         DrawResource(coll->Resource);
         _tree.LeafNode2($"Translation: {Vec3Str(coll->Translation)}");
         var rotation = coll->Rotation;
-        _tree.LeafNode2($"Rotation: {Vec3Str(rotation)} (Yaw: {HeadingDegFromWorld(ref coll->World)}°)");
+        _tree.LeafNode2($"旋转方向：{Vec3Str(rotation)} (Yaw: {HeadingDegFromWorld(ref coll->World)}°)");
         _tree.LeafNode2($"Scale: {Vec3Str(coll->Scale)}");
         DrawMat4x3("World", ref coll->World);
         DrawMat4x3("InvWorld", ref coll->InvWorld);

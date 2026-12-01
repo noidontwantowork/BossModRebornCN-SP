@@ -1,4 +1,4 @@
-﻿using BossMod.Pathfinding;
+using BossMod.Pathfinding;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Plugin;
@@ -55,7 +55,7 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
                 ++ZoomLevel;
             }
 
-            if (ImGui.Button("Save"))
+            if (ImGui.Button("保存"))
             {
                 Bitmap.Save(owner.Obstacles.RootPath + e.Filename);
             }
@@ -237,7 +237,7 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
             ImGui.SameLine();
             using (ImRaii.Disabled(!_dbModified))
             {
-                if (ImGui.Button("Save"))
+                if (ImGui.Button("保存"))
                 {
                     SaveDatabase();
                 }
@@ -304,7 +304,7 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("Delete"))
+            if (ImGui.Button("删除"))
             {
                 modifications += () => DeleteMap(entries, index);
             }

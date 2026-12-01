@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Ultimate.TOP;
+namespace BossMod.Endwalker.Ultimate.TOP;
 
 sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
 {
@@ -59,8 +59,8 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
         {
             if (PendingRot(slot))
             {
-                if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, 5).Any())
-                    hints.Add("GTFO from raid!");
+                if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, 5))
+                    hints.Add("远离队友！");
             }
             else
             {

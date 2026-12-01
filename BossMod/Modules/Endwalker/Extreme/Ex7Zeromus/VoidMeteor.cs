@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Extreme.Ex7Zeromus;
+namespace BossMod.Endwalker.Extreme.Ex7Zeromus;
 
 sealed class MeteorImpactProximity(BossModule module) : Components.SimpleAOEs(module, (uint)AID.MeteorImpactProximity, 10f); // TODO: verify falloff
 
@@ -33,13 +33,13 @@ sealed class MeteorImpactCharge(BossModule module) : Components.GenericAOEs(modu
             }
             if (!state.Stretched)
             {
-                hints.Add("Stretch the tether!");
+                hints.Add("拉长连线！");
             }
         }
 
         if (IsClippedByOthers(actor))
         {
-            hints.Add("GTFO from charges!");
+            hints.Add("躲开冲锋！");
         }
     }
 
@@ -175,9 +175,13 @@ sealed class MeteorImpactCharge(BossModule module) : Components.GenericAOEs(modu
 
     private bool IsClippedByOthers(Actor player)
     {
-        foreach (var (i, p) in Raid.WithSlot(true, true, true).Exclude(player))
-            if (SourceIfActive(i) is var src && src != null && IsClipped(src.Position, p.Position, player.Position))
+        var party = Raid.WithSlot(true, true, true);
+        for (var j = 0; j < party.Length; ++j)
+        {
+            var (i, p) = party[j];
+            if (p != player && SourceIfActive(i) is Actor src && IsClipped(src.Position, p.Position, player.Position))
                 return true;
+        }
         return false;
     }
 }

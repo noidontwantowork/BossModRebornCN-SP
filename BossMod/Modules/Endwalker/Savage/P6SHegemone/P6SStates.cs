@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P6SHegemone;
+namespace BossMod.Endwalker.Savage.P6SHegemone;
 
 sealed class P6SStates : StateMachineBuilder
 {
@@ -99,7 +99,7 @@ sealed class P6SStates : StateMachineBuilder
     // leaves component active
     private State DarkDomeBait(uint id, float delay, string activateName = "")
     {
-        Cast(id, AID.DarkDome, delay, 4u, "Puddles bait");
+        Cast(id, AID.DarkDome, delay, 4u, "引导地面范围攻击");
         return ComponentCondition<DarkDome>(id + 2u, 0.9f, static comp => comp.Casters.Count > 0, activateName)
             .ActivateOnEnter<DarkDome>();
     }
@@ -107,7 +107,7 @@ sealed class P6SStates : StateMachineBuilder
     // happens ~4s after bait
     private void DarkDomeEnd(uint id, float delay)
     {
-        ComponentCondition<DarkDome>(id, delay, static comp => comp.Casters.Count == 0, "Puddles resolve")
+        ComponentCondition<DarkDome>(id, delay, static comp => comp.Casters.Count == 0, "地面范围攻击结算")
             .DeactivateOnExit<DarkDome>();
     }
 

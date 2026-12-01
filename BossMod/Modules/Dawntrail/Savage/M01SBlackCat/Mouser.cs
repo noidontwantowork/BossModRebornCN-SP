@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Savage.M01SBlackCat;
+namespace BossMod.Dawntrail.Savage.M01SBlackCat;
 
 // note: grid cell indices are same as ENVC indices: 0 for NW, then increasing along x, then increasing along z (so NE is 3, SW is 12, SE is 15)
 // normally, boss does 8 sets of 3 jumps then 2 sets of 2 jumps, destroying 12 cells and damaging remaining 4
@@ -166,8 +166,17 @@ sealed class SplinteringNails(BossModule module) : Components.CastCounter(module
         {
             var pcRole = EffectiveRole(actor);
             var pcDir = Angle.FromDirection(actor.Position - _source.Position);
-            if (Raid.WithoutSlot(false, true, true).Exclude(_jumps?.CurrentTarget).Any(a => EffectiveRole(a) != pcRole && _shape.Check(a.Position, _source.Position, pcDir)))
-                hints.Add("Spread by roles!");
+            var party = Raid.WithoutSlot(false, true, true);
+            var jumpTarget = _jumps?.CurrentTarget;
+            for (var i = 0; i < party.Length; ++i)
+            {
+                var a = party[i];
+                if (a != jumpTarget && EffectiveRole(a) != pcRole && _shape.Check(a.Position, _source.Position, pcDir))
+                {
+                    hints.Add("按职能分散！");
+                    break;
+                }
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Quest.MSQ.Endwalker;
+namespace BossMod.Endwalker.Quest.MSQ.Endwalker;
 
 sealed class Exaflare(BossModule module) : Components.Exaflare(module, 6f)
 {
@@ -27,7 +27,7 @@ sealed class Exaflare(BossModule module) : Components.Exaflare(module, 6f)
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}");
         }
     }
 }

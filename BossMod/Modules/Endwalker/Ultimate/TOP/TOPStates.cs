@@ -219,13 +219,13 @@ sealed class TOPStates : StateMachineBuilder
             .ActivateOnEnter<P3WaveRepeater>();
         ComponentCondition<P3ColossalBlow>(id + 0x10u, 3.0f, static comp => comp.AOEs.Count > 0)
             .ActivateOnEnter<P3ColossalBlow>();
-        ComponentCondition<P3WaveRepeater>(id + 0x11u, 2.0f, static comp => comp.NumCasts > 0, "Ring 1");
+        ComponentCondition<P3WaveRepeater>(id + 0x11u, 2.0f, static comp => comp.NumCasts > 0, "环形攻击 1");
         ComponentCondition<P3ColossalBlow>(id + 0x12u, 1.1f, static comp => comp.AOEs.Count > 3)
             .ActivateOnEnter<P3IntermissionVoidzone>(); // voidzone appears ~1s after first ring
         ComponentCondition<P3WaveRepeater>(id + 0x13u, 1.0f, static comp => comp.NumCasts > 1, "Ring 2");
         ComponentCondition<P3WaveRepeater>(id + 0x20u, 1.1f, static comp => comp.Sequences.Count > 1);
-        ComponentCondition<P3WaveRepeater>(id + 0x21u, 1.0f, static comp => comp.NumCasts > 2, "Ring 3");
-        ComponentCondition<P3WaveRepeater>(id + 0x22u, 2.1f, static comp => comp.NumCasts > 3, "Ring 4");
+        ComponentCondition<P3WaveRepeater>(id + 0x21u, 1.0f, static comp => comp.NumCasts > 2, "环形攻击 3");
+        ComponentCondition<P3WaveRepeater>(id + 0x22u, 2.1f, static comp => comp.NumCasts > 3, "环形攻击 4");
         ComponentCondition<P3WaveRepeater>(id + 0x30u, 1.9f, static comp => comp.NumCasts > 4, "Ring 5");
         ComponentCondition<P3WaveRepeater>(id + 0x31u, 2.1f, static comp => comp.NumCasts > 5, "Ring 6");
         ComponentCondition<P3ColossalBlow>(id + 0x40u, 1.8f, static comp => comp.NumCasts > 0, "Arms 1");
@@ -359,7 +359,7 @@ sealed class TOPStates : StateMachineBuilder
         ComponentCondition<P5DeltaOpticalLaser>(id + 0x50u, 2.1f, static comp => comp.NumCasts > 0)
             .ActivateOnEnter<P5DeltaExplosion>()
             .DeactivateOnExit<P5DeltaOpticalLaser>();
-        ComponentCondition<P5DeltaExplosion>(id + 0x51u, 0.1f, static comp => comp.Casters.Count > 0, "Puddles bait");
+        ComponentCondition<P5DeltaExplosion>(id + 0x51u, 0.1f, static comp => comp.Casters.Count > 0, "引导地面范围攻击");
 
         ActorCastStart(id + 0x60u, _module.BossP5, AID.BeyondDefense, 0.3f, true) // note: monitors status + cast start happen right before, but we don't care yet...
             .ActivateOnEnter<P5DeltaHyperPulse>();
@@ -521,9 +521,9 @@ sealed class TOPStates : StateMachineBuilder
     {
         ActorCast(id, _module.BossP6, AID.UnlimitedWaveCannon, delay, 5f, true)
             .ActivateOnEnter<P6WaveCannonExaflare>();
-        ComponentCondition<P6WaveCannonPuddle>(id + 0x10u, 5f, static comp => comp.Casters.Count > 0, "Puddles bait")
+        ComponentCondition<P6WaveCannonPuddle>(id + 0x10u, 5f, static comp => comp.Casters.Count > 0, "引导地面范围攻击")
             .ActivateOnEnter<P6WaveCannonPuddle>();
-        ComponentCondition<P6WaveCannonExaflare>(id + 0x11u, 2f, static comp => comp.NumCasts > 0, "Exaflares start");
+        ComponentCondition<P6WaveCannonExaflare>(id + 0x11u, 2f, static comp => comp.NumCasts > 0, "连续扩散范围开始");
         // new puddles are baited every 2s, exaflares have 1s delay between lines
 
         ActorCastStart(id + 0x100u, _module.BossP6, AID.P6WaveCannonProtean, 11.2f, true)
@@ -535,7 +535,7 @@ sealed class TOPStates : StateMachineBuilder
             .DeactivateOnExit<P6WaveCannonProteans>();
         ActorCastEnd(id + 0x103u, _module.BossP6, 5.9f, true)
             .ActivateOnEnter<P6WaveCannonWildCharge>();
-        ComponentCondition<P6WaveCannonWildCharge>(id + 0x104u, 0.4f, static comp => comp.NumCasts > 0, "Wild charge")
+        ComponentCondition<P6WaveCannonWildCharge>(id + 0x104u, 0.4f, static comp => comp.NumCasts > 0, "直线冲锋分摊")
             .DeactivateOnExit<P6WaveCannonWildCharge>()
             .SetHint(StateMachine.StateHint.Raidwide | StateMachine.StateHint.Tankbuster);
     }
@@ -554,7 +554,7 @@ sealed class TOPStates : StateMachineBuilder
             .DeactivateOnExit<P6WaveCannonProteans>();
         ActorCastEnd(id + 0x103u, _module.BossP6, 5.9f, true)
             .ActivateOnEnter<P6WaveCannonWildCharge>();
-        ComponentCondition<P6WaveCannonWildCharge>(id + 0x104u, 0.4f, static comp => comp.NumCasts > 0, "Wild charge")
+        ComponentCondition<P6WaveCannonWildCharge>(id + 0x104u, 0.4f, static comp => comp.NumCasts > 0, "直线冲锋分摊")
             .DeactivateOnExit<P6WaveCannonWildCharge>()
             .DeactivateOnExit<P6CosmoArrow>()
             .SetHint(StateMachine.StateHint.Raidwide | StateMachine.StateHint.Tankbuster);
@@ -564,9 +564,9 @@ sealed class TOPStates : StateMachineBuilder
     {
         ActorCast(id, _module.BossP6, AID.UnlimitedWaveCannon, delay, 5f, true)
             .ActivateOnEnter<P6WaveCannonExaflare>();
-        ComponentCondition<P6WaveCannonPuddle>(id + 0x10u, 5f, static comp => comp.Casters.Count > 0, "Puddles bait")
+        ComponentCondition<P6WaveCannonPuddle>(id + 0x10u, 5f, static comp => comp.Casters.Count > 0, "引导地面范围攻击")
             .ActivateOnEnter<P6WaveCannonPuddle>();
-        ComponentCondition<P6WaveCannonExaflare>(id + 0x11u, 2f, static comp => comp.NumCasts > 0, "Exaflares start");
+        ComponentCondition<P6WaveCannonExaflare>(id + 0x11u, 2f, static comp => comp.NumCasts > 0, "连续扩散范围开始");
 
         ActorCast(id + 0x20u, _module.BossP6, AID.CosmoDive, 6.2f, 5.6f, true)
             .ActivateOnEnter<P6CosmoDive>();
@@ -580,16 +580,16 @@ sealed class TOPStates : StateMachineBuilder
     private void P6CosmoMeteor(uint id, float delay)
     {
         ActorCast(id, _module.BossP6, AID.CosmoMeteor, delay, 5f, true);
-        ComponentCondition<P6CosmoMeteorPuddles>(id + 0x10u, 0.1f, static comp => comp.Casters.Count > 0, "Puddles bait")
+        ComponentCondition<P6CosmoMeteorPuddles>(id + 0x10u, 0.1f, static comp => comp.Casters.Count > 0, "引导地面范围攻击")
             .ActivateOnEnter<P6CosmoMeteorPuddles>();
         ComponentCondition<P6CosmoMeteorPuddles>(id + 0x20u, 4.0f, static comp => comp.NumCasts > 0)
             .ActivateOnEnter<P6CosmoMeteorSpread>()
             .ActivateOnEnter<P6CosmoMeteorAddComet>() // adds become targetable ~3.2s after puddle casts start
             .ActivateOnEnter<P6CosmoMeteorAddMeteor>()
             .DeactivateOnExit<P6CosmoMeteorPuddles>();
-        ComponentCondition<P6CosmoMeteorSpread>(id + 0x30u, 1.2f, static comp => comp.NumCasts > 0, "Spreads 1");
-        ComponentCondition<P6CosmoMeteorSpread>(id + 0x31u, 1.0f, static comp => comp.NumCasts > 4, "Spreads 2");
-        ComponentCondition<P6CosmoMeteorSpread>(id + 0x32u, 5.0f, static comp => comp.NumCasts > 8, "Spreads 3");
+        ComponentCondition<P6CosmoMeteorSpread>(id + 0x30u, 1.2f, static comp => comp.NumCasts > 0, "分散 1");
+        ComponentCondition<P6CosmoMeteorSpread>(id + 0x31u, 1.0f, static comp => comp.NumCasts > 4, "分散 2");
+        ComponentCondition<P6CosmoMeteorSpread>(id + 0x32u, 5.0f, static comp => comp.NumCasts > 8, "分散 3");
         ComponentCondition<P6CosmoMeteorSpread>(id + 0x33u, 1.0f, static comp => comp.NumCasts > 12, "Spreads 4")
             .DeactivateOnExit<P6CosmoMeteorSpread>();
         ComponentCondition<P6CosmoMeteorFlares>(id + 0x40u, 2.9f, static comp => comp.Active, "Caster LB") // small comets enrage ~0.3s after

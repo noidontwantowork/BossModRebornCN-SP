@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Alliance.A21Nophica;
+namespace BossMod.Endwalker.Alliance.A21Nophica;
 
 sealed class A21NophicaStates : StateMachineBuilder
 {
@@ -130,8 +130,8 @@ sealed class A21NophicaStates : StateMachineBuilder
     {
         Cast(id, AID.MatronsBreath, delay, 2.5f)
             .ActivateOnEnter<MatronsBreath>();
-        ComponentCondition<MatronsBreath>(id + 0x10u, 15.5f, static comp => comp.NumCasts >= 1, "Tower 1");
-        ComponentCondition<MatronsBreath>(id + 0x11u, 6, static comp => comp.NumCasts >= 2, "Tower 2");
+        ComponentCondition<MatronsBreath>(id + 0x10u, 15.5f, static comp => comp.NumCasts >= 1, "踩塔 1");
+        ComponentCondition<MatronsBreath>(id + 0x11u, 6, static comp => comp.NumCasts >= 2, "踩塔 2");
         ComponentCondition<MatronsBreath>(id + 0x12u, 6, static comp => comp.NumCasts >= 3, "Tower 3")
             .DeactivateOnExit<MatronsBreath>();
     }
@@ -140,8 +140,8 @@ sealed class A21NophicaStates : StateMachineBuilder
     {
         Cast(id, AID.MatronsBreath, delay, 2.5f)
             .ActivateOnEnter<MatronsBreath>();
-        ComponentCondition<MatronsBreath>(id + 0x10u, 15.5f, static comp => comp.NumCasts >= 1, "Tower 1");
-        ComponentCondition<MatronsBreath>(id + 0x11u, 3.5f, static comp => comp.NumCasts >= 2, "Tower 2");
+        ComponentCondition<MatronsBreath>(id + 0x10u, 15.5f, static comp => comp.NumCasts >= 1, "踩塔 1");
+        ComponentCondition<MatronsBreath>(id + 0x11u, 3.5f, static comp => comp.NumCasts >= 2, "踩塔 2");
         ComponentCondition<MatronsBreath>(id + 0x12u, 3.5f, static comp => comp.NumCasts >= 3, "Tower 3");
         ComponentCondition<MatronsBreath>(id + 0x13u, 3.5f, static comp => comp.NumCasts >= 4, "Tower 4");
         ComponentCondition<MatronsBreath>(id + 0x14u, 3.5f, static comp => comp.NumCasts >= 5, "Tower 5");

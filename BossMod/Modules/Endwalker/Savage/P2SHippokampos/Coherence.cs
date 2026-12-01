@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P2SHippokampos;
+namespace BossMod.Endwalker.Savage.P2SHippokampos;
 
 // state related to coherence mechanic
 // TODO: i'm not 100% sure how exactly it selects target for aoe ray, I assume it is closest player except tether target?..
@@ -15,11 +15,11 @@ sealed class Coherence(BossModule module) : Components.CastCounter(module, (uint
     public override void Update()
     {
         _inRay.Reset();
-        _rayTarget = Raid.WithoutSlot(false, true, true).Exclude(_tetherTarget).Closest(Module.PrimaryActor.Position);
+        _rayTarget = Raid.WithoutSlot(false, true, true).ClosestTo(Module.PrimaryActor.Position, _tetherTarget);
         if (_rayTarget != null)
         {
             _rayDirection = Angle.FromDirection(_rayTarget.Position - Module.PrimaryActor.Position);
-            _inRay = Raid.WithSlot(false, true, true).InShape(_rayShape, Module.PrimaryActor.Position, _rayDirection).Mask();
+            _inRay = Raid.WithSlot(false, true, true).MaskInShape(_rayShape, Module.PrimaryActor.Position, _rayDirection);
         }
     }
 
@@ -29,11 +29,11 @@ sealed class Coherence(BossModule module) : Components.CastCounter(module, (uint
         {
             if (actor.Role != Role.Tank)
             {
-                hints.Add("Pass tether to tank!");
+                hints.Add("把连线传给坦克！");
             }
-            else if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _aoeRadius).Any())
+            else if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _aoeRadius))
             {
-                hints.Add("GTFO from raid!");
+                hints.Add("远离队友！");
             }
         }
         else if (actor == _rayTarget)

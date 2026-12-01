@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P12S2PallasAthena;
+namespace BossMod.Endwalker.Savage.P12S2PallasAthena;
 
 abstract class Ekpyrosis(BossModule module, uint aid) : Components.SimpleAOEs(module, aid, 19f); // TODO: verify falloff
 sealed class EkpyrosisProximityV(BossModule module) : Ekpyrosis(module, (uint)AID.EkpyrosisProximityV);
@@ -32,7 +32,7 @@ sealed class EkpyrosisExaflare(BossModule module) : Components.Exaflare(module, 
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}");
         }
     }
 }

@@ -1,7 +1,7 @@
 namespace BossMod.Dawntrail.Raid.M08NHowlingBlade;
 
 sealed class ExtraplanarTitanicPursuit(BossModule module) : Components.RaidwideCasts(module, [(uint)AID.ExtraplanarPursuit, (uint)AID.TitanicPursuit]);
-sealed class RavenousSaber(BossModule module) : Components.RaidwideCast(module, (uint)AID.RavenousSaber5, "Raidwide x5");
+sealed class RavenousSaber(BossModule module) : Components.RaidwideCast(module, (uint)AID.RavenousSaber5, "全屏伤害 ×5");
 sealed class GreatDivide(BossModule module) : Components.CastSharedTankbuster(module, (uint)AID.GreatDivide, new AOEShapeRect(60f, 3f));
 sealed class Heavensearth1(BossModule module) : Components.StackWithCastTargets(module, (uint)AID.Heavensearth1, 6, 8, 8);
 sealed class Heavensearth2(BossModule module) : Components.StackWithCastTargets(module, (uint)AID.Heavensearth2, 6, 8, 8);

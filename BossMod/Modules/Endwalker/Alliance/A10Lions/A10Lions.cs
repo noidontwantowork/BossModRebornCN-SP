@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Alliance.A10Lions;
+namespace BossMod.Endwalker.Alliance.A10Lions;
 
 class DoubleImmolation(BossModule module) : Components.RaidwideCast(module, (uint)AID.DoubleImmolation);
 
@@ -6,7 +6,7 @@ class A10LionsStates : StateMachineBuilder
 {
     public A10LionsStates(A10Lions module) : base(module)
     {
-        SimplePhase(default, id => SimpleState(id, 600f, "???"), "Single phase")
+        SimplePhase(default, id => SimpleState(id, 600f, "???"), "单阶段")
             .ActivateOnEnter<DoubleImmolation>()
             .ActivateOnEnter<SlashAndBurn>()
             .ActivateOnEnter<RoaringBlaze>()

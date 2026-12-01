@@ -195,7 +195,7 @@ sealed class Ex1ValigarmandaStates : StateMachineBuilder
         ComponentCondition<VolcanicDrop>(id, 0.9f, static comp => comp.AOE.Length != 0)
             .ActivateOnEnter<VolcanicDrop>();
         FireVolcanicDropMid(id + 0x100u, 7.2f);
-        ComponentCondition<VolcanicDropPuddle>(id + 0x200u, 1.6f, static comp => comp.Casters.Count == 0, "Puddles resolve")
+        ComponentCondition<VolcanicDropPuddle>(id + 0x200u, 1.6f, static comp => comp.Casters.Count == 0, "地面范围攻击结算")
             .DeactivateOnExit<VolcanicDropPuddle>();
     }
 
@@ -404,10 +404,10 @@ sealed class Ex1ValigarmandaStates : StateMachineBuilder
         Cast(id, AID.RuinForetold, delay, 5f, "Raidwide")
             .SetHint(StateMachine.StateHint.Raidwide);
         Targetable(id + 0x10u, false, 0.9f, "首领消失");
-        ComponentCondition<Beacons>(id + 0x11, 1.0f, static comp => comp.ActiveActors.Any(), "Adds appear")
+        ComponentCondition<Beacons>(id + 0x11, 1.0f, static comp => comp.AnyActive(), "小怪出现")
             .ActivateOnEnter<Beacons>()
             .SetHint(StateMachine.StateHint.DowntimeEnd);
-        Targetable(id + 0x100u, true, 50f, "Adds enrage") // boss becomes targetable immediately when last adds becomes untargetable
+        Targetable(id + 0x100u, true, 50f, "小怪狂暴") // boss becomes targetable immediately when last adds becomes untargetable
             .ActivateOnEnter<CalamitousCry>() // 7.2s, then every 6s
             .ActivateOnEnter<CalamitousEcho>() // 7.2s, then every 6s
             .DeactivateOnExit<CalamitousCry>()
@@ -418,11 +418,11 @@ sealed class Ex1ValigarmandaStates : StateMachineBuilder
     private void Tulidisaster(uint id, float delay)
     {
         Cast(id, AID.Tulidisaster, delay, 7f);
-        ComponentCondition<Tulidisaster1>(id + 0x10, 3.2f, static comp => comp.NumCasts > 0, "Raidwide 1")
+        ComponentCondition<Tulidisaster1>(id + 0x10, 3.2f, static comp => comp.NumCasts > 0, "全屏伤害 1")
             .ActivateOnEnter<Tulidisaster1>()
             .DeactivateOnExit<Tulidisaster1>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<Tulidisaster2>(id + 0x20u, 8.5f, static comp => comp.NumCasts > 0, "Raidwide 2")
+        ComponentCondition<Tulidisaster2>(id + 0x20u, 8.5f, static comp => comp.NumCasts > 0, "全屏伤害 2")
             .ActivateOnEnter<Tulidisaster2>()
             .DeactivateOnExit<Tulidisaster2>()
             .SetHint(StateMachine.StateHint.Raidwide);
@@ -444,11 +444,11 @@ sealed class Ex1ValigarmandaStates : StateMachineBuilder
     private void Enrage(uint id, float delay)
     {
         Cast(id, AID.TulidisasterEnrage, delay, 7f);
-        ComponentCondition<TulidisasterEnrage1>(id + 0x10u, 3.2f, static comp => comp.NumCasts > 0, "Raidwide 1")
+        ComponentCondition<TulidisasterEnrage1>(id + 0x10u, 3.2f, static comp => comp.NumCasts > 0, "全屏伤害 1")
             .ActivateOnEnter<TulidisasterEnrage1>()
             .DeactivateOnExit<TulidisasterEnrage1>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<TulidisasterEnrage2>(id + 0x20u, 8.5f, static comp => comp.NumCasts > 0, "Raidwide 2")
+        ComponentCondition<TulidisasterEnrage2>(id + 0x20u, 8.5f, static comp => comp.NumCasts > 0, "全屏伤害 2")
             .ActivateOnEnter<TulidisasterEnrage2>()
             .DeactivateOnExit<TulidisasterEnrage2>()
             .SetHint(StateMachine.StateHint.Raidwide);

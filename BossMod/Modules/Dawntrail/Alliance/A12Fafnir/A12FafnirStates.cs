@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Alliance.A12Fafnir;
+namespace BossMod.Dawntrail.Alliance.A12Fafnir;
 
 sealed class A12FafnirStates : StateMachineBuilder
 {
@@ -118,7 +118,7 @@ sealed class A12FafnirStates : StateMachineBuilder
     private void HurricaneWingRaidwide(uint id, float delay)
     {
         Cast(id, AID.HurricaneWingRaidwide, delay, 3f);
-        ComponentCondition<HurricaneWingRaidwide>(id + 0x10u, 2.7f, static comp => comp.NumCasts > 0, "Raidwide 1")
+        ComponentCondition<HurricaneWingRaidwide>(id + 0x10u, 2.7f, static comp => comp.NumCasts > 0, "全屏伤害 1")
             .ActivateOnEnter<HurricaneWingRaidwide>()
             .SetHint(StateMachine.StateHint.Raidwide);
         ComponentCondition<HurricaneWingRaidwide>(id + 0x20u, 8.5f, static comp => comp.NumCasts >= 9, "Raidwide 9")

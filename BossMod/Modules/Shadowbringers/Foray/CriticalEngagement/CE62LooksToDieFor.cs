@@ -135,7 +135,7 @@ sealed class CloudToGround(BossModule module) : Components.Exaflare(module, 5f)
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}");
         }
     }
 }
@@ -218,5 +218,6 @@ public sealed class CE62LooksToDieFor(WorldState ws, Actor primary) : BossModule
     public const float ArenaRadius = 30f;
     public const float SafeRadius = 20f;
 
-    protected override bool CheckPull() => base.CheckPull() && Raid.Player()!.Position.InCircle(Arena.Center, SafeRadius);
+    protected override bool CheckPull() => base.CheckPull() && Raid.Player() is Actor player && player.Position.InCircle(Arena.Center, SafeRadius);
+
 }

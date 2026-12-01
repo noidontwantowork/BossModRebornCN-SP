@@ -1,4 +1,4 @@
-﻿namespace BossMod.RealmReborn.Dungeon.D10StoneVigil.D102Koshchei;
+namespace BossMod.RealmReborn.Dungeon.D10StoneVigil.D102Koshchei;
 
 public enum OID : uint
 {
@@ -49,7 +49,7 @@ class Typhoon(BossModule module) : Components.Exaflare(module, 3f)
             var line = FindLine(caster.PosRot.Z);
             if (line == null)
             {
-                ReportError($"Failed to find entry for {caster.InstanceID:X} @ {caster.Position}");
+                ReportError($"找不到施法者 {caster.InstanceID:X} @ {caster.Position}");
                 return;
             }
 

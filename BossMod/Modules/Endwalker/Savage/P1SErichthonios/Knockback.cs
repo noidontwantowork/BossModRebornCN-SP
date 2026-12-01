@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P1SErichthonios;
+namespace BossMod.Endwalker.Savage.P1SErichthonios;
 
 // state related to knockback + aoe mechanic
 // TODO: i'm not quite happy with implementation, consider revising...
@@ -51,7 +51,7 @@ sealed class Knockback : BossComponent
                 {
                     hints.Add("GTFO from co-tank!");
                 }
-                if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, aoeRange).Count() < 7)
+                if (Raid.WithoutSlot(false, true, true).CountInRadius(actor.Position, aoeRange) - 1 < 7 /* minus self */)
                 {
                     hints.Add("Stack with raid!");
                 }
@@ -63,9 +63,9 @@ sealed class Knockback : BossComponent
                 {
                     hints.Add("Press invul!");
                 }
-                if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, aoeRange).Any())
+                if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, aoeRange))
                 {
-                    hints.Add("GTFO from raid!");
+                    hints.Add("远离队友！");
                 }
             }
         }

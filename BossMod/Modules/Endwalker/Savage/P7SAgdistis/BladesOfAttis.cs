@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P7SAgdistis;
+namespace BossMod.Endwalker.Savage.P7SAgdistis;
 
 sealed class BladesOfAttis(BossModule module) : Components.Exaflare(module, 7f)
 {
@@ -27,7 +27,7 @@ sealed class BladesOfAttis(BossModule module) : Components.Exaflare(module, 7f)
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}");
         }
     }
 }

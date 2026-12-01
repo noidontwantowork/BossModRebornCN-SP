@@ -1,10 +1,10 @@
-﻿namespace BossMod.Endwalker.Savage.P8S1Hephaistos;
+namespace BossMod.Endwalker.Savage.P8S1Hephaistos;
 
 sealed class P8S1States : StateMachineBuilder
 {
     public P8S1States(BossModule module) : base(module)
     {
-        SimplePhase(0u, SinglePhase, "Single phase")
+        SimplePhase(0u, SinglePhase, "单阶段")
             .Raw.Update = () => Module.PrimaryActor.IsDestroyed;
     }
 

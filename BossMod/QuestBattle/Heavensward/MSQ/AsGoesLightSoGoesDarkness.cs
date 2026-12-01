@@ -43,7 +43,7 @@ public sealed class AsGoesLightSoGoesDarkness(WorldState ws) : QuestBattle(ws)
             EventState(OID.VaultDoor1).Named("敌群 1").WithConnection(new Vector3(16, -300, 30)),
             EventState(OID.VaultDoor2).Named("难民 2").WithConnection(new Vector3(52, -300, -30)),
             EventState(OID.ArenaDoor).Named("敌群 2").WithConnection(new Vector3(-30, -300, -75)),
-            EventState(OID.VaultDoor3).Named("Cutscene").WithConnection(new Vector3(-17.5f, -292, -100)),
+            EventState(OID.VaultDoor3).Named("过场动画").WithConnection(new Vector3(-17.5f, -292, -100)),
 
             Refugee(OID.Refugee3)
                 .Named("Refugee 3+4")

@@ -1,52 +1,52 @@
-namespace BossMod.Autorotation;
+﻿namespace BossMod.Autorotation;
 
-[ConfigDisplay(Name = "自动循环（非 Combat Reborn 支持）", Order = 5)]
+[ConfigDisplay(Name = "Autorotation (Unsupported by Combat Reborn)", Order = 5)]
 public sealed class AutorotationConfig : ConfigNode
 {
-    [PropertyDisplay("显示游戏内界面")]
+    [PropertyDisplay("Show in-game UI")]
     public bool ShowUI = false;
 
     public enum DtrStatus
     {
-        [PropertyDisplay("已禁用")]
+        [PropertyDisplay("Disabled")]
         None,
-        [PropertyDisplay("仅文字")]
+        [PropertyDisplay("Text only")]
         TextOnly,
-        [PropertyDisplay("带图标")]
+        [PropertyDisplay("With icon")]
         Icon
     }
 
-    [PropertyDisplay("在服务器信息栏显示自动循环预设")]
+    [PropertyDisplay("Show active presets in server bar")]
     [PropertyRadio]
     public DtrStatus ShowDTR = DtrStatus.None;
 
-    [PropertyDisplay("隐藏 VBM 默认预设", tooltip: "如果你已创建了自己的预设且不再需要内置默认预设，此选项将阻止其在自动循环和预设编辑器窗口中显示。")]
+    [PropertyDisplay("Hide VBM default presets", tooltip: "If you don't need the included VBM Default, VBM AI and VBM Multibox presets, this option will prevent them from being shown in the Autorotation, AI and Preset Editor windows.")]
     public bool HideDefaultPresets = true;
 
     public bool SuggestHealerAI = true;
 
-    [PropertyDisplay("显示身位提示", tooltip: "显示身位技能提示，指示移动到目标侧面或背面")]
+    [PropertyDisplay("Show positional hints in world", tooltip: "Show tips for positional abilities, indicating to move to the flank or rear of your target")]
     public bool ShowPositionals = false;
 
-    [PropertyDisplay("跟随 RotationSolverReborn 期望的身位", tooltip: "启用后，\"杂项 AI：前往指定身位\"循环模块将忽略其身位轨道设置，改用 RotationSolverReborn 通过 IPC 请求的身位（不适用于练习木桩）")]
+    [PropertyDisplay("Follow RotationSolverReborn's desired positional", tooltip: "When enabled, the 'Misc AI: Goes to specified positional' rotation module will override its Positional track setting and instead use the positional currently requested by RotationSolverReborn over IPC (Does not apply to Target Dummies)")]
     public bool FollowRSRDesiredPositional = true;
 
-    [PropertyDisplay("死亡时自动关闭自动循环")]
+    [PropertyDisplay("Automatically disable autorotation on death")]
     public bool ClearPresetOnDeath = true;
 
-    [PropertyDisplay("脱战时自动关闭自动循环")]
+    [PropertyDisplay("Automatically disable autorotation when exiting combat")]
     public bool ClearPresetOnCombatEnd = false;
 
-    [PropertyDisplay("触发诱饵陷阱时自动关闭自动循环", tooltip: "仅适用于深层迷宫")]
+    [PropertyDisplay("Automatically disable autorotation if a Luring Trap is triggered", tooltip: "Only applicable in Deep Dungeons")]
     public bool ClearPresetOnLuring = false;
 
-    [PropertyDisplay("脱战时自动重新启用强制关闭的自动循环")]
+    [PropertyDisplay("Automatically reenable force-disabled autorotation when exiting combat")]
     public bool ClearForceDisableOnCombatEnd = true;
 
-    [PropertyDisplay("提前开怪阈值", tooltip: "倒计时大于此值时有人进入战斗，视为抢开，自动循环将被强制关闭")]
+    [PropertyDisplay("Early pull threshold", tooltip: "If someone enters combat with a boss when the countdown is longer than this value, it's consider a ninja-pull and autorotation is force disabled")]
     [PropertySlider(0, 30, Speed = 1)]
     public float EarlyPullThreshold = 1.5f;
 
-    [PropertyDisplay("无倒计时开怪时禁用自动循环", tooltip: "仅当您启用了冷却规划时生效。")]
+    [PropertyDisplay("Disable autorotation if the boss is pulled without a countdown", tooltip: "Only applies if you have a cooldown plan active.")]
     public bool PlannedPullSafety = true;
 }

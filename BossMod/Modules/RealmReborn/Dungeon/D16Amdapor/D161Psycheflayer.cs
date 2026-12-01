@@ -1,4 +1,4 @@
-﻿namespace BossMod.RealmReborn.Dungeon.D16Amdapor.D161Psycheflayer;
+namespace BossMod.RealmReborn.Dungeon.D16Amdapor.D161Psycheflayer;
 
 public enum OID : uint
 {
@@ -40,7 +40,7 @@ class D161PsycheflayerStates : StateMachineBuilder
 {
     public D161PsycheflayerStates(D161Psycheflayer module) : base(module)
     {
-        SimplePhase(default, id => { SimpleState(id, 10000f, "Enrage"); }, "Boss death")
+        SimplePhase(default, id => { SimpleState(id, 10000f, "Enrage"); }, "首领倒下")
             .ActivateOnEnter<VoidFireCleave>()
             .ActivateOnEnter<VoidFireAOE>()
             .ActivateOnEnter<VoidThunder>()

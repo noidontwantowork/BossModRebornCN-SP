@@ -38,7 +38,7 @@ public enum AID : uint
 }
 
 sealed class SundersealRoar(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.SundersealRoarVisual, (uint)AID.SundersealRoar, 0.9d);
-sealed class Gigaflare(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.GigaflareVisual, (uint)AID.Gigaflare, 0.9d, "Raidwide + bleed");
+sealed class Gigaflare(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.GigaflareVisual, (uint)AID.Gigaflare, 0.9d, "全屏伤害并附加出血");
 sealed class VoidThunderIII(BossModule module) : Components.SimpleAOEs(module, (uint)AID.VoidThunderIII, new AOEShapeRect(60f, 4f), 4);
 sealed class TidalBreath(BossModule module) : Components.SimpleAOEs(module, (uint)AID.TidalBreath, new AOEShapeCone(40f, 90f.Degrees()));
 sealed class KarmicDrain(BossModule module) : Components.SimpleAOEs(module, (uint)AID.KarmicDrain, new AOEShapeCone(60f, 30f.Degrees()), 3);
@@ -117,5 +117,5 @@ public sealed class CE108CalamityBound(WorldState ws, Actor primary) : BossModul
         }
     }
 
-    protected override bool CheckPull() => base.CheckPull() && Raid.Player()!.Position.InCircle(Arena.Center, 25f);
+    protected override bool CheckPull() => base.CheckPull() && Raid.Player() is Actor player && player.Position.InCircle(Arena.Center, 25f);
 }

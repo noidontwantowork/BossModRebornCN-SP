@@ -69,7 +69,7 @@ sealed class FTB1DemonTabletStates : StateMachineBuilder
             .DeactivateOnExit<LandingMedium>()
             .DeactivateOnExit<LandingSmall>()
             .DeactivateOnExit<RayOfIgnorance>();
-        ComponentCondition<DemonographTowers>(id + 0x10u, 4.5f, comp => comp.NumCasts != 0, "Towers resolve")
+        ComponentCondition<DemonographTowers>(id + 0x10u, 4.5f, comp => comp.NumCasts != 0, "踩塔结算")
             .SetHint(StateMachine.StateHint.Tankbuster)
             .DeactivateOnExit<DemonographTowers>();
     }
@@ -142,7 +142,7 @@ sealed class FTB1DemonTabletStates : StateMachineBuilder
             .DeactivateOnExit<LandingSmall>();
         ComponentCondition<EraseGravity>(id + 0x20u, 3.5f, comp => comp.NumCasts != 0, "Levitation buffs")
             .DeactivateOnExit<EraseGravity>();
-        ComponentCondition<GravityTowers>(id + 0x30u, 5.7f, comp => comp.NumCasts != 0, "Towers resolve")
+        ComponentCondition<GravityTowers>(id + 0x30u, 5.7f, comp => comp.NumCasts != 0, "踩塔结算")
             .DeactivateOnExit<GravityTowers>();
         ComponentCondition<LandingCircle>(id + 0x40u, 6.4f, comp => comp.NumCasts != 0, "Circle AOEs")
             .ActivateOnEnter<LandingCircle>()

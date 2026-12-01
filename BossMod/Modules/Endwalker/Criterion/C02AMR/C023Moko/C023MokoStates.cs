@@ -55,11 +55,11 @@ abstract class C023MokoStates : StateMachineBuilder
         AID[] restCasts = _savage
             ? [AID.STripleKasumiGiriOutFrontRest, AID.STripleKasumiGiriOutRightRest, AID.STripleKasumiGiriOutBackRest, AID.STripleKasumiGiriOutLeftRest, AID.STripleKasumiGiriInFrontRest, AID.STripleKasumiGiriInRightRest, AID.STripleKasumiGiriInBackRest, AID.STripleKasumiGiriInLeftRest]
             : [AID.NTripleKasumiGiriOutFrontRest, AID.NTripleKasumiGiriOutRightRest, AID.NTripleKasumiGiriOutBackRest, AID.NTripleKasumiGiriOutLeftRest, AID.NTripleKasumiGiriInFrontRest, AID.NTripleKasumiGiriInRightRest, AID.NTripleKasumiGiriInBackRest, AID.NTripleKasumiGiriInLeftRest];
-        CastMulti(id, firstCasts, delay, 12f, "Cleave 1")
+        CastMulti(id, firstCasts, delay, 12f, "顺劈 1")
             .ActivateOnEnter<TripleKasumiGiri>()
             .SetHint(StateMachine.StateHint.PositioningStart);
-        CastMulti(id + 0x10u, restCasts, 2.1f, 1f, "Cleave 2");
-        return CastMulti(id + 0x20u, restCasts, 2.1f, 1f, "Cleave 3")
+        CastMulti(id + 0x10u, restCasts, 2.1f, 1f, "顺劈 2");
+        return CastMulti(id + 0x20u, restCasts, 2.1f, 1f, "顺劈 3")
             .DeactivateOnExit<TripleKasumiGiri>()
             .SetHint(StateMachine.StateHint.PositioningEnd);
     }
@@ -129,7 +129,7 @@ abstract class C023MokoStates : StateMachineBuilder
         ComponentCondition<AccursedEdge>(id + 0x32u, 0.1f, static comp => comp.NumCasts > 0, "Jump/bait 1") // also first clearout
             .DeactivateOnExit<AccursedEdge>();
         ComponentCondition<IaiGiriResolve>(id + 0x40u, 2.8f, static comp => comp.NumCasts >= 2, "Cleave back");
-        ComponentCondition<IaiGiriResolve>(id + 0x50u, 3.1f, static comp => comp.NumCasts >= 4, "Cleave 2")
+        ComponentCondition<IaiGiriResolve>(id + 0x50u, 3.1f, static comp => comp.NumCasts >= 4, "顺劈 2")
             .DeactivateOnExit<DoubleIaiGiriBait>() // note: this could be deactivated early, but we want to make sure resolve components picks up everything
             .DeactivateOnExit<Clearout>() // TODO: last aoe ~1.2s before?..
             .DeactivateOnExit<IaiGiriResolve>();
@@ -145,7 +145,7 @@ abstract class C023MokoStates : StateMachineBuilder
            .DeactivateOnExit<AccursedEdge>();
         ComponentCondition<IaiGiriResolve>(id + 0x120u, 2.8f, static comp => comp.NumCasts >= 2, "Cleave back")
             .DeactivateOnExit<DoubleIaiGiriBait>(); // note: this could be deactivated early, but we want to make sure resolve components picks up everything
-        ComponentCondition<IaiGiriResolve>(id + 0x130u, 3.1f, static comp => comp.NumCasts >= 4, "Cleave 2")
+        ComponentCondition<IaiGiriResolve>(id + 0x130u, 3.1f, static comp => comp.NumCasts >= 4, "顺劈 2")
             .DeactivateOnExit<Clearout>() // TODO: last aoe ~1.2s before?..
             .DeactivateOnExit<IaiGiriResolve>();
 

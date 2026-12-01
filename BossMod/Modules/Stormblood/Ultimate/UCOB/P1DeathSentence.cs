@@ -1,4 +1,4 @@
-﻿namespace BossMod.Stormblood.Ultimate.UCOB;
+namespace BossMod.Stormblood.Ultimate.UCOB;
 
 // TODO: generalize to tankswap
 sealed class P1DeathSentence(BossModule module) : BossComponent(module)
@@ -13,7 +13,7 @@ sealed class P1DeathSentence(BossModule module) : BossComponent(module)
 
         if (actor.InstanceID == _targetId)
         {
-            hints.Add("Pass aggro!");
+            hints.Add("转移仇恨！");
         }
         else if (actor.Role == Role.Tank)
         {

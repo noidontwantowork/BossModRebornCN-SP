@@ -1,4 +1,4 @@
-﻿namespace BossMod.RealmReborn.Dungeon.D13CastrumMeridianum.D131BlackEft;
+namespace BossMod.RealmReborn.Dungeon.D13CastrumMeridianum.D131BlackEft;
 
 public enum OID : uint
 {
@@ -23,7 +23,7 @@ public enum AID : uint
     MagitekCannon = 28775 // Boss->location, 3.0s cast, range 6 circle aoe
 }
 
-class IncendiarySupport(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.IncendiarySupportVisual, (uint)AID.IncendiarySupport, 1f, "Raidwide x3");
+class IncendiarySupport(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.IncendiarySupportVisual, (uint)AID.IncendiarySupport, 1f, "全屏伤害 ×3");
 class HighPoweredMagitekRay(BossModule module) : Components.SimpleAOEs(module, (uint)AID.HighPoweredMagitekRay, new AOEShapeRect(50f, 2f));
 class MagitekCannon(BossModule module) : Components.SimpleAOEs(module, (uint)AID.MagitekCannon, 6f);
 

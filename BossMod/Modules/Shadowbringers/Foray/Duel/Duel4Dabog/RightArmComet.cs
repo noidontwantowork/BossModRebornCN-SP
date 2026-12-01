@@ -1,4 +1,4 @@
-﻿namespace BossMod.Shadowbringers.Foray.Duel.Duel4Dabog;
+namespace BossMod.Shadowbringers.Foray.Duel.Duel4Dabog;
 
 class RightArmComet(BossModule module, uint aid, float distance) : Components.SimpleKnockbacks(module, aid, distance, shape: new AOEShapeCircle(_radius))
 {
@@ -18,7 +18,7 @@ class RightArmComet(BossModule module, uint aid, float distance) : Components.Si
             ref readonly var c = ref casters[i];
             if (!Shape!.Check(actor.Position, c.Origin, default))
             {
-                hints.Add("Soak the tower!");
+                hints.Add("踩塔！");
                 return;
             }
         }

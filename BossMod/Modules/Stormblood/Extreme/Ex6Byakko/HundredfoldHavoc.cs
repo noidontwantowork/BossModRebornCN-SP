@@ -1,4 +1,4 @@
-﻿namespace BossMod.Stormblood.Extreme.Ex6Byakko;
+namespace BossMod.Stormblood.Extreme.Ex6Byakko;
 
 sealed class HundredfoldHavoc(BossModule module) : Components.Exaflare(module, 5f)
 {
@@ -28,7 +28,7 @@ sealed class HundredfoldHavoc(BossModule module) : Components.Exaflare(module, 5
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}");
         }
     }
 }

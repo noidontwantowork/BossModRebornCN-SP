@@ -76,8 +76,8 @@ sealed class A14ShadowLordStates : StateMachineBuilder
     private State GigaSlash(uint id, float delay)
     {
         CastMulti(id, [AID.GigaSlashL, AID.GigaSlashR], delay, 11f);
-        ComponentCondition<GigaSlash>(id + 2u, 1f, static comp => comp.NumCasts > 0, "Cleave 1");
-        return ComponentCondition<GigaSlash>(id + 0x10u, 2.1f, static comp => comp.NumCasts > 1, "Cleave 2")
+        ComponentCondition<GigaSlash>(id + 2u, 1f, static comp => comp.NumCasts > 0, "顺劈 1");
+        return ComponentCondition<GigaSlash>(id + 0x10u, 2.1f, static comp => comp.NumCasts > 1, "顺劈 2")
             .ExecOnExit<GigaSlash>(static comp => comp.NumCasts = 0);
     }
 
@@ -169,9 +169,9 @@ sealed class A14ShadowLordStates : StateMachineBuilder
     private State GigaSlashNightfall(uint id, float delay, bool removeComponent = true)
     {
         CastMulti(id, [AID.GigaSlashNightfallLRF, AID.GigaSlashNightfallLRB, AID.GigaSlashNightfallRLF, AID.GigaSlashNightfallRLB], delay, 14f);
-        ComponentCondition<GigaSlash>(id + 2u, 1f, static comp => comp.NumCasts > 0, "Cleave 1");
-        ComponentCondition<GigaSlash>(id + 0x10u, 2.1f, static comp => comp.NumCasts > 1, "Cleave 2");
-        var comp = ComponentCondition<GigaSlash>(id + 0x11u, 2.1f, static comp => comp.NumCasts > 2, "Cleave 3");
+        ComponentCondition<GigaSlash>(id + 2u, 1f, static comp => comp.NumCasts > 0, "顺劈 1");
+        ComponentCondition<GigaSlash>(id + 0x10u, 2.1f, static comp => comp.NumCasts > 1, "顺劈 2");
+        var comp = ComponentCondition<GigaSlash>(id + 0x11u, 2.1f, static comp => comp.NumCasts > 2, "顺劈 3");
         if (removeComponent)
         {
             comp.ExecOnExit<GigaSlash>(static comp => comp.NumCasts = 0);
@@ -185,8 +185,8 @@ sealed class A14ShadowLordStates : StateMachineBuilder
         GigaSlashNightfall(id + 0x100u, 3.1f, false);
 
         CastStartMulti(id + 0x200u, [AID.ImplosionL, AID.ImplosionR], 7.5f);
-        ComponentCondition<GigaSlash>(id + 0x201u, 1.5f, static comp => comp.NumCasts > 3, "Cleave 4");
-        ComponentCondition<GigaSlash>(id + 0x202u, 2.1f, static comp => comp.NumCasts > 4, "Cleave 5")
+        ComponentCondition<GigaSlash>(id + 0x201u, 1.5f, static comp => comp.NumCasts > 3, "顺劈 4");
+        ComponentCondition<GigaSlash>(id + 0x202u, 2.1f, static comp => comp.NumCasts > 4, "顺劈 5")
             .ExecOnExit<GigaSlash>(static comp => comp.NumCasts = 0);
         CastEnd(id + 0x203u, 4.4f);
         ComponentCondition<Implosion>(id + 0x204u, 1f, static comp => comp.NumCasts > 0, "Circle + cleave 1");
@@ -223,8 +223,8 @@ sealed class A14ShadowLordStates : StateMachineBuilder
     private void DamningStrikes(uint id, float delay)
     {
         CastMulti(id, [AID.DamningStrikes1, AID.DamningStrikes2], delay, 8f); // note: alt cast is longer by 0.7s, whatever...
-        ComponentCondition<DamningStrikes>(id + 2u, 2.5f, static comp => comp.NumCasts >= 1, "Tower 1");
-        ComponentCondition<DamningStrikes>(id + 3u, 2.5f, static comp => comp.NumCasts >= 2, "Tower 2");
+        ComponentCondition<DamningStrikes>(id + 2u, 2.5f, static comp => comp.NumCasts >= 1, "踩塔 1");
+        ComponentCondition<DamningStrikes>(id + 3u, 2.5f, static comp => comp.NumCasts >= 2, "踩塔 2");
         ComponentCondition<DamningStrikes>(id + 4u, 2.7f, static comp => comp.NumCasts >= 3, "Tower 3")
             .ExecOnExit<DamningStrikes>(static comp => comp.NumCasts = 0);
     }
@@ -240,9 +240,9 @@ sealed class A14ShadowLordStates : StateMachineBuilder
         ComponentCondition<DarkNebula>(id + 0x25u, 3f, static comp => comp.NumCasts > 3, "Knockback 4")
             .ExecOnExit<DarkNebula>(static comp => comp.NumCasts = 0);
         CastEnd(id + 0x26u, 9.4f);
-        ComponentCondition<GigaSlash>(id + 0x30u, 1f, static comp => comp.NumCasts > 0, "Cleave 1");
-        ComponentCondition<GigaSlash>(id + 0x31u, 2.1f, static comp => comp.NumCasts > 1, "Cleave 2");
-        ComponentCondition<GigaSlash>(id + 0x32u, 2.1f, static comp => comp.NumCasts > 2, "Cleave 3")
+        ComponentCondition<GigaSlash>(id + 0x30u, 1f, static comp => comp.NumCasts > 0, "顺劈 1");
+        ComponentCondition<GigaSlash>(id + 0x31u, 2.1f, static comp => comp.NumCasts > 1, "顺劈 2");
+        ComponentCondition<GigaSlash>(id + 0x32u, 2.1f, static comp => comp.NumCasts > 2, "顺劈 3")
             .ExecOnExit<GigaSlash>(static comp => comp.NumCasts = 0);
     }
 

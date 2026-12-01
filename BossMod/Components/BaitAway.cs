@@ -38,7 +38,7 @@ public class GenericBaitAway(BossModule module, uint aid = default, bool alwaysD
     public BitMask ForbiddenPlayers; // these players should avoid baiting
     public List<Bait> CurrentBaits = [];
     public AIHints.PredictedDamageType DamageType = damageType;
-    public const string BaitAwayHint = "Bait away from raid!";
+    public const string BaitAwayHint = "远离队友引导！";
     public bool AllowPetTargets;
 
     public List<Bait> ActiveBaits
@@ -881,7 +881,7 @@ public class GenericBaitProximity(BossModule module, bool alwaysDrawOtherBaits =
     public bool IgnoreOtherBaits; // if true, don't show hints/aoes for baits by others
     public PlayerPriority BaiterPriority = PlayerPriority.Interesting;
     public List<Bait> CurrentBaits = [];
-    public const string BaitAwayHint = "Bait away from raid!";
+    public const string BaitAwayHint = "远离队友引导！";
     public const string BaitAOEHint = "GTFO from baited AOE!";
 
     public List<Bait> ActiveBaits

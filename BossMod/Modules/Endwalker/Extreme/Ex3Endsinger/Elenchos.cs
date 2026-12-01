@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Extreme.Ex3Endsigner;
+namespace BossMod.Endwalker.Extreme.Ex3Endsigner;
 
 sealed class Elenchos(BossModule module) : BossComponent(module)
 {
@@ -10,8 +10,11 @@ sealed class Elenchos(BossModule module) : BossComponent(module)
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        if (_aoeCenter.Check(actor.Position, _center) || _sides.Any(s => _aoeSides.Check(actor.Position, s)))
-            hints.Add("GTFO from aoe!");
+        var inAOE = _aoeCenter.Check(actor.Position, _center);
+        for (var i = 0; i < _sides.Count && !inAOE; ++i)
+            inAOE = _aoeSides.Check(actor.Position, _sides[i]);
+        if (inAOE)
+            hints.Add("躲开范围攻击！");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

@@ -29,10 +29,10 @@ sealed class Un2SephirotStates : StateMachineBuilder
 
     private void Phase1Start(uint id, float delay)
     {
-        ComponentCondition<P1TripleTrial>(id, delay, static comp => comp.NumCasts >= 1, "Cleave 1")
+        ComponentCondition<P1TripleTrial>(id, delay, static comp => comp.NumCasts >= 1, "顺劈 1")
             .ActivateOnEnter<P1TripleTrial>()
             .SetHint(StateMachine.StateHint.Tankbuster);
-        ComponentCondition<P1TripleTrial>(id + 0x10u, 14.3f, static comp => comp.NumCasts >= 2, "Cleave 2")
+        ComponentCondition<P1TripleTrial>(id + 0x10u, 14.3f, static comp => comp.NumCasts >= 2, "顺劈 2")
             .DeactivateOnExit<P1TripleTrial>()
             .SetHint(StateMachine.StateHint.Tankbuster);
     }
@@ -90,7 +90,7 @@ sealed class Un2SephirotStates : StateMachineBuilder
             .SetHint(StateMachine.StateHint.DowntimeStart);
         Condition(id + 1u, 2.6f, () => _module.Enemies((uint)OID.Cochma).Any(c => c.IsTargetable), "Initial adds")
             .SetHint(StateMachine.StateHint.DowntimeEnd);
-        SimpleState(id + 0xFF0000u, 10000f, "Adds enrage");
+        SimpleState(id + 0xFF0000u, 10000f, "小怪狂暴");
     }
 
     private void Phase3(uint id)

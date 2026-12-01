@@ -53,10 +53,10 @@ sealed class Ex6GuardianArkveldStates : StateMachineBuilder
 
     private void WyvernsRadianceCleave(uint id, float delay)
     {
-        ComponentCondition<WyvernsRadianceCleave>(id, delay, comp => comp.NumCasts != 0, "Cleave 1")
+        ComponentCondition<WyvernsRadianceCleave>(id, delay, comp => comp.NumCasts != 0, "顺劈 1")
             .ActivateOnEnter<ChainbladeBlow>()
             .ActivateOnEnter<WyvernsRadianceCleave>();
-        ComponentCondition<WyvernsRadianceCleave>(id + 0x10u, 4.1f, comp => comp.NumCasts == 2, "Cleave 2")
+        ComponentCondition<WyvernsRadianceCleave>(id + 0x10u, 4.1f, comp => comp.NumCasts == 2, "顺劈 2")
             .DeactivateOnExit<ChainbladeBlow>()
             .DeactivateOnExit<WyvernsRadianceCleave>();
     }
@@ -138,7 +138,7 @@ sealed class Ex6GuardianArkveldStates : StateMachineBuilder
             .ActivateOnEnter<GuardianResonanceTowers>()
             .ActivateOnEnter<WyvernsRadianceGuardianResonanceCircle>();
         ComponentCondition<WyvernsRadianceGuardianResonanceCircle>(id + 0x10u, 3f, comp => comp.Casters.Count != 0, "Baited circles appear");
-        ComponentCondition<GuardianResonanceTowers>(id + 0x20u, 7.9f, comp => comp.NumCasts != 0, "Towers resolve")
+        ComponentCondition<GuardianResonanceTowers>(id + 0x20u, 7.9f, comp => comp.NumCasts != 0, "踩塔结算")
             .DeactivateOnExit<GuardianResonanceTowers>();
         ComponentCondition<WyvernsRadianceGuardianResonanceCircle>(id + 0x30u, 0.1f, comp => comp.Casters.Count == 0, "Baited circles end")
             .DeactivateOnExit<WyvernsRadianceGuardianResonanceCircle>();
@@ -237,12 +237,12 @@ sealed class Ex6GuardianArkveldStates : StateMachineBuilder
 
     private void WyvernsRadianceExaflare2(uint id, float delay)
     {
-        ComponentCondition<WyvernsRadianceExaflare2>(id, delay, comp => comp.NumCasts != 0, "Exaflares start")
+        ComponentCondition<WyvernsRadianceExaflare2>(id, delay, comp => comp.NumCasts != 0, "连续扩散范围开始")
             .ActivateOnEnter<WyvernsRadianceExaflare2>();
-        ComponentCondition<WyvernsRadianceCleave>(id + 0x10u, 10.6f, comp => comp.NumCasts != 0, "Cleave 1")
+        ComponentCondition<WyvernsRadianceCleave>(id + 0x10u, 10.6f, comp => comp.NumCasts != 0, "顺劈 1")
             .ActivateOnEnter<ChainbladeBlow>()
             .ActivateOnEnter<WyvernsRadianceCleave>();
-        ComponentCondition<WyvernsRadianceCleave>(id + 0x20u, 4.1f, comp => comp.NumCasts == 2, "Cleave 2")
+        ComponentCondition<WyvernsRadianceCleave>(id + 0x20u, 4.1f, comp => comp.NumCasts == 2, "顺劈 2")
             .DeactivateOnExit<ChainbladeBlow>()
             .DeactivateOnExit<WyvernsRadianceCleave>();
         ComponentCondition<Roar>(id + 0x30u, 6.6f, comp => comp.NumCasts != 0, "Raidwide")
@@ -265,8 +265,8 @@ sealed class Ex6GuardianArkveldStates : StateMachineBuilder
             .ActivateOnEnter<WyvernsRadianceCleave>()
             .ActivateOnEnter<WyvernsRadianceChainbladeCharge>()
             .DeactivateOnExit<WyvernsRadianceChainbladeCharge>();
-        ComponentCondition<WyvernsRadianceCleave>(id + 0x30u, 5f, comp => comp.NumCasts != 0, "Cleave 1");
-        ComponentCondition<WyvernsRadianceCleave>(id + 0x40u, 4.1f, comp => comp.NumCasts == 2, "Cleave 2")
+        ComponentCondition<WyvernsRadianceCleave>(id + 0x30u, 5f, comp => comp.NumCasts != 0, "顺劈 1");
+        ComponentCondition<WyvernsRadianceCleave>(id + 0x40u, 4.1f, comp => comp.NumCasts == 2, "顺劈 2")
             .DeactivateOnExit<ChainbladeBlow>()
             .DeactivateOnExit<WyvernsRadianceCleave>();
     }
@@ -303,18 +303,18 @@ sealed class Ex6GuardianArkveldStates : StateMachineBuilder
             .ActivateOnEnter<WyvernsRadianceCleave>()
             .ActivateOnEnter<WyvernsRadianceChainbladeCharge>()
             .DeactivateOnExit<WyvernsRadianceChainbladeCharge>();
-        ComponentCondition<WyvernsRadianceCleave>(id + 0x80u, 5f, comp => comp.NumCasts != 0, "Cleave 1");
-        ComponentCondition<WyvernsRadianceCleave>(id + 0x90u, 4.1f, comp => comp.NumCasts == 2, "Cleave 2")
+        ComponentCondition<WyvernsRadianceCleave>(id + 0x80u, 5f, comp => comp.NumCasts != 0, "顺劈 1");
+        ComponentCondition<WyvernsRadianceCleave>(id + 0x90u, 4.1f, comp => comp.NumCasts == 2, "顺劈 2")
             .DeactivateOnExit<ChainbladeBlow>()
             .DeactivateOnExit<WyvernsRadianceCleave>();
     }
 
     private void ForgedFuryEnrage(uint id, float delay)
     {
-        ComponentCondition<ForgedFury>(id, delay, comp => comp.NumCasts != 0, "Raidwide 1")
+        ComponentCondition<ForgedFury>(id, delay, comp => comp.NumCasts != 0, "全屏伤害 1")
             .ActivateOnEnter<ForgedFury>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<ForgedFury>(id + 0x10u, 0.8f, comp => comp.NumCasts == 2, "Raidwide 2")
+        ComponentCondition<ForgedFury>(id + 0x10u, 0.8f, comp => comp.NumCasts == 2, "全屏伤害 2")
             .DeactivateOnExit<ForgedFury>()
             .SetHint(StateMachine.StateHint.Raidwide);
         SimpleState(id + 0x20u, 2.5f, "Enrage");

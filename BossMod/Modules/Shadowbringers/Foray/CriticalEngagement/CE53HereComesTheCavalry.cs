@@ -198,7 +198,8 @@ public sealed class CE53HereComesTheCavalry(WorldState ws, Actor primary) : Boss
     public const float ArenaRadius = 30f;
     public const float SafeRadius = 25f;
 
-    protected override bool CheckPull() => PrimaryActor.InCombat && Raid.Player()!.Position.InCircle(Arena.Center, 25f); // not targetable at start
+    protected override bool CheckPull() => PrimaryActor.InCombat && Raid.Player() is Actor player && player.Position.InCircle(Arena.Center, 25f); // not targetable at start
+
 
     protected override void DrawEnemies(int pcSlot, Actor pc)
     {

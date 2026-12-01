@@ -1,4 +1,4 @@
-﻿namespace BossMod.RealmReborn.Raid.T01Caduceus;
+namespace BossMod.RealmReborn.Raid.T01Caduceus;
 
 public enum OID : uint
 {
@@ -89,7 +89,7 @@ class T01CaduceusStates : StateMachineBuilder
 {
     public T01CaduceusStates(BossModule module) : base(module)
     {
-        SimplePhase(0, id => { SimpleState(id, 600, "Enrage"); }, "Boss death")
+        SimplePhase(0, id => { SimpleState(id, 600, "Enrage"); }, "首领倒下")
             .ActivateOnEnter<HoodSwing>()
             .ActivateOnEnter<WhipBack>()
             .ActivateOnEnter<Regorge>()

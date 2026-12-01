@@ -75,7 +75,7 @@ public abstract class CleansableDebuff(BossModule module, uint statusID, string 
             {
                 for (var i = 0; i < count; ++i)
                 {
-                    hints.Add($"Cleanse {_affected[i].Name}! ({Noun})");
+                    hints.Add($"净化 {_affected[i].Name}! ({Noun})");
                 }
             }
         }

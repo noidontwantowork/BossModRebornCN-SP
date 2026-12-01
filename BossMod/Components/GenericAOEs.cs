@@ -1,7 +1,7 @@
 namespace BossMod.Components;
 
 // generic component that shows arbitrary shapes representing avoidable aoes
-public abstract class GenericAOEs(BossModule module, uint aid = default, string warningText = "GTFO from aoe!") : CastCounter(module, aid)
+public abstract class GenericAOEs(BossModule module, uint aid = default, string warningText = "躲开范围攻击！") : CastCounter(module, aid)
 {
     public struct AOEInstance(AOEShape shape, WPos origin, Angle rotation = default, DateTime activation = default, uint color = default, bool risky = true, ulong actorID = default, ShapeDistance? shapeDistance = null, int? arenaProjectionLayer = null, bool? restrictToArenaProjectionLayer = false)
     {
@@ -87,6 +87,30 @@ public abstract class GenericAOEs(BossModule module, uint aid = default, string 
             if (diff < bestDiff)
             {
                 bestDiff = diff;
+                bestIndex = i;
+            }
+        }
+        return bestIndex;
+    }
+
+    public static int IndexOfClosestAOE(List<AOEInstance> aoes, WPos position, AOEShape? shape = null)
+    {
+        var bestIndex = -1;
+        var bestDistSq = float.MaxValue;
+        var span = CollectionsMarshal.AsSpan(aoes);
+        var len = span.Length;
+        for (var i = 0; i < len; ++i)
+        {
+            ref readonly var aoe = ref span[i];
+            if (shape != null && aoe.Shape != shape)
+            {
+                continue;
+            }
+
+            var distSq = (aoe.Origin - position).LengthSq();
+            if (distSq < bestDistSq)
+            {
+                bestDistSq = distSq;
                 bestIndex = i;
             }
         }

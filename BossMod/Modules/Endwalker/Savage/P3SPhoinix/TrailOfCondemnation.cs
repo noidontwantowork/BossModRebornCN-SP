@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P3SPhoinix;
+namespace BossMod.Endwalker.Savage.P3SPhoinix;
 
 // state related to trail of condemnation mechanic
 sealed class TrailOfCondemnation(BossModule module) : BossComponent(module)
@@ -13,7 +13,7 @@ sealed class TrailOfCondemnation(BossModule module) : BossComponent(module)
             return;
         if (_isCenter)
         {
-            if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _aoeRadius).Any())
+            if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _aoeRadius))
             {
                 hints.Add("Spread!");
             }
@@ -23,14 +23,16 @@ sealed class TrailOfCondemnation(BossModule module) : BossComponent(module)
             // note: sparks either target all tanks & healers or all dds - so correct pairings are always dd+tank/healer
             var numStacked = 0;
             var goodPair = false;
-            foreach (var pair in Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _aoeRadius))
+            foreach (var pair in Raid.WithoutSlot(false, true, true))
             {
+                if (!(pair != actor && pair.Position.InCircle(actor.Position, _aoeRadius)))
+                    continue;
                 ++numStacked;
                 goodPair = (actor.Role == Role.Tank || actor.Role == Role.Healer) != (pair.Role == Role.Tank || pair.Role == Role.Healer);
             }
             if (numStacked != 1)
             {
-                hints.Add("Stack in pairs!");
+                hints.Add("两人分摊！");
             }
             else if (!goodPair)
             {

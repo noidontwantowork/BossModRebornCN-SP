@@ -248,10 +248,10 @@ sealed class M02SHoneyBLovelyStates : StateMachineBuilder
             .DeactivateOnExit<RottenHeart>()
             .SetHint(StateMachine.StateHint.Raidwide);
 
-        CallMeHoney(id + 0x10u, 11.5f, "Raidwide 1");
-        CallMeHoney(id + 0x20u, 12.2f, "Raidwide 2");
-        CallMeHoney(id + 0x30u, 12.2f, "Raidwide 3");
-        CallMeHoney(id + 0x40u, 12.2f, "Raidwide 4")
+        CallMeHoney(id + 0x10u, 11.5f, "全屏伤害 1");
+        CallMeHoney(id + 0x20u, 12.2f, "全屏伤害 2");
+        CallMeHoney(id + 0x30u, 12.2f, "全屏伤害 3");
+        CallMeHoney(id + 0x40u, 12.2f, "全屏伤害 4")
             .DeactivateOnExit<RottenHeartBigBurst>();
     }
 }

@@ -7,7 +7,7 @@ sealed class M04SWickedThunderStates : StateMachineBuilder
     public M04SWickedThunderStates(M04SWickedThunder module) : base(module)
     {
         _module = module;
-        SimplePhase(default, SinglePhase, "Single phase")
+        SimplePhase(default, SinglePhase, "单阶段")
             .Raw.Update = () => Module.PrimaryActor.IsDeadOrDestroyed && (_module.BossP2()?.IsDeadOrDestroyed ?? true);
     }
 
@@ -223,20 +223,20 @@ sealed class M04SWickedThunderStates : StateMachineBuilder
 
     private void PhaseTransition(uint id, float delay)
     {
-        ComponentCondition<Soulshock>(id, delay, static comp => comp.NumCasts > 0, "Raidwide 1")
+        ComponentCondition<Soulshock>(id, delay, static comp => comp.NumCasts > 0, "全屏伤害 1")
             .ActivateOnEnter<Soulshock>()
             .ActivateOnEnter<CannonboltKB>()
             .OnEnter(() => Module.Arena.Bounds = M04SWickedThunder.GetTransitionBounds())
             .OnEnter(() => Module.Arena.Center = new(100f, 130f))
             .DeactivateOnExit<Soulshock>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<Impact>(id + 1u, 3.3f, static comp => comp.NumCasts > 0, "Raidwide 2")
+        ComponentCondition<Impact>(id + 1u, 3.3f, static comp => comp.NumCasts > 0, "全屏伤害 2")
             .ActivateOnEnter<Impact>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<Impact>(id + 2u, 2.6f, static comp => comp.NumCasts > 1, "Raidwide 3")
+        ComponentCondition<Impact>(id + 2u, 2.6f, static comp => comp.NumCasts > 1, "全屏伤害 3")
             .DeactivateOnExit<Impact>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<Cannonbolt>(id + 3u, 2.6f, static comp => comp.NumCasts > 0, "Raidwide 4")
+        ComponentCondition<Cannonbolt>(id + 3u, 2.6f, static comp => comp.NumCasts > 0, "全屏伤害 4")
             .ActivateOnEnter<Cannonbolt>()
             .DeactivateOnExit<Cannonbolt>()
             .SetHint(StateMachine.StateHint.Raidwide);

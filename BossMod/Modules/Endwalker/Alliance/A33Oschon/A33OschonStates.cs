@@ -97,7 +97,7 @@ sealed class A33OschonStates : StateMachineBuilder
 
     private void P1SoaringMinuet(uint id, float delay)
     {
-        ActorCast(id, _module.BossP1, AID.SoaringMinuet1, delay, 5f, true, "Wide cone")
+        ActorCast(id, _module.BossP1, AID.SoaringMinuet1, delay, 5f, true, "大扇形")
             .ActivateOnEnter<P1SoaringMinuet1>()
             .DeactivateOnExit<P1SoaringMinuet1>();
     }
@@ -122,7 +122,7 @@ sealed class A33OschonStates : StateMachineBuilder
             .DeactivateOnExit<P1ClimbingShot>();
         ComponentCondition<P1Downhill>(id + 0x30f, 1.8f, static comp => comp.NumCasts > 0, "Puddles")
             .DeactivateOnExit<P1Downhill>();
-        ActorCast(id + 0x100f, _module.BossP1, AID.SoaringMinuet2, 1.3f, 5f, true, "Wide cone")
+        ActorCast(id + 0x100f, _module.BossP1, AID.SoaringMinuet2, 1.3f, 5f, true, "大扇形")
             .ActivateOnEnter<P1SoaringMinuet2>()
             .DeactivateOnExit<P1SoaringMinuet2>();
     }
@@ -131,15 +131,15 @@ sealed class A33OschonStates : StateMachineBuilder
     {
         ActorCast(id, _module.BossP1, AID.LoftyPeaks, delay, 5f, true, "首领消失")
             .SetHint(StateMachine.StateHint.DowntimeStart);
-        ComponentCondition<P2MovingMountains>(id + 0x10u, 1.1f, static comp => comp.NumCasts > 0, "Raidwide 1")
+        ComponentCondition<P2MovingMountains>(id + 0x10u, 1.1f, static comp => comp.NumCasts > 0, "全屏伤害 1")
             .ActivateOnEnter<P2MovingMountains>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<P2MovingMountains>(id + 0x11u, 1.5f, static comp => comp.NumCasts > 1, "Raidwide 2")
+        ComponentCondition<P2MovingMountains>(id + 0x11u, 1.5f, static comp => comp.NumCasts > 1, "全屏伤害 2")
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<P2MovingMountains>(id + 0x12u, 1.5f, static comp => comp.NumCasts > 2, "Raidwide 3")
+        ComponentCondition<P2MovingMountains>(id + 0x12u, 1.5f, static comp => comp.NumCasts > 2, "全屏伤害 3")
             .DeactivateOnExit<P2MovingMountains>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<P2PeakPeril>(id + 0x13u, 3.9f, static comp => comp.NumCasts > 0, "Raidwide 4")
+        ComponentCondition<P2PeakPeril>(id + 0x13u, 3.9f, static comp => comp.NumCasts > 0, "全屏伤害 4")
             .ActivateOnEnter<P2PeakPeril>()
             .DeactivateOnExit<P2PeakPeril>()
             .OnExit(() => Module.Arena.Bounds = new ArenaBoundsSquare(20f) { Y = 130f, BorderY = 130f })
@@ -198,7 +198,7 @@ sealed class A33OschonStates : StateMachineBuilder
     private void P2ArrowTrail(uint id, float delay)
     {
         ActorCast(id, _module.BossP2, AID.ArrowTrail, delay, 3f, true);
-        ComponentCondition<P2ArrowTrail>(id + 0x10f, 2.4f, static comp => comp.NumCasts > 0, "Exaflares start")
+        ComponentCondition<P2ArrowTrail>(id + 0x10f, 2.4f, static comp => comp.NumCasts > 0, "连续扩散范围开始")
             .ActivateOnEnter<P2ArrowTrail>();
 
         ComponentCondition<P2DownhillArrowTrailDownhill>(id + 0x20u, 5.7f, static comp => comp.Casters.Count > 0)

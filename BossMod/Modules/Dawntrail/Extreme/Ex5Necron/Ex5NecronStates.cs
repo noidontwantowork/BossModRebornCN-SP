@@ -123,7 +123,7 @@ sealed class Ex5NecronStates : StateMachineBuilder
     {
         ComponentCondition<ColdGripExistentialDread>(id, delay, static comp => comp.NumCasts != 0, "Cleaves 1")
             .ActivateOnEnter<ColdGripExistentialDread>();
-        ComponentCondition<ColdGripExistentialDread>(id + 0x10u, 1.6f, static comp => comp.NumCasts == 3, "Cleave 2")
+        ComponentCondition<ColdGripExistentialDread>(id + 0x10u, 1.6f, static comp => comp.NumCasts == 3, "顺劈 2")
             .DeactivateOnExit<ColdGripExistentialDread>();
     }
 
@@ -263,7 +263,7 @@ sealed class Ex5NecronStates : StateMachineBuilder
             .DeactivateOnExit<ChokingGrasp>();
         ComponentCondition<ColdGripExistentialDread>(id + 0x50u, 1.7f, static comp => comp.NumCasts != 0, "Cleaves 1")
             .ActivateOnEnter<ColdGripExistentialDread>();
-        ComponentCondition<ColdGripExistentialDread>(id + 0x60u, 1.6f, static comp => comp.NumCasts == 3, "Cleave 2")
+        ComponentCondition<ColdGripExistentialDread>(id + 0x60u, 1.6f, static comp => comp.NumCasts == 3, "顺劈 2")
             .DeactivateOnExit<ColdGripExistentialDread>();
     }
 
@@ -345,10 +345,10 @@ sealed class Ex5NecronStates : StateMachineBuilder
         ComponentCondition<BlueShockwave>(id + 0x60u, 0.6f, static comp => comp.NumCasts != 0, "Tankbuster 1");
         ComponentCondition<BlueShockwave>(id + 0x70u, 4.1f, static comp => comp.NumCasts == 2, "Tankbuster 2")
             .DeactivateOnExit<BlueShockwave>();
-        ComponentCondition<MassMacabre>(id + 0x80u, 1.1f, static comp => comp.Towers.Count == 0, "Towers resolve")
+        ComponentCondition<MassMacabre>(id + 0x80u, 1.1f, static comp => comp.Towers.Count == 0, "踩塔结算")
             .ActivateOnEnter<ColdGripExistentialDread>();
         ComponentCondition<ColdGripExistentialDread>(id + 0x90u, 5.8f, static comp => comp.NumCasts != 0, "Cleaves 1", 10f);
-        ComponentCondition<ColdGripExistentialDread>(id + 0xA0u, 1.6f, static comp => comp.NumCasts == 3, "Cleave 2")
+        ComponentCondition<ColdGripExistentialDread>(id + 0xA0u, 1.6f, static comp => comp.NumCasts == 3, "顺劈 2")
             .DeactivateOnExit<ColdGripExistentialDread>();
     }
 

@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Extreme.Ex1Zodiark;
+namespace BossMod.Endwalker.Extreme.Ex1Zodiark;
 
 sealed class Ex1ZodiarkStates : StateMachineBuilder
 {
@@ -235,7 +235,7 @@ sealed class Ex1ZodiarkStates : StateMachineBuilder
     {
         Targetable(id, false, delay, "Intermission start")
             .ClearHint(StateMachine.StateHint.DowntimeStart); // adds appear almost immediately, so there is no downtime
-        CastStartMulti(id + 0x1000u, [AID.AddsEndFail, AID.AddsEndSuccess], 40f, "Add enrage")
+        CastStartMulti(id + 0x1000u, [AID.AddsEndFail, AID.AddsEndSuccess], 40f, "小怪狂暴")
             .ActivateOnEnter<Exoterikos>()
             .DeactivateOnExit<Exoterikos>()
             .SetHint(StateMachine.StateHint.DowntimeStart);

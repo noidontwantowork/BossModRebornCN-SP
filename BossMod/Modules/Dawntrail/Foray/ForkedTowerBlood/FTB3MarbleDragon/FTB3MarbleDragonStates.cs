@@ -34,7 +34,7 @@ sealed class FTB3MarbleDragonStates : StateMachineBuilder
 
     private void ImitationStar(uint id, float delay, bool unloadIceWind = false)
     {
-        var cond = ComponentCondition<ImitationStar>(id, delay, comp => comp.NumCasts != 0, "Raidwide + bleed")
+        var cond = ComponentCondition<ImitationStar>(id, delay, comp => comp.NumCasts != 0, "全屏伤害并附加出血")
             .ActivateOnEnter<ImitationStar>()
             .SetHint(StateMachine.StateHint.Raidwide)
             .DeactivateOnExit<ImitationStar>();

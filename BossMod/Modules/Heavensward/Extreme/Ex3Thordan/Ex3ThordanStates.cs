@@ -81,34 +81,34 @@ sealed class Ex3ThordanStates : StateMachineBuilder
 
     private void AscalonsMightEnrage(uint id, float delay)
     {
-        ComponentCondition<AscalonsMight>(id, delay, static comp => comp.NumCasts >= 1, "Cleave 1")
+        ComponentCondition<AscalonsMight>(id, delay, static comp => comp.NumCasts >= 1, "顺劈 1")
             .ActivateOnEnter<AscalonsMight>()
             .SetHint(StateMachine.StateHint.Tankbuster);
-        ComponentCondition<AscalonsMight>(id + 1u, 5.2f, static comp => comp.NumCasts >= 2, "Cleave 2")
+        ComponentCondition<AscalonsMight>(id + 1u, 5.2f, static comp => comp.NumCasts >= 2, "顺劈 2")
             .SetHint(StateMachine.StateHint.Tankbuster);
-        ComponentCondition<AscalonsMight>(id + 2u, 3.1f, static comp => comp.NumCasts >= 3, "Cleave 3")
+        ComponentCondition<AscalonsMight>(id + 2u, 3.1f, static comp => comp.NumCasts >= 3, "顺劈 3")
             .SetHint(StateMachine.StateHint.Tankbuster);
-        ComponentCondition<AscalonsMight>(id + 3u, 3.1f, static comp => comp.NumCasts >= 4, "Cleave 4")
+        ComponentCondition<AscalonsMight>(id + 3u, 3.1f, static comp => comp.NumCasts >= 4, "顺劈 4")
             .SetHint(StateMachine.StateHint.Tankbuster);
-        ComponentCondition<AscalonsMight>(id + 4u, 3.1f, static comp => comp.NumCasts >= 5, "Cleave 5")
+        ComponentCondition<AscalonsMight>(id + 4u, 3.1f, static comp => comp.NumCasts >= 5, "顺劈 5")
             .SetHint(StateMachine.StateHint.Tankbuster);
-        ComponentCondition<AscalonsMight>(id + 5u, 3.1f, static comp => comp.NumCasts >= 6, "Cleave 6")
+        ComponentCondition<AscalonsMight>(id + 5u, 3.1f, static comp => comp.NumCasts >= 6, "顺劈 6")
             .DeactivateOnExit<AscalonsMight>()
             .SetHint(StateMachine.StateHint.Tankbuster);
     }
 
     private void Meteorain(uint id, float delay)
     {
-        CastStart(id, AID.Meteorain, delay, "Puddles bait");
+        CastStart(id, AID.Meteorain, delay, "引导地面范围攻击");
         CastEnd(id + 1u, 2.7f)
             .ActivateOnEnter<Meteorain>();
-        ComponentCondition<Meteorain>(id + 2u, 0.3f, static comp => comp.NumCasts > 0, "Puddles resolve")
+        ComponentCondition<Meteorain>(id + 2u, 0.3f, static comp => comp.NumCasts > 0, "地面范围攻击结算")
             .DeactivateOnExit<Meteorain>();
     }
 
     private State AscalonsMercy(uint id, float delay)
     {
-        return Cast(id, AID.AscalonsMercy, delay, 3f, "Cones fan")
+        return Cast(id, AID.AscalonsMercy, delay, 3f, "扇形范围攻击")
             .ActivateOnEnter<AscalonsMercy>()
             .ActivateOnEnter<AscalonsMercyHelper>()
             .DeactivateOnExit<AscalonsMercy>()
@@ -153,25 +153,25 @@ sealed class Ex3ThordanStates : StateMachineBuilder
 
     private void HeavensflameChainsConviction(uint id, float delay)
     {
-        ComponentCondition<Heavensflame>(id, delay, static comp => comp.Casters.Count > 0, "Puddles bait")
+        ComponentCondition<Heavensflame>(id, delay, static comp => comp.Casters.Count > 0, "引导地面范围攻击")
             .ActivateOnEnter<Heavensflame>();
         ComponentCondition<Conviction>(id + 0x10u, 2f, static comp => comp.Towers.Count > 0)
             .ActivateOnEnter<BurningChains>()
             .ActivateOnEnter<Conviction>();
         // +0.1s: holy chain cast?..
-        ComponentCondition<Heavensflame>(id + 0x20u, 4f, static comp => comp.Casters.Count == 0, "Puddles resolve")
+        ComponentCondition<Heavensflame>(id + 0x20u, 4f, static comp => comp.Casters.Count == 0, "地面范围攻击结算")
             .DeactivateOnExit<Heavensflame>()
             .DeactivateOnExit<BurningChains>(); // note: this resolves much earlier...
-        ComponentCondition<Conviction>(id + 0x30u, 3f, static comp => comp.Towers.Count == 0, "Towers resolve")
+        ComponentCondition<Conviction>(id + 0x30u, 3f, static comp => comp.Towers.Count == 0, "踩塔结算")
             .DeactivateOnExit<Conviction>();
     }
 
     private void SacredCrossSpiralThrust(uint id, float delay)
     {
-        ComponentCondition<SerZephirin>(id, delay, static comp => comp.ActiveActorsCount != 0, "Add appears")
+        ComponentCondition<SerZephirin>(id, delay, static comp => comp.ActiveActorsCount != 0, "小怪出现")
             .ActivateOnEnter<SerZephirin>()
             .SetHint(StateMachine.StateHint.DowntimeEnd);
-        ComponentCondition<SerZephirin>(id + 0x10u, 20.1f, static comp => comp.ActiveActorsCount == 0, "DPS check")
+        ComponentCondition<SerZephirin>(id + 0x10u, 20.1f, static comp => comp.ActiveActorsCount == 0, "输出检定")
             .ActivateOnEnter<SpiralThrust1>()
             .DeactivateOnExit<SerZephirin>()
             .SetHint(StateMachine.StateHint.DowntimeStart | StateMachine.StateHint.Raidwide);
@@ -181,7 +181,7 @@ sealed class Ex3ThordanStates : StateMachineBuilder
 
     private void AdelphelJanlenoux(uint id, float delay)
     {
-        ComponentCondition<SwordShieldOfTheHeavens>(id, delay, static comp => comp.Active, "Adds appear")
+        ComponentCondition<SwordShieldOfTheHeavens>(id, delay, static comp => comp.Active, "小怪出现")
             .ActivateOnEnter<SwordShieldOfTheHeavens>()
             .ActivateOnEnter<HeavenlySlashAdelphel>()
             .ActivateOnEnter<HeavenlySlashJanlenoux>()
@@ -201,7 +201,7 @@ sealed class Ex3ThordanStates : StateMachineBuilder
         // +49.5s: holiest of holy 1 start
         // +52.5s: holiest of holy 1 finish
         // ...: then holy bladedance 2 > divine right 3 > holiest of holy 2 > cleaves > divine right 4 > holy bladedance 3
-        ComponentCondition<SwordShieldOfTheHeavens>(id + 0x1000u, 300f, static comp => !comp.Active, "Adds enrage")
+        ComponentCondition<SwordShieldOfTheHeavens>(id + 0x1000u, 300f, static comp => !comp.Active, "小怪狂暴")
             .ActivateOnEnter<HoliestOfHoly>()
             .ActivateOnEnter<SkywardLeap>()
             .DeactivateOnExit<HoliestOfHoly>()
@@ -216,21 +216,21 @@ sealed class Ex3ThordanStates : StateMachineBuilder
     {
         ComponentCondition<SpiralPierce>(id, delay, static comp => comp.CurrentBaits.Count > 0, maxOverdue: 100f)
             .ActivateOnEnter<SpiralPierce>();
-        ComponentCondition<DimensionalCollapse>(id + 0x10u, 2.1f, static comp => comp.Casters.Count > 0, "Puddles bait")
+        ComponentCondition<DimensionalCollapse>(id + 0x10u, 2.1f, static comp => comp.Casters.Count > 0, "引导地面范围攻击")
             .ActivateOnEnter<DimensionalCollapse>();
         ComponentCondition<HiemalStormSpread>(id + 0x20u, 0.9f, static comp => comp.Active)
             .ActivateOnEnter<HiemalStormSpread>();
-        ComponentCondition<SpiralPierce>(id + 0x30u, 3.2f, static comp => comp.NumCasts > 0, "Spreads + Charges")
+        ComponentCondition<SpiralPierce>(id + 0x30u, 3.2f, static comp => comp.NumCasts > 0, "分散与冲锋")
             .ActivateOnEnter<HiemalStormVoidzone>()
             .DeactivateOnExit<HiemalStormSpread>() // spreads resolve slightly before charges, with large variance
             .ActivateOnExit<FaithUnmoving>()
             .DeactivateOnExit<SpiralPierce>();
-        ComponentCondition<DimensionalCollapse>(id + 0x40u, 1.8f, static comp => comp.NumCasts > 0, "Puddles resolve")
+        ComponentCondition<DimensionalCollapse>(id + 0x40u, 1.8f, static comp => comp.NumCasts > 0, "地面范围攻击结算")
             .DeactivateOnExit<DimensionalCollapse>();
         ComponentCondition<FaithUnmoving>(id + 0x50u, 3.1f, static comp => comp.NumCasts > 0, "Knockback")
             .DeactivateOnExit<FaithUnmoving>();
 
-        ComponentCondition<MeteorCircle>(id + 0x1000u, 3.4f, static comp => comp.ActiveActorsCount != 0, "Comets appear") // note: quite large variance
+        ComponentCondition<MeteorCircle>(id + 0x1000u, 3.4f, static comp => comp.ActiveActorsCount != 0, "彗星出现") // note: quite large variance
             .ActivateOnEnter<CometCircle>()
             .ActivateOnEnter<MeteorCircle>()
             .ActivateOnEnter<HeavyImpact>()
@@ -238,7 +238,7 @@ sealed class Ex3ThordanStates : StateMachineBuilder
         // +3.4s: prey icons, first aoe after 4.1s, then every 1.1s
         // +29.9s: all live comets cast raidwides
         // TODO: proper small/large enrage deadlines
-        ComponentCondition<MeteorCircle>(id + 0x1010u, 52.2f, static comp => comp.ActiveActorsCount == 0, "Large comet enrage", 100f);
+        ComponentCondition<MeteorCircle>(id + 0x1010u, 52.2f, static comp => comp.ActiveActorsCount == 0, "大型彗星狂暴", 100f);
         ComponentCondition<MeteorCircle>(id + 0x1020u, 10f, comp =>
         {
             var comets = Module.Enemies((uint)OID.CometCircle);
@@ -273,9 +273,9 @@ sealed class Ex3ThordanStates : StateMachineBuilder
         ComponentCondition<BossReappear>(id, delay, static comp => comp.NumCasts > 0, "首领再现")
             .ActivateOnEnter<BossReappear>()
             .ActivateOnEnter<LightOfAscalon>();
-        ComponentCondition<LightOfAscalon>(id + 0x10u, 10.7f, static comp => comp.NumCasts > 0, "Short knockback 1")
+        ComponentCondition<LightOfAscalon>(id + 0x10u, 10.7f, static comp => comp.NumCasts > 0, "短距离击退 1")
             .DeactivateOnExit<BossReappear>();
-        ComponentCondition<LightOfAscalon>(id + 0x20u, 8.2f, static comp => comp.NumCasts >= 7, "Short knockback 7") // note: i've seen 6 casts in one of the logs...
+        ComponentCondition<LightOfAscalon>(id + 0x20u, 8.2f, static comp => comp.NumCasts >= 7, "短距离击退 7") // note: i've seen 6 casts in one of the logs...
             .DeactivateOnExit<LightOfAscalon>();
         ComponentCondition<UltimateEnd>(id + 0x30u, 9.6f, static comp => comp.NumCasts > 0, "Raidwide")
             .ActivateOnEnter<UltimateEnd>()
@@ -285,15 +285,15 @@ sealed class Ex3ThordanStates : StateMachineBuilder
 
     private void KnightsOfTheRound1(uint id, float delay)
     {
-        Cast(id, AID.DragonsEye, delay, 3f, "Trio 1 start (eye N)")
+        Cast(id, AID.DragonsEye, delay, 3f, "三重奏 1 开始（龙眼在北）")
             .ActivateOnEnter<DragonsGaze>(); // objanim happens ~0.8s after cast end
         Cast(id + 0x10u, AID.KnightsOfTheRound, 7.2f, 3);
         AscalonsMight(id + 0x20u, 5.2f);
-        ComponentCondition<HolyShieldBash>(id + 0x30u, 6.0f, static comp => comp.NumCasts > 0, "Stun healer")
+        ComponentCondition<HolyShieldBash>(id + 0x30u, 6.0f, static comp => comp.NumCasts > 0, "眩晕治疗")
             .ActivateOnEnter<HolyShieldBash>();
         ComponentCondition<HolyShieldBash>(id + 0x40u, 3.1f, static comp => comp.Source != null);
         CastStart(id + 0x41u, AID.HeavenlyHeel, 5f);
-        ComponentCondition<HolyShieldBash>(id + 0x42u, 1f, static comp => comp.NumCasts > 1, "Wild charge")
+        ComponentCondition<HolyShieldBash>(id + 0x42u, 1f, static comp => comp.NumCasts > 1, "直线冲锋分摊")
             .DeactivateOnExit<HolyShieldBash>();
         CastEnd(id + 0x43u, 3f, "Tankbuster")
             .SetHint(StateMachine.StateHint.Tankbuster);
@@ -303,7 +303,7 @@ sealed class Ex3ThordanStates : StateMachineBuilder
 
     private void KnightsOfTheRound2(uint id, float delay)
     {
-        Cast(id, AID.DragonsEye, delay, 3f, "Trio 2 start")
+        Cast(id, AID.DragonsEye, delay, 3f, "三重奏 2 开始")
             .ActivateOnEnter<DragonsGaze>(); // objanim happens ~0.8s after cast end
         Cast(id + 0x10u, AID.KnightsOfTheRound, 7.2f, 3f);
         ComponentCondition<Conviction>(id + 0x20, 7.2f, static comp => comp.Towers.Count > 0)
@@ -311,13 +311,13 @@ sealed class Ex3ThordanStates : StateMachineBuilder
         Cast(id + 0x30u, AID.DragonsGaze, 1f, 3f, "Gaze")
             .ActivateOnEnter<HeavyImpact>() // starts ~1s into cast
             .DeactivateOnExit<DragonsGaze>();
-        ComponentCondition<HeavyImpact>(id + 0x40u, 1.1f, static comp => comp.NumCasts > 0, "Ring 1");
-        ComponentCondition<HeavyImpact>(id + 0x50u, 2f, static comp => comp.NumCasts > 1, "Towers + Ring 2")
+        ComponentCondition<HeavyImpact>(id + 0x40u, 1.1f, static comp => comp.NumCasts > 0, "环形攻击 1");
+        ComponentCondition<HeavyImpact>(id + 0x50u, 2f, static comp => comp.NumCasts > 1, "踩塔与环形攻击 2")
             .DeactivateOnExit<Conviction>(); // happen at the same time
         ComponentCondition<DimensionalCollapse>(id + 0x60u, 1f, static comp => comp.Casters.Count > 0)
             .ActivateOnEnter<DimensionalCollapse>();
-        ComponentCondition<HeavyImpact>(id + 0x70u, 1f, static comp => comp.NumCasts > 2, "Ring 3");
-        ComponentCondition<HeavyImpact>(id + 0x80u, 2f, static comp => comp.NumCasts > 3, "Ring 4")
+        ComponentCondition<HeavyImpact>(id + 0x70u, 1f, static comp => comp.NumCasts > 2, "环形攻击 3");
+        ComponentCondition<HeavyImpact>(id + 0x80u, 2f, static comp => comp.NumCasts > 3, "环形攻击 4")
             .DeactivateOnExit<HeavyImpact>()
             .ActivateOnEnter<FaithUnmoving>();
         ComponentCondition<DimensionalCollapse>(id + 0x90u, 3f, static comp => comp.NumCasts > 0, "Puddles")
@@ -333,7 +333,7 @@ sealed class Ex3ThordanStates : StateMachineBuilder
 
     private void KnightsOfTheRound3(uint id, float delay)
     {
-        Cast(id, AID.DragonsEye, delay, 3f, "Trio 3 start (eye ignore)");
+        Cast(id, AID.DragonsEye, delay, 3f, "三重奏 3 开始（忽略龙眼）");
         Cast(id + 0x10u, AID.KnightsOfTheRound, 7.2f, 3f)
             .ActivateOnEnter<SpiralThrust2>();
         LightningStorm(id + 0x20u, 3.2f);
@@ -352,12 +352,12 @@ sealed class Ex3ThordanStates : StateMachineBuilder
 
     private void KnightsOfTheRound4(uint id, float delay)
     {
-        Cast(id, AID.DragonsEye, delay, 3f, "Trio 4 start")
+        Cast(id, AID.DragonsEye, delay, 3f, "三重奏 4 开始")
             .ActivateOnEnter<DragonsGaze>(); // objanim happens ~0.8s after cast end
         Cast(id + 0x10u, AID.KnightsOfTheRound, 7.2f, 3);
         AscalonsMight(id + 0x20u, 6.2f);
         CastStart(id + 0x30u, AID.DragonsGaze, 2.1f);
-        ComponentCondition<Heavensflame>(id + 0x31u, 1f, static comp => comp.Casters.Count > 0, "Puddles bait")
+        ComponentCondition<Heavensflame>(id + 0x31u, 1f, static comp => comp.Casters.Count > 0, "引导地面范围攻击")
             .ActivateOnEnter<Heavensflame>();
         CastEnd(id + 0x32u, 2f, "Gaze")
             .ActivateOnEnter<BurningChains>() // chains appear together with first puddles
@@ -379,7 +379,7 @@ sealed class Ex3ThordanStates : StateMachineBuilder
 
     private void KnightsOfTheRound5(uint id, float delay)
     {
-        Cast(id, AID.DragonsEye, delay, 3f, "Trio 5 start")
+        Cast(id, AID.DragonsEye, delay, 3f, "三重奏 5 开始")
             .ActivateOnEnter<DragonsGaze>(); // objanim happens ~0.8s after cast end
         Cast(id + 0x10u, AID.KnightsOfTheRound, 7.2f, 3f);
         AscalonsMight(id + 0x20u, 5.2f);
@@ -388,16 +388,16 @@ sealed class Ex3ThordanStates : StateMachineBuilder
             .DeactivateOnExit<HoliestOfHoly>()
             .SetHint(StateMachine.StateHint.Raidwide);
         AscalonsMight(id + 0x40u, 5.2f);
-        ComponentCondition<HeavenswardLeap>(id + 0x50u, 6.1f, static comp => comp.NumCasts > 0, "Raidwide 1")
+        ComponentCondition<HeavenswardLeap>(id + 0x50u, 6.1f, static comp => comp.NumCasts > 0, "全屏伤害 1")
             .ActivateOnEnter<HeavenswardLeap>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<HeavenswardLeap>(id + 0x51u, 3f, static comp => comp.NumCasts > 1, "Raidwide 2")
+        ComponentCondition<HeavenswardLeap>(id + 0x51u, 3f, static comp => comp.NumCasts > 1, "全屏伤害 2")
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<HeavenswardLeap>(id + 0x52u, 3f, static comp => comp.NumCasts > 2, "Raidwide 3")
+        ComponentCondition<HeavenswardLeap>(id + 0x52u, 3f, static comp => comp.NumCasts > 2, "全屏伤害 3")
             .DeactivateOnExit<HeavenswardLeap>()
             .SetHint(StateMachine.StateHint.Raidwide);
 
-        ComponentCondition<SerZephirin>(id + 0x1000u, 7.7f, static comp => comp.ActiveActorsCount != 0, "Boss invuln")
+        ComponentCondition<SerZephirin>(id + 0x1000u, 7.7f, static comp => comp.ActiveActorsCount != 0, "首领无敌")
             .ActivateOnEnter<SerZephirin>();
         // +0.1s: zephirin starts 25s cast
         ComponentCondition<PureOfSoul>(id + 0x1010u, 6.1f, static comp => comp.NumCasts > 0, "Raidwide")
@@ -410,7 +410,7 @@ sealed class Ex3ThordanStates : StateMachineBuilder
             .SetHint(StateMachine.StateHint.Raidwide);
         Cast(id + 0x1030, AID.DragonsGaze, 2.3f, 3f, "Gaze")
             .DeactivateOnExit<DragonsGaze>();
-        ComponentCondition<SerZephirin>(id + 0x1040u, 2.8f, static comp => comp.ActiveActorsCount == 0, "Add enrage")
+        ComponentCondition<SerZephirin>(id + 0x1040u, 2.8f, static comp => comp.ActiveActorsCount == 0, "小怪狂暴")
             .DeactivateOnExit<SerZephirin>();
     }
 }

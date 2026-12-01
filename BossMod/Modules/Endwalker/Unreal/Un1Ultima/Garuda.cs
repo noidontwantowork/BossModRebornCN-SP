@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Unreal.Un1Ultima;
+namespace BossMod.Endwalker.Unreal.Un1Ultima;
 
 sealed class Garuda(BossModule module) : BossComponent(module)
 {
@@ -17,7 +17,7 @@ sealed class Garuda(BossModule module) : BossComponent(module)
         {
             var adjPos = _vulcanBurstImminent ? Arena.ClampToBounds(Components.GenericKnockback.AwayFromSource(actor.Position, _mistralSong, 30)) : actor.Position;
             if (_aoeMistralSong.Check(adjPos, _mistralSong))
-                hints.Add("GTFO from aoe!");
+                hints.Add("躲开范围攻击！");
         }
 
         if (_eots != null)

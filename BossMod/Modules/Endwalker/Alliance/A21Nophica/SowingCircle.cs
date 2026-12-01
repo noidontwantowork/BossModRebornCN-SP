@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Alliance.A21Nophica;
+namespace BossMod.Endwalker.Alliance.A21Nophica;
 
 sealed class SowingCircle(BossModule module) : Components.Exaflare(module, 5f)
 {
@@ -30,7 +30,7 @@ sealed class SowingCircle(BossModule module) : Components.Exaflare(module, 5f)
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}");
         }
     }
 }

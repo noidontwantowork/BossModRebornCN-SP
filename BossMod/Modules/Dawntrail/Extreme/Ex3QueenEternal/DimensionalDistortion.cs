@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Extreme.Ex3QueenEternal;
+namespace BossMod.Dawntrail.Extreme.Ex3QueenEternal;
 
 sealed class DimensionalDistortion(BossModule module) : Components.Exaflare(module, 6f)
 {
@@ -28,7 +28,7 @@ sealed class DimensionalDistortion(BossModule module) : Components.Exaflare(modu
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}");
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P11SThemis;
+namespace BossMod.Endwalker.Savage.P11SThemis;
 
 sealed class Dike(BossModule module) : Components.CastCounter(module, (uint)AID.DikeSecond)
 {
@@ -7,7 +7,7 @@ sealed class Dike(BossModule module) : Components.CastCounter(module, (uint)AID.
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Module.PrimaryActor.TargetID == _firstPrimaryTarget && actor.Role == Role.Tank)
-            hints.Add(actor.InstanceID != _firstPrimaryTarget ? "Taunt!" : "Pass aggro!");
+            hints.Add(actor.InstanceID != _firstPrimaryTarget ? "Taunt!" : "转移仇恨！");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

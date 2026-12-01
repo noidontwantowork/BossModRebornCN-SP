@@ -74,7 +74,7 @@ abstract class C012GladiatorStates : StateMachineBuilder
             .ActivateOnEnter<NSculptorsPassion>(!_savage)
             .ActivateOnEnter<SSculptorsPassion>(_savage);
         CastEnd(id + 1u, 5f);
-        ComponentCondition<SculptorsPassion>(id + 2u, 0.3f, static comp => comp.NumCasts > 0, "Wild charge")
+        ComponentCondition<SculptorsPassion>(id + 2u, 0.3f, static comp => comp.NumCasts > 0, "直线冲锋分摊")
             .DeactivateOnExit<SculptorsPassion>()
             .SetHint(StateMachine.StateHint.Raidwide);
     }

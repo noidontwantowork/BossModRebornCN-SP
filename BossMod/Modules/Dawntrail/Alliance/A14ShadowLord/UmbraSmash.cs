@@ -80,7 +80,7 @@ sealed class UmbraSmash(BossModule module) : Components.Exaflare(module, new AOE
                         return;
                     }
                 }
-                ReportError($"Failed to find entry for {caster.InstanceID:X}");
+                ReportError($"找不到施法者 {caster.InstanceID:X}");
                 break;
         }
     }

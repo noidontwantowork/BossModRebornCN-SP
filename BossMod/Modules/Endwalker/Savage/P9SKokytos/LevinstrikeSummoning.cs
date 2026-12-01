@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P9SKokytos;
+namespace BossMod.Endwalker.Savage.P9SKokytos;
 
 // TODO: positioning hints for unmarked players
 // TODO: or is it a spread?.. one thing i like about bait-away better here is that it better distinguishes bait vs avoid
@@ -87,10 +87,14 @@ sealed class LevinstrikeSummoningShock(BossModule module) : Components.GenericAO
 
     private static readonly AOEShapeCircle _shape = new(6);
 
+    private readonly AOEInstance[] _oneAOEInstance = new AOEInstance[1];
     public override ReadOnlySpan<AOEInstance> ActiveAOEs(int slot, Actor actor)
     {
         if (NumCasts < _explodeOrder.Length)
-            return new AOEInstance[1] { new(_shape, _explodeOrder[NumCasts], default, _firstExplosion.AddSeconds(NumCasts * 5.6d)) };
+        {
+            _oneAOEInstance[0] = new(_shape, _explodeOrder[NumCasts], default, _firstExplosion.AddSeconds(NumCasts * 5.6d));
+            return _oneAOEInstance;
+        }
         return [];
     }
 
@@ -112,7 +116,7 @@ sealed class LevinstrikeSummoningShock(BossModule module) : Components.GenericAO
             var inTower = actor.Position.InCircle(_explodeOrder[NumTowers], 3f);
             var shouldSoak = _soakerOrder[NumTowers] == actor;
             if (shouldSoak != inTower)
-                hints.Add(shouldSoak ? "Soak the tower!" : "GTFO from tower!");
+                hints.Add(shouldSoak ? "踩塔！" : "GTFO from tower!");
         }
 
         base.AddHints(slot, actor, hints);

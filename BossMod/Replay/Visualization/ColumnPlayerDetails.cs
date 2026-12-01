@@ -1,4 +1,4 @@
-﻿using BossMod.Autorotation;
+using BossMod.Autorotation;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 
@@ -42,7 +42,7 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
         _moduleInfo = BossModuleRegistry.FindByOID(enc.OID);
 
         _actions = Add(new ColumnPlayerActions(timeline, tree, phaseBranches, replay, enc, player, playerClass));
-        _actions.Name = player.NameHistory.FirstOrDefault().Value.name;
+        _actions.Name = player.NameHistory.Count > 0 ? player.NameHistory[0].Value.name : "";
 
         _statuses = Add(new ColumnActorStatuses(timeline, tree, phaseBranches, replay, enc, player));
 
@@ -58,7 +58,22 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
         if (_moduleInfo?.PlanLevel > 0)
         {
             var minTime = _enc.Time.Start.AddSeconds(Timeline.MinTime);
-            _plannerActions = [.. _replay.Actions.SkipWhile(a => a.Timestamp < minTime).TakeWhile(a => a.Timestamp <= _enc.Time.End).Where(a => a.Source == _player)];
+            for (var i = 0; i < _replay.Actions.Count; ++i)
+            {
+                var a = _replay.Actions[i];
+                if (a.Timestamp < minTime)
+                {
+                    continue;
+                }
+                if (a.Timestamp > _enc.Time.End)
+                {
+                    break;
+                }
+                if (a.Source == _player)
+                {
+                    _plannerActions.Add(a);
+                }
+            }
             var plans = _planDatabase.GetPlans(_moduleInfo.ModuleType, _playerClass);
             UpdateSelectedPlan(plans, plans.SelectedIndex);
         }
@@ -158,7 +173,7 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
         }
 
         ImGui.SameLine();
-        if (UIMisc.Button("Copy", _planner == null, "No plan selected") && _planner != null && _moduleInfo != null)
+        if (UIMisc.Button("复制", _planner == null, "No plan selected") && _planner != null && _moduleInfo != null)
         {
             _planner.Plan.Guid = Guid.NewGuid().ToString();
             _planner.Plan.Name += " Copy";
@@ -176,7 +191,7 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
             _planner.Modified = false;
         }
         ImGui.SameLine();
-        if (UIMisc.Button("New", _planner != null && _planner.Modified, "Current preset is modified, save or discard changes") && _moduleInfo != null)
+        if (UIMisc.Button("新建", _planner != null && _planner.Modified, "当前预设已修改，请保存或放弃更改") && _moduleInfo != null)
         {
             var plans = _planDatabase.GetPlans(_moduleInfo.ModuleType, _playerClass);
             var plan = new Plan($"New {plans.Plans.Count + 1}", _moduleInfo.ModuleType) { Guid = Guid.NewGuid().ToString(), Class = _playerClass, Level = _moduleInfo.PlanLevel };
@@ -184,7 +199,7 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
             selection = plans.Plans.Count - 1;
         }
         ImGui.SameLine();
-        if (UIMisc.Button("Delete", 0, (!ImGui.GetIO().KeyShift, "Hold shift to delete"), (_planner == null, "No preset is selected")) && _moduleInfo != null && _selectedPlan >= 0)
+        if (UIMisc.Button("删除", 0, (!ImGui.GetIO().KeyShift, "按住 Shift 删除"), (_planner == null, "未选择预设")) && _moduleInfo != null && _selectedPlan >= 0)
         {
             var plans = _planDatabase.GetPlans(_moduleInfo.ModuleType, _playerClass);
             _planDatabase.ModifyPlan(plans.Plans[_selectedPlan], null);

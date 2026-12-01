@@ -146,13 +146,13 @@ sealed class FRUStates : StateMachineBuilder
 
     private void P1TurnOfTheHeavensBoundOfFaith(uint id, float delay)
     {
-        ComponentCondition<P1TurnOfHeavensBurntStrikeLightning>(id, delay, static comp => comp.NumCasts > 0, "Line 1")
+        ComponentCondition<P1TurnOfHeavensBurntStrikeLightning>(id, delay, static comp => comp.NumCasts > 0, "直线攻击 1")
             .ActivateOnEnter<P1BoundOfFaith>()
             .ActivateOnEnter<P1TurnOfHeavensBurntStrikeLightning>()
             .ActivateOnEnter<P1TurnOfHeavensBurnout>()
             .ActivateOnEnter<P1BoundOfFaithAIKnockback>()
             .DeactivateOnExit<P1TurnOfHeavensBurntStrikeLightning>();
-        ComponentCondition<P1TurnOfHeavensBurnout>(id + 0x10u, 1.7f, static comp => comp.NumCasts > 0, "Line 2")
+        ComponentCondition<P1TurnOfHeavensBurnout>(id + 0x10u, 1.7f, static comp => comp.NumCasts > 0, "直线攻击 2")
             .DeactivateOnExit<P1TurnOfHeavensBurnout>();
         ComponentCondition<P1BrightfireSmall>(id + 0x11u, 0.4f, static comp => comp.Casters.Count > 0)
             .ActivateOnEnter<P1TurnOfHeavensBurntStrikeFire>()
@@ -160,7 +160,7 @@ sealed class FRUStates : StateMachineBuilder
             .ActivateOnEnter<P1BrightfireSmall>()
             .ActivateOnEnter<P1BrightfireLarge>()
             .ExecOnEnter<P1BrightfireLarge>(static comp => comp.Risky = false); // it's fine to stay in aoes before kb
-        ComponentCondition<P1TurnOfHeavensBurntStrikeFire>(id + 0x12u, 3.9f, static comp => comp.NumCasts > 0, "Line 3")
+        ComponentCondition<P1TurnOfHeavensBurntStrikeFire>(id + 0x12u, 3.9f, static comp => comp.NumCasts > 0, "直线攻击 3")
             .DeactivateOnExit<P1TurnOfHeavensBurntStrikeFire>();
         ComponentCondition<P1Blastburn>(id + 0x13u, 2f, static comp => comp.NumCasts > 0, "Knockback")
             .DeactivateOnExit<P1BoundOfFaithAIKnockback>()
@@ -417,7 +417,7 @@ sealed class FRUStates : StateMachineBuilder
             .ActivateOnEnter<P3UltimateRelativityDarkFireUnholyDarkness>();
         ComponentCondition<P3UltimateRelativity>(id + 0x20u, 2.3f, static comp => comp.NumCasts >= 1, "Spread/stack 1")
             .DeactivateOnExit<P3UltimateRelativityDarkFireUnholyDarkness>();
-        ComponentCondition<P3UltimateRelativity>(id + 0x30u, 5.1f, static comp => comp.NumCasts >= 2, "Lasers 1")
+        ComponentCondition<P3UltimateRelativity>(id + 0x30u, 5.1f, static comp => comp.NumCasts >= 2, "激光 1")
             .ActivateOnEnter<P3UltimateRelativitySinboundMeltdownBait>()
             .ActivateOnEnter<P3UltimateRelativitySinboundMeltdownAOE>();
         ComponentCondition<P3UltimateRelativity>(id + 0x40u, 4.9f, static comp => comp.NumCasts >= 3, "Spread/stack 2")
@@ -429,7 +429,7 @@ sealed class FRUStates : StateMachineBuilder
         ComponentCondition<P3UltimateRelativity>(id + 0x60u, 4.9f, static comp => comp.NumCasts >= 5, "Spread/stack 3")
             .ActivateOnEnter<P3UltimateRelativityDarkFireUnholyDarkness>()
             .DeactivateOnExit<P3UltimateRelativityDarkFireUnholyDarkness>();
-        ComponentCondition<P3UltimateRelativity>(id + 0x70u, 6.1f, static comp => comp.NumCasts >= 6, "Lasers 3")
+        ComponentCondition<P3UltimateRelativity>(id + 0x70u, 6.1f, static comp => comp.NumCasts >= 6, "激光 3")
             .DeactivateOnExit<P3UltimateRelativitySinboundMeltdownBait>();
         ComponentCondition<P3UltimateRelativity>(id + 0x80u, 2.8f, static comp => comp.NumReturnStuns > 0, "Return")
             .ActivateOnEnter<P3UltimateRelativityShadoweye>() // note: there are no hints for stack or eruption, as they should have been resolved earlier...
@@ -690,7 +690,7 @@ sealed class FRUStates : StateMachineBuilder
         ComponentCondition<P5ParadiseRegainedBaits>(id + 0x30u, 3.7f, static comp => comp.NumCasts > 1, "Dark/light") // second tower resolves at the same time
             .DeactivateOnExit<P5ParadiseRegainedBaits>();
         // note: tethers resolve ~0.8s after cleave, but they won't happen if tether target dies to cleave
-        ComponentCondition<P5ParadiseRegainedTowers>(id + 0x40u, 3.4f, static comp => comp.NumCasts > 2, "Towers resolve")
+        ComponentCondition<P5ParadiseRegainedTowers>(id + 0x40u, 3.4f, static comp => comp.NumCasts > 2, "踩塔结算")
             .DeactivateOnExit<P5ParadiseRegainedTowers>();
     }
 
@@ -717,7 +717,7 @@ sealed class FRUStates : StateMachineBuilder
 
     private void P5PandorasBox(uint id, float delay)
     {
-        ActorCast(id, _module.BossP5, AID.PandorasBox, delay, 12f, true, "Tank LB")
+        ActorCast(id, _module.BossP5, AID.PandorasBox, delay, 12f, true, "坦克 LB")
             .SetHint(StateMachine.StateHint.Raidwide);
     }
 

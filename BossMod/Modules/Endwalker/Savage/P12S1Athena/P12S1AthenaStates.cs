@@ -4,7 +4,7 @@ sealed class P12S1AthenaStates : StateMachineBuilder
 {
     public P12S1AthenaStates(BossModule module) : base(module)
     {
-        SimplePhase(0u, SinglePhase, "Single phase")
+        SimplePhase(0u, SinglePhase, "单阶段")
             .Raw.Update = () => Module.PrimaryActor.IsDestroyed || Module.PrimaryActor.HPMP.CurHP <= 1u && !Module.PrimaryActor.IsTargetable;
     }
 
@@ -157,7 +157,7 @@ sealed class P12S1AthenaStates : StateMachineBuilder
         ComponentCondition<WhiteFlame>(id + 0x43u, 0.8f, static comp => comp.NumCasts > 0, "Line baits")
             .DeactivateOnExit<WhiteFlame>();
         ComponentCondition<EngravementOfSoulsTowers>(id + 0x50u, 0.2f, static comp => comp.CastsStarted);
-        ComponentCondition<EngravementOfSoulsTowers>(id + 0x51u, 2.0f, static comp => comp.NumCasts > 0, "Towers resolve")
+        ComponentCondition<EngravementOfSoulsTowers>(id + 0x51u, 2.0f, static comp => comp.NumCasts > 0, "踩塔结算")
             .DeactivateOnExit<EngravementOfSoulsTowers>()
             .DeactivateOnExit<EngravementOfSouls3Hints>();
 

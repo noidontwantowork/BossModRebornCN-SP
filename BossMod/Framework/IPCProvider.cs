@@ -18,6 +18,9 @@ sealed class IPCProvider : IDisposable
         // Timeline IPC endpoints for external plugin integration (e.g. RotationSolverReborn)
         Register("HasActiveModule", () => bossmod.ActiveModule?.StateMachine.ActiveState != null);
         Register("ActiveModuleName", () => bossmod.ActiveModule?.PrimaryActor.Name.ToString());
+        Register("ActiveModuleType", () => bossmod.ActiveModule?.GetType().FullName);
+
+        Register("Crucible.PreferredKinships", CruciblePreferredKinships.Json);
 
         // zones currently rendered by the active module, consumed by third-party overlay/timeline tools
         Register("AOE.Active", () => AOEIPC.CollectActiveAOEs(bossmod));

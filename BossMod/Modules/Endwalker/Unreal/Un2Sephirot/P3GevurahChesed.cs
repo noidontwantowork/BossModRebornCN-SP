@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Unreal.Un2Sephirot;
+namespace BossMod.Endwalker.Unreal.Un2Sephirot;
 
 sealed class P3GevurahChesed(BossModule module) : Components.CastCounter(module, (uint)AID.LifeForce) // doesn't matter which spell to track
 {
@@ -11,7 +11,7 @@ sealed class P3GevurahChesed(BossModule module) : Components.CastCounter(module,
     {
         var side = ForbiddenSide(slot);
         if (side != 0 && _shape.Check(actor.Position, Origin(side), 0.Degrees()))
-            hints.Add("GTFO from aoe!");
+            hints.Add("躲开范围攻击！");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

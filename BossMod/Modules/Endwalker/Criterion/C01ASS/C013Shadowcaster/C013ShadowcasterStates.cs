@@ -58,8 +58,8 @@ abstract class C013ShadowcasterStates : StateMachineBuilder
         ComponentCondition<FiresteelStrike>(id + 0x31u, 0.5f, static comp => comp.NumJumps > 1, "Jump 2");
 
         Cast(id + 0x40u, AID.BlessedBeacon, 3.1f, 4.9f);
-        ComponentCondition<FiresteelStrike>(id + 0x42u, 0.5f, static comp => comp.NumCleaves > 0, "Cleave 1");
-        ComponentCondition<FiresteelStrike>(id + 0x43u, 2.2f, static comp => comp.NumCleaves > 1, "Cleave 2")
+        ComponentCondition<FiresteelStrike>(id + 0x42u, 0.5f, static comp => comp.NumCleaves > 0, "顺劈 1");
+        ComponentCondition<FiresteelStrike>(id + 0x43u, 2.2f, static comp => comp.NumCleaves > 1, "顺劈 2")
             .DeactivateOnExit<FiresteelStrike>();
     }
 
@@ -127,8 +127,8 @@ abstract class C013ShadowcasterStates : StateMachineBuilder
         ComponentCondition<FiresteelStrike>(id + 0x31u, 0.5f, static comp => comp.NumJumps > 1, "Jump 2");
 
         Cast(id + 0x40u, AID.BlessedBeacon, 3.1f, 4.9f);
-        ComponentCondition<FiresteelStrike>(id + 0x42u, 0.5f, static comp => comp.NumCleaves > 0, "Cleave 1");
-        ComponentCondition<FiresteelStrike>(id + 0x43u, 2.1f, static comp => comp.NumCleaves > 1, "Cleave 2")
+        ComponentCondition<FiresteelStrike>(id + 0x42u, 0.5f, static comp => comp.NumCleaves > 0, "顺劈 1");
+        ComponentCondition<FiresteelStrike>(id + 0x43u, 2.1f, static comp => comp.NumCleaves > 1, "顺劈 2")
             .DeactivateOnExit<FiresteelStrike>();
     }
 

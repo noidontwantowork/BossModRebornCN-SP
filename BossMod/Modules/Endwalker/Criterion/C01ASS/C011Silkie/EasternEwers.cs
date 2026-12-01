@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.VariantCriterion.C01ASS.C011Silkie;
+namespace BossMod.Endwalker.VariantCriterion.C01ASS.C011Silkie;
 
 sealed class EasternEwers(BossModule module) : Components.Exaflare(module, 4f)
 {
@@ -27,7 +27,7 @@ sealed class EasternEwers(BossModule module) : Components.Exaflare(module, 4f)
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}");
         }
     }
 }

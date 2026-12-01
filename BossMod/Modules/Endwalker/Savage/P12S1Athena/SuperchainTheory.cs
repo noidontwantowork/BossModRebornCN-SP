@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P12S1Athena;
+namespace BossMod.Endwalker.Savage.P12S1Athena;
 
 // note: no idea how pair targets are selected, assume same role as POV
 abstract class SuperchainTheory(BossModule module) : BossComponent(module)
@@ -89,11 +89,11 @@ abstract class SuperchainTheory(BossModule module) : BossComponent(module)
             {
                 case Shape.Circle:
                     if (_shapeCircle.Check(actor.Position, c.Origin))
-                        hints.Add("GTFO from aoe!");
+                        hints.Add("躲开范围攻击！");
                     break;
                 case Shape.Donut:
                     if (_shapeDonut.Check(actor.Position, c.Origin))
-                        hints.Add("GTFO from aoe!");
+                        hints.Add("躲开范围攻击！");
                     break;
                 case Shape.Spread:
                     var posOrigin = c.Origin.Position;
@@ -144,7 +144,7 @@ abstract class SuperchainTheory(BossModule module) : BossComponent(module)
                             }
                         }
                     }
-                    hints.Add("Stack in pairs!", sameRole != 0 || diffRole != 1);
+                    hints.Add("两人分摊！", sameRole != 0 || diffRole != 1);
                     break;
             }
         }

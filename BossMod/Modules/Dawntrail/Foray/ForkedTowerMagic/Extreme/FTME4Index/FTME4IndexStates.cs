@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Foray.ForkedTowerMagic.Extreme.FTME4Index;
+namespace BossMod.Dawntrail.Foray.ForkedTowerMagic.Extreme.FTME4Index;
 
 sealed class FTME4IndexStates : StateMachineBuilder
 {
@@ -94,7 +94,7 @@ sealed class FTME4IndexStates : StateMachineBuilder
             .ActivateOnEnter<SummonBirds>()
             .ActivateOnEnter<SunderingSpellblade>()
             .ActivateOnEnter<BladeBlitz>();
-        Cast(id + 0x1000u, AID.SunderingSpellbladeCast, 3.1f, 5f, "Exaflares start");
+        Cast(id + 0x1000u, AID.SunderingSpellbladeCast, 3.1f, 5f, "连续扩散范围开始");
         Cast(id + 0x2000u, AID.BladeblitzCast, 7.1f, 5f, "Bladeblitz start");
     }
 

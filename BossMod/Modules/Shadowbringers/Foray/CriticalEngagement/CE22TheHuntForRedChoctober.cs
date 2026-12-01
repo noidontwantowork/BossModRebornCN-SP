@@ -198,7 +198,7 @@ sealed class ChocoComet(BossModule module) : Components.CastTowersOpenWorld(modu
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (SelectTower(actor) is { } tower)
-            hints.Add(tower.IsInside(actor) ? "Stay in the tower until it resolves!" : OtherSoakers(tower, actor) == 0 ? "Soak an empty tower on your side!" : "Soak the tower!", !tower.IsInside(actor));
+            hints.Add(tower.IsInside(actor) ? "Stay in the tower until it resolves!" : OtherSoakers(tower, actor) == 0 ? "Soak an empty tower on your side!" : "踩塔！", !tower.IsInside(actor));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -358,5 +358,5 @@ public sealed class CE22TheHuntForRedChoctober(WorldState ws, Actor primary) : B
 {
     private static readonly ArenaBoundsCustom arena = new([new Polygon(new(393f, 268f), 19.5f, 32)]);
 
-    protected override bool CheckPull() => base.CheckPull() && Raid.Player()!.Position.InCircle(Arena.Center, 20f);
+    protected override bool CheckPull() => base.CheckPull() && Raid.Player() is Actor player && player.Position.InCircle(Arena.Center, 20f);
 }

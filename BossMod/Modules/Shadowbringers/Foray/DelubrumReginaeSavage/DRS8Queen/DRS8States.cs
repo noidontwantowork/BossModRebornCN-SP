@@ -243,17 +243,17 @@ sealed class DRS8QueenStates : StateMachineBuilder
 
         ActorCastStart(id + 0x10u, _module.Warrior, AID.SoftEnrageW, 3.1f);
         ActorCastStart(id + 0x11u, _module.Soldier, AID.SoftEnrageS, 3f);
-        ActorCastEnd(id + 0x12u, _module.Warrior, 2f, false, "Raidwide 1")
+        ActorCastEnd(id + 0x12u, _module.Warrior, 2f, false, "全屏伤害 1")
             .SetHint(StateMachine.StateHint.Raidwide);
-        ActorCastEnd(id + 0x13u, _module.Soldier, 3f, false, "Raidwide 2")
+        ActorCastEnd(id + 0x13u, _module.Soldier, 3f, false, "全屏伤害 2")
             .SetHint(StateMachine.StateHint.Raidwide);
 
         ActorCastStart(id + 0x20u, _module.Warrior, AID.SoftEnrageW, 0.1f);
         ActorCastStart(id + 0x21u, _module.Soldier, AID.SoftEnrageS, 3f);
-        ActorCastEnd(id + 0x22u, _module.Warrior, 2, false, "Raidwide 3")
+        ActorCastEnd(id + 0x22u, _module.Warrior, 2, false, "全屏伤害 3")
             .SetHint(StateMachine.StateHint.Raidwide);
         CastStart(id + 0x23u, AID.EmpyreanIniquity, 0.8f);
-        ActorCastEnd(id + 0x24u, _module.Soldier, 2.2f, false, "Raidwide 4")
+        ActorCastEnd(id + 0x24u, _module.Soldier, 2.2f, false, "全屏伤害 4")
             .SetHint(StateMachine.StateHint.Raidwide);
         CastEnd(id + 0x25u, 2.8f, "Raidwide 5")
             .SetHint(StateMachine.StateHint.Raidwide);

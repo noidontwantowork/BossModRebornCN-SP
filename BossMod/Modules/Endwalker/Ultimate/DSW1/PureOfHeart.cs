@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Ultimate.DSW1;
+namespace BossMod.Endwalker.Ultimate.DSW1;
 
 sealed class PureOfHeartBrightwing(BossModule module) : Components.GenericBaitAway(module)
 {
@@ -39,7 +39,7 @@ sealed class PureOfHeartSkyblindBait(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_baiters[slot] && Raid.WithSlot(false, true, true).ExcludedFromMask(_baiters).InRadius(actor.Position, _radius).Any())
-            hints.Add("GTFO from raid!");
+            hints.Add("远离队友！");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)
@@ -49,8 +49,9 @@ sealed class PureOfHeartSkyblindBait(BossModule module) : BossComponent(module)
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
-        foreach (var (_, player) in Raid.WithSlot(false, true, true).IncludedInMask(_baiters))
-            Arena.ZoneCircleOutline(player.Position, _radius, Colors.Danger);
+        foreach (var (s_, player) in Raid.WithSlot(false, true, true))
+            if (_baiters[s_])
+                Arena.ZoneCircleOutline(player.Position, _radius, Colors.Danger);
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)

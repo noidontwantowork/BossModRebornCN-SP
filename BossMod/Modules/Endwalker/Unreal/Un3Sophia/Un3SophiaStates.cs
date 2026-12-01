@@ -183,9 +183,9 @@ sealed class Un3SophiaStates : StateMachineBuilder
         Targetable(id, true, delay);
         Cast(id + 0x10u, AID.CloudyHeavens, 2.1f, 3f, "Raidwide")
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<Demiurges>(id + 0x1000u, 1.5f, static comp => comp.AddsActive, "Adds appear")
+        ComponentCondition<Demiurges>(id + 0x1000u, 1.5f, static comp => comp.AddsActive, "小怪出现")
             .ActivateOnEnter<Demiurges>();
-        ComponentCondition<Demiurges>(id + 0x2000u, 80f, static comp => !comp.AddsActive, "Adds enrage", 100f) // note: it could've been a phase instead, but cba
+        ComponentCondition<Demiurges>(id + 0x2000u, 80f, static comp => !comp.AddsActive, "小怪狂暴", 100f) // note: it could've been a phase instead, but cba
             .ActivateOnEnter<DivineSpark>()
             .ActivateOnEnter<GnosticRant>()
             .ActivateOnEnter<GnosticSpear>()

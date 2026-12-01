@@ -1,4 +1,4 @@
-﻿namespace BossMod.Heavensward.Extreme.Ex3Thordan;
+namespace BossMod.Heavensward.Extreme.Ex3Thordan;
 
 sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
 {
@@ -20,11 +20,11 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
     {
         if (_adds.Any(a => a.buff == Buff.Sword && a.actor.CastInfo?.TargetID == actor.InstanceID && a.actor.CastInfo.IsSpell(AID.HolyBladedance)))
         {
-            hints.Add("Mitigate NOW!");
+            hints.Add("立即使用减伤！");
         }
         if (_adds.Any(a => a.buff == Buff.Shield && a.actor.TargetID != actor.InstanceID && a.actor.InstanceID == actor.TargetID))
         {
-            hints.Add("Swap target!");
+            hints.Add("切换攻击目标！");
         }
     }
 
@@ -32,13 +32,13 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
     {
         if (_adds.Count(a => !AddActive(a.actor)) == 2 && _adds[0].actor.Position.InCircle(_adds[1].actor.Position, 10f)) // TODO: verify range
         {
-            hints.Add("Separate adds!");
+            hints.Add("拉开小怪！");
         }
 
         var focus = _adds.Find(a => a.buff == Buff.Sword);
         if (focus.actor != null)
         {
-            hints.Add($"Focus on {focus.actor.Name}!");
+            hints.Add($"集火 {focus.actor.Name}!");
         }
     }
 

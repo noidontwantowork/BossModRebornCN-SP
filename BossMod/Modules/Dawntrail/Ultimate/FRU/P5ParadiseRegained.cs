@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Ultimate.FRU;
+namespace BossMod.Dawntrail.Ultimate.FRU;
 
 sealed class P5ParadiseRegainedTowers(BossModule module) : Components.GenericTowers(module, (uint)AID.WingsDarkAndLightExplosion)
 {
@@ -74,7 +74,7 @@ sealed class P5ParadiseRegainedBaits(BossModule module) : Components.GenericBait
         {
             var isFirstTank = actor == _firstTarget;
             if (_source.TargetID == _firstTarget.InstanceID)
-                hints.Add(isFirstTank ? "Pass aggro!" : "Taunt!"); // TODO: can a tank bait both cleaves with invuln?
+                hints.Add(isFirstTank ? "转移仇恨！" : "Taunt!"); // TODO: can a tank bait both cleaves with invuln?
 
             var firstTankShouldBaitTether = NumCasts > 0; // TODO: can a tank bait cleave+tether with invuln?
             var shouldBaitTether = isFirstTank == firstTankShouldBaitTether;

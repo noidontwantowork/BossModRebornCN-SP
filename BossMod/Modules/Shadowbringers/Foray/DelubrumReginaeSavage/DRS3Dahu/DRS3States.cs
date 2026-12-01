@@ -1,4 +1,4 @@
-﻿namespace BossMod.Shadowbringers.Foray.DelubrumReginae.DRS3Dahu;
+namespace BossMod.Shadowbringers.Foray.DelubrumReginae.DRS3Dahu;
 
 sealed class DRS3DahuStates : StateMachineBuilder
 {
@@ -99,7 +99,7 @@ sealed class DRS3DahuStates : StateMachineBuilder
                 }
             }
             return false;
-        }, "Adds appear");
+        }, "小怪出现");
         // +5.2s: second set
         // +10.0s: third set, first set gets damage up
         // +14.1s: first set gets second stack of damage up

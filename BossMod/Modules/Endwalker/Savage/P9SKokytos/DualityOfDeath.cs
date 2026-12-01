@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P9SKokytos;
+namespace BossMod.Endwalker.Savage.P9SKokytos;
 
 sealed class DualityOfDeath(BossModule module) : Components.GenericBaitAway(module, (uint)AID.DualityOfDeathFire, centerAtTarget: true)
 {
@@ -6,16 +6,28 @@ sealed class DualityOfDeath(BossModule module) : Components.GenericBaitAway(modu
 
     private static readonly AOEShapeCircle _shape = new(6);
 
+    private bool ClippedByAny(Actor actor)
+    {
+        var baits = ActiveBaits;
+        for (var i = 0; i < baits.Count; ++i)
+        {
+            var b = baits[i];
+            if (IsClippedBy(actor, ref b))
+                return true;
+        }
+        return false;
+    }
+
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (IsBaitTarget(actor))
         {
-            if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _shape.Radius).Any())
-                hints.Add("GTFO from raid!");
+            if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _shape.Radius))
+                hints.Add("远离队友！");
             if (Module.PrimaryActor.TargetID == _firstFireTarget)
-                hints.Add(actor.InstanceID != _firstFireTarget ? "Taunt!" : "Pass aggro!");
+                hints.Add(actor.InstanceID != _firstFireTarget ? "Taunt!" : "转移仇恨！");
         }
-        else if (ActiveBaits.Any(b => IsClippedBy(actor, ref b)))
+        else if (ClippedByAny(actor))
         {
             hints.Add("GTFO from tanks!");
         }

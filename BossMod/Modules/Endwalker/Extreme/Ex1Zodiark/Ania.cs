@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Extreme.Ex1Zodiark;
+namespace BossMod.Endwalker.Extreme.Ex1Zodiark;
 
 // state related to ania mechanic
 sealed class Ania(BossModule module) : BossComponent(module)
@@ -16,10 +16,18 @@ sealed class Ania(BossModule module) : BossComponent(module)
 
         if (actor == _target)
         {
-            if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _aoeRadius).Any())
-                hints.Add("GTFO from raid!");
+            var party = Raid.WithoutSlot(false, true, true);
+            for (var i = 0; i < party.Length; ++i)
+            {
+                var p = party[i];
+                if (p != actor && p.Position.InCircle(actor.Position, _aoeRadius))
+                {
+                    hints.Add("远离队友！");
+                    break;
+                }
+            }
             if (Module.PrimaryActor.TargetID == _target.InstanceID)
-                hints.Add("Pass aggro!");
+                hints.Add("转移仇恨！");
         }
         else
         {

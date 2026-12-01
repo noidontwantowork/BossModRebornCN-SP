@@ -18,8 +18,6 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
     private Type? _selectedModuleType; // we want module selection to be persistent when changing presets
     private UIPresetEditor? _selectedPreset;
 
-    private readonly AutorotationConfig _cfg = Service.Config.Get<AutorotationConfig>();
-
     private bool HaveUnsavedModifications => _selectedPreset?.Modified ?? false;
 
     public void Draw()
@@ -84,14 +82,14 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
     private void DrawPresetSelector()
     {
         UIMisc.HelpMarker("""
-            要开始使用自动循环，请创建一个*预设*。
-            预设配置*循环模块*及其*策略*。
-            模块是一段评估游戏状态并填充候选动作优先级列表的代码。
-            自动循环框架会从列表中选择优先级最高的动作，在下一个机会执行。
-            每个模块都可以通过一组*策略*进一步配置，以自定义其行为的不同方面。
-            例如，您可以创建"单体"和"AOE"两个预设，使用相同的模块，但策略配置不同。
-            您还可以为每个策略值分配键盘修饰键；只有在按住修饰键时该值才会生效。
-            例如，您可以设置预设：按住 Shift 时延迟 2 分钟爆发技能。
+            To start using autorotation, create a *preset*.
+            Preset configures rotation *modules* and their *strategies*.
+            Module is a piece of code that evaluates game state and fills prioritized list of candidate actions.
+            The autorotation framework selects the highest priority action from the list to execute on next opportunity.
+            Each module can be further configured by a set of *strategies*, which customize different aspects of its behaviour.
+            For example, you might want to create a 'single target' and 'aoe' presets, which would use the same modules, but would configure their strategies differently.
+            You could optionally assign keyboard modifiers to each strategy value; such value would only be applied if modifier is held.
+            This allows you, for example, to set up preset so that it delays 2-minute burst if shift is held.
             """);
         ImGui.SameLine();
 
@@ -107,8 +105,7 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         {
             if (combo)
             {
-                if (!_cfg.HideDefaultPresets)
-                    DrawPresetListElements(true);
+                DrawPresetListElements(true);
                 DrawPresetListElements(false);
             }
         }
@@ -120,7 +117,7 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         if (UIMisc.Button("另存为副本", _selectedPresetIndex < 0, "无法将新预设另存为副本"))
             SaveCurrentPresetAsCopy();
         ImGui.SameLine();
-        if (UIMisc.Button("还原", 0, (!HaveUnsavedModifications, "当前预设未修改"), (_selectedPresetIndex < 0, "未选择预设")))
+        if (UIMisc.Button("Revert", 0, (!HaveUnsavedModifications, "当前预设未修改"), (_selectedPresetIndex < 0, "未选择预设")))
             RevertCurrentPreset();
         ImGui.SameLine();
         if (UIMisc.Button("新建", HaveUnsavedModifications, "当前预设已修改，请保存或放弃更改"))
@@ -129,7 +126,7 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         if (UIMisc.Button("复制", 0, (HaveUnsavedModifications, "当前预设已修改，请保存或放弃更改"), (_selectedPresetIndex < 0, "未选择预设")))
             CreateNewPreset(_selectedPresetIndex, _selectedPresetDefault);
         ImGui.SameLine();
-        if (UIMisc.Button("删除", 0, (_selectedPresetDefault, "默认预设无法删除。如果您想隐藏它，可以在 设置 -> 自动循环 中进行。"), (!ImGui.GetIO().KeyShift, "按住 Shift 删除"), (_selectedPresetIndex < 0, "未选择预设")))
+        if (UIMisc.Button("删除", 0, (_selectedPresetDefault, "默认预设无法删除。可在「设置 → 自动循环」中隐藏 VBM 默认预设。"), (!ImGui.GetIO().KeyShift, "按住 Shift 删除"), (_selectedPresetIndex < 0, "未选择预设")))
             DeleteCurrentPreset();
         ImGui.SameLine();
         if (UIMisc.Button("导出", _selectedPreset == null, "未选择预设"))
@@ -145,6 +142,9 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         for (var i = 0; i < presets.Count; ++i)
         {
             var preset = presets[i];
+            if (PresetDB.IsHidden(preset))
+                continue;
+
             if (ImGui.Selectable(preset.Name, _selectedPresetDefault == defaultPresets && _selectedPresetIndex == i))
             {
                 _pendingSelectPresetIndex = i;
@@ -260,7 +260,7 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
                 json = obj;
 
             // let users import encounter-specific plans from here for convenience
-            if (json?.AsObject()?.ContainsKey("战斗") == true)
+            if (json?.AsObject()?.ContainsKey("Encounter") == true)
             {
                 foreach (var conv in PlanPresetConverter.PlanSchema.Converters)
                     json = conv(json, 0, finfo);

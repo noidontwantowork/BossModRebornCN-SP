@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.VariantCriterion.C02AMR.C022Gorai;
+namespace BossMod.Endwalker.VariantCriterion.C02AMR.C022Gorai;
 
 abstract class MalformedReincarnation(BossModule module, uint aid) : Components.CastCounter(module, aid);
 sealed class NMalformedReincarnation(BossModule module) : MalformedReincarnation(module, (uint)AID.NMalformedReincarnationAOE);
@@ -15,8 +15,21 @@ sealed class MalformedPrayer2(BossModule module) : Components.GenericTowers(modu
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        if (!_baitsDone && (Towers.Any(t => t.Position.InCircle(actor.Position, TowerRadius * 2f)) || Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, TowerRadius * 2f).Any()))
-            hints.Add("Bait away from other towers!");
+        if (!_baitsDone)
+        {
+            var nearTower = false;
+            var towers = CollectionsMarshal.AsSpan(Towers);
+            for (var i = 0; i < towers.Length; ++i)
+            {
+                if (towers[i].Position.InCircle(actor.Position, TowerRadius * 2f))
+                {
+                    nearTower = true;
+                    break;
+                }
+            }
+            if (nearTower || Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, TowerRadius * 2f))
+                hints.Add("把攻击引离其他塔！");
+        }
         base.AddHints(slot, actor, hints);
     }
 

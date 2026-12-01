@@ -108,7 +108,7 @@ sealed class DSW2States : StateMachineBuilder
     {
         Cast(id, AID.AscalonsMercyConcealed, delay, 3f)
             .SetHint(StateMachine.StateHint.PositioningStart);
-        ComponentCondition<P2AscalonsMercyConcealed>(id + 2u, 1.6f, static comp => comp.NumCasts > 0, "Baited cones")
+        ComponentCondition<P2AscalonsMercyConcealed>(id + 2u, 1.6f, static comp => comp.NumCasts > 0, "引导扇形")
             .ActivateOnEnter<P2AscalonsMercyConcealed>()
             .DeactivateOnExit<P2AscalonsMercyConcealed>()
             .SetHint(StateMachine.StateHint.PositioningEnd);
@@ -131,10 +131,10 @@ sealed class DSW2States : StateMachineBuilder
             .DeactivateOnExit<P2StrengthOfTheWard1SpiralThrust>();
         ComponentCondition<P2StrengthOfTheWard1HeavyImpact>(id + 0x40u, 1.9f, static comp => comp.NumCasts > 1, "Ring 2")
             .DeactivateOnExit<P2StrengthOfTheWard1LightningStorm>(); // event happens ~0.2s after previous state
-        ComponentCondition<P2StrengthOfTheWard1HeavyImpact>(id + 0x60u, 1.9f, static comp => comp.NumCasts > 2, "Ring 3");
-        ComponentCondition<P2StrengthOfTheWard1HeavyImpact>(id + 0x80u, 1.9f, static comp => comp.NumCasts > 3, "Ring 4")
+        ComponentCondition<P2StrengthOfTheWard1HeavyImpact>(id + 0x60u, 1.9f, static comp => comp.NumCasts > 2, "环形攻击 3");
+        ComponentCondition<P2StrengthOfTheWard1HeavyImpact>(id + 0x80u, 1.9f, static comp => comp.NumCasts > 3, "环形攻击 4")
             .ActivateOnEnter<P2AscalonsMercyConcealed>();
-        ComponentCondition<P2AscalonsMercyConcealed>(id + 0x90u, 1, static comp => comp.NumCasts > 0, "Baited cones")
+        ComponentCondition<P2AscalonsMercyConcealed>(id + 0x90u, 1, static comp => comp.NumCasts > 0, "引导扇形")
             .DeactivateOnExit<P2AscalonsMercyConcealed>();
         ComponentCondition<P2StrengthOfTheWard1HeavyImpact>(id + 0xA0u, 0.9f, static comp => comp.NumCasts > 4, "Ring 5")
             .ActivateOnEnter<P2StrengthOfTheWard2SpreadStack>() // note: PATE 1E43 happens right after ring-2, could start showing something (boss/charging mobs/?) much earlier
@@ -447,8 +447,8 @@ sealed class DSW2States : StateMachineBuilder
             .DeactivateOnExit<P5DeathOfTheHeavensLightningStorm>();
         ComponentCondition<P5WrathOfTheHeavensTwister>(id + 0x160u, 1.1f, static comp => comp.Active, "Twisters")
             .ActivateOnEnter<P5WrathOfTheHeavensTwister>();
-        ComponentCondition<P5DeathOfTheHeavensHeavyImpact>(id + 0x170u, 0.6f, static comp => comp.NumCasts >= 3, "Ring 3");
-        ComponentCondition<P5DeathOfTheHeavensHeavyImpact>(id + 0x180u, 1.9f, static comp => comp.NumCasts >= 4, "Ring 4");
+        ComponentCondition<P5DeathOfTheHeavensHeavyImpact>(id + 0x170u, 0.6f, static comp => comp.NumCasts >= 3, "环形攻击 3");
+        ComponentCondition<P5DeathOfTheHeavensHeavyImpact>(id + 0x180u, 1.9f, static comp => comp.NumCasts >= 4, "环形攻击 4");
         ComponentCondition<P5DeathOfTheHeavensHeavyImpact>(id + 0x190u, 1.9f, static comp => comp.NumCasts >= 5)
             .DeactivateOnExit<P5DeathOfTheHeavensHeavyImpact>();
         ComponentCondition<P5WrathOfTheHeavensTwister>(id + 0x1A0u, 0.6f, static comp => !comp.Active)

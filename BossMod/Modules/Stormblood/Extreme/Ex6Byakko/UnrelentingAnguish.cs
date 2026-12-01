@@ -1,4 +1,4 @@
-﻿namespace BossMod.Stormblood.Extreme.Ex6Byakko;
+namespace BossMod.Stormblood.Extreme.Ex6Byakko;
 
 sealed class UnrelentingAnguish(BossModule module) : Components.Voidzone(module, 2f, GetVoidzones, 2f)
 {
@@ -38,7 +38,7 @@ sealed class OminousWind(BossModule module) : BossComponent(module)
                     continue;
                 if (Targets[i] && p.Item2.Position.InCircle(actor.Position, 6f))
                 {
-                    hints.Add("GTFO from other bubble!");
+                    hints.Add("远离其他气泡！");
                     return;
                 }
             }

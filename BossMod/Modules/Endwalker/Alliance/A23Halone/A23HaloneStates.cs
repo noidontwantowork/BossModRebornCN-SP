@@ -42,14 +42,14 @@ sealed class A23HaloneStates : StateMachineBuilder
     private void RainOfSpears(uint id, float delay)
     {
         Cast(id, AID.RainOfSpears, delay, 4.3f);
-        ComponentCondition<RainOfSpearsFirst>(id + 0x10u, 0.7f, static comp => comp.NumCasts > 0, "Raidwide 1")
+        ComponentCondition<RainOfSpearsFirst>(id + 0x10u, 0.7f, static comp => comp.NumCasts > 0, "全屏伤害 1")
             .ActivateOnEnter<RainOfSpearsFirst>()
             .DeactivateOnExit<RainOfSpearsFirst>()
             .SetHint(StateMachine.StateHint.Raidwide);
         ComponentCondition<RainOfSpearsRest>(id + 0x11u, 2.1f, static comp => comp.NumCasts > 0)
             .ActivateOnEnter<RainOfSpearsRest>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<RainOfSpearsRest>(id + 0x12u, 2.1f, static comp => comp.NumCasts > 1, "Raidwide 3")
+        ComponentCondition<RainOfSpearsRest>(id + 0x12u, 2.1f, static comp => comp.NumCasts > 1, "全屏伤害 3")
             .DeactivateOnExit<RainOfSpearsRest>()
             .SetHint(StateMachine.StateHint.Raidwide);
     }
@@ -74,8 +74,8 @@ sealed class A23HaloneStates : StateMachineBuilder
     {
         Cast(id, AID.DoomSpear, delay, 7f)
             .ActivateOnEnter<DoomSpear>();
-        ComponentCondition<DoomSpear>(id + 0x10u, 1f, static comp => comp.NumCasts >= 1, "Tower 1");
-        ComponentCondition<DoomSpear>(id + 0x11u, 2f, static comp => comp.NumCasts >= 2, "Tower 2");
+        ComponentCondition<DoomSpear>(id + 0x10u, 1f, static comp => comp.NumCasts >= 1, "踩塔 1");
+        ComponentCondition<DoomSpear>(id + 0x11u, 2f, static comp => comp.NumCasts >= 2, "踩塔 2");
         ComponentCondition<DoomSpear>(id + 0x12u, 2f, static comp => comp.NumCasts >= 3, "Tower 3")
             .DeactivateOnExit<DoomSpear>();
     }
@@ -130,7 +130,7 @@ sealed class A23HaloneStates : StateMachineBuilder
         ComponentCondition<WillOfTheFury>(id + 0x10u, 0.8f, static comp => comp.Sequences.Count != 0)
             .ActivateOnEnter<WillOfTheFury>();
         CastStart(id + 0x20u, AID.WrathOfHalone, 3.3f);
-        ComponentCondition<WillOfTheFury>(id + 0x30u, 1.7f, static comp => comp.NumCasts >= 1, "Ring 1");
+        ComponentCondition<WillOfTheFury>(id + 0x30u, 1.7f, static comp => comp.NumCasts >= 1, "环形攻击 1");
         ComponentCondition<WillOfTheFury>(id + 0x31u, 2f, static comp => comp.NumCasts >= 2)
             .ActivateOnEnter<WrathOfHalone>(); // note: activate only after first ring is done (?)
         ComponentCondition<WillOfTheFury>(id + 0x32u, 2f, static comp => comp.NumCasts >= 3);
@@ -169,7 +169,7 @@ sealed class A23HaloneStates : StateMachineBuilder
 
     private void AddPhase(uint id, float delay)
     {
-        ComponentCondition<GlacialSpearSmall>(id + 0x10u, delay, static comp => comp.ActiveActorsCount != 0, "Adds appear")
+        ComponentCondition<GlacialSpearSmall>(id + 0x10u, delay, static comp => comp.ActiveActorsCount != 0, "小怪出现")
             .ActivateOnEnter<GlacialSpearSmall>()
             .ActivateOnEnter<Octagons>()
             .SetHint(StateMachine.StateHint.DowntimeEnd);
@@ -177,7 +177,7 @@ sealed class A23HaloneStates : StateMachineBuilder
             .ActivateOnEnter<GlacialSpearLarge>();
         // TODO: correct enrage timer
         // TODO: Cheimon component (find out rotation direction, angle offset and num aoes)
-        Condition(id + 0x100u, 100f, () => Module.FindComponent<GlacialSpearSmall>()!.ActiveActorsCount == 0 && Module.FindComponent<GlacialSpearLarge>()!.ActiveActorsCount == 0, "Adds enrage")
+        Condition(id + 0x100u, 100f, () => Module.FindComponent<GlacialSpearSmall>()!.ActiveActorsCount == 0 && Module.FindComponent<GlacialSpearLarge>()!.ActiveActorsCount == 0, "小怪狂暴")
             .ActivateOnEnter<IceDart>()
             .ActivateOnEnter<Niphas>()
             .DeactivateOnExit<Niphas>()

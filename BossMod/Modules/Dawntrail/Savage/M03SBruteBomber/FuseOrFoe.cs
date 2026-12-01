@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Savage.M03SBruteBomber;
+namespace BossMod.Dawntrail.Savage.M03SBruteBomber;
 
 sealed class InfernalSpin(BossModule module) : Components.GenericRotatingAOE(module)
 {
@@ -45,6 +45,6 @@ sealed class ExplosiveRain(BossModule module) : Components.ConcentricAOEs(module
             _ => -1
         };
         if (!AdvanceSequence(order, spell.LocXZ, WorldState.FutureTime(4d)))
-            ReportError($"Unexpected ring {order}");
+            ReportError($"出现预期之外的环形攻击，序号 {order}");
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace BossMod.Shadowbringers.Foray.DelubrumReginae.DRS7StygimolochLord;
+namespace BossMod.Shadowbringers.Foray.DelubrumReginae.DRS7StygimolochLord;
 
 sealed class DRS7StygimolochLordStates : StateMachineBuilder
 {
@@ -126,7 +126,7 @@ sealed class DRS7StygimolochLordStates : StateMachineBuilder
                 }
             }
             return false;
-        }, "Adds appear");
+        }, "小怪出现");
     }
 
     private State FatefulWords(uint id, float delay)

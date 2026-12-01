@@ -130,6 +130,8 @@ sealed class M08SHowlingBladeStates : StateMachineBuilder
     private void MillennialDecay(uint id, float delay)
     {
         Cast(id, AID.MillennialDecay, delay, 5f, "Raidwide")
+            .ActivateOnEnter<MillennialDecay>()
+            .DeactivateOnExit<MillennialDecay>()
             .SetHint(StateMachine.StateHint.Raidwide)
             .ActivateOnExit<BreathOfDecay>()
             .ActivateOnExit<AeroIII>()
@@ -149,7 +151,7 @@ sealed class M08SHowlingBladeStates : StateMachineBuilder
             .DeactivateOnExit<BreathOfDecay>();
         ComponentCondition<AeroIII>(id + 0x90u, 6.2f, static comp => comp.NumCasts == 2, "Knockback 2")
             .DeactivateOnExit<AeroIII>();
-        ComponentCondition<ProwlingGale>(id + 0xA0u, 2.3f, static comp => comp.NumCasts != 0, "Towers resolve")
+        ComponentCondition<ProwlingGale>(id + 0xA0u, 2.3f, static comp => comp.NumCasts != 0, "踩塔结算")
             .DeactivateOnExit<ProwlingGale>();
         ComponentCondition<WindsOfDecayBait>(id + 0xB0u, 0.2f, static comp => comp.NumCasts != 0, "Baits resolve")
             .DeactivateOnExit<WindsOfDecayTether>()
@@ -180,13 +182,14 @@ sealed class M08SHowlingBladeStates : StateMachineBuilder
         Cast(id, AID.TacticalPack, delay, 3f, "Tactical Pack")
             .ActivateOnExit<Adds>()
             .ActivateOnExit<ArenaChanges>();
-        Targetable(id + 0x10u, false, 2f, "Boss untargetable");
+        Targetable(id + 0x10u, false, 2f, "首领不可选中");
         ComponentCondition<HowlingHavoc>(id + 0x20u, 7.3f, static comp => comp.NumCasts != 0, "Raidwide")
             .ActivateOnEnter<HowlingHavoc>()
             .DeactivateOnExit<HowlingHavoc>()
             .SetHint(StateMachine.StateHint.Raidwide);
         ComponentCondition<Adds>(id + 0x30u, 0.5f, static comp => comp.Windpack != default, "Debuff assignment + donut arena", 3f)
             .ActivateOnEnter<EarthWindborneEnd>()
+            .ActivateOnEnter<ForlornWindStone>()
             .ActivateOnExit<StalkingStoneWind>()
             .ActivateOnExit<AlphaWindStone>();
         ComponentCondition<StalkingStoneWind>(id + 0x40u, 9.7f, static comp => comp.NumCasts != 0, "Baits and Line stacks 1");
@@ -343,7 +346,7 @@ sealed class M08SHowlingBladeStates : StateMachineBuilder
 
     private void ProwlingGaleP2(uint id, float delay)
     {
-        ComponentCondition<ProwlingGaleP2>(id, delay, static comp => comp.NumCasts != 0, "Towers resolve")
+        ComponentCondition<ProwlingGaleP2>(id, delay, static comp => comp.NumCasts != 0, "踩塔结算")
             .ActivateOnEnter<ProwlingGaleP2>()
             .DeactivateOnExit<ProwlingGaleP2>();
     }
@@ -407,7 +410,7 @@ sealed class M08SHowlingBladeStates : StateMachineBuilder
             .ActivateOnEnter<LamentOfTheCloseDistant>();
         ActorCast(id + 0x10u, _module.BossP2, AID.LoneWolfsLament, 2.2f, 3f, true, "Lone Wolf's Lament");
         ComponentCondition<LamentOfTheCloseDistant>(id + 0x20u, 0.8f, static comp => comp.TethersAssigned, "Tethers assigned");
-        ComponentCondition<ProwlingGaleLast>(id + 0x30u, 18.2f, static comp => comp.NumCasts != 0, "Towers resolve")
+        ComponentCondition<ProwlingGaleLast>(id + 0x30u, 18.2f, static comp => comp.NumCasts != 0, "踩塔结算")
             .ActivateOnEnter<ProwlingGaleLast>()
             .DeactivateOnExit<ProwlingGaleLast>();
     }

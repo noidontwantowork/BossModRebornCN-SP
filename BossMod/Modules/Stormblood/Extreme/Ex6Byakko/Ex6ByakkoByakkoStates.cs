@@ -44,8 +44,8 @@ sealed class Ex6ByakkoStates : StateMachineBuilder
 
     private void StormPulseDouble(uint id, float delay)
     {
-        StormPulse(id, delay, "Raidwide 1");
-        ComponentCondition<StormPulseRepeat>(id + 2u, 2.2f, static comp => comp.NumCasts > 0, "Raidwide 2")
+        StormPulse(id, delay, "全屏伤害 1");
+        ComponentCondition<StormPulseRepeat>(id + 2u, 2.2f, static comp => comp.NumCasts > 0, "全屏伤害 2")
             .ActivateOnEnter<StormPulseRepeat>()
             .DeactivateOnExit<StormPulseRepeat>()
             .SetHint(StateMachine.StateHint.Raidwide);
@@ -53,13 +53,13 @@ sealed class Ex6ByakkoStates : StateMachineBuilder
 
     private void StormPulseQuadruple(uint id, float delay)
     {
-        StormPulse(id, delay, "Raidwide 1");
-        ComponentCondition<StormPulseRepeat>(id + 2u, 2.2f, static comp => comp.NumCasts > 0, "Raidwide 2")
+        StormPulse(id, delay, "全屏伤害 1");
+        ComponentCondition<StormPulseRepeat>(id + 2u, 2.2f, static comp => comp.NumCasts > 0, "全屏伤害 2")
             .ActivateOnEnter<StormPulseRepeat>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<StormPulseRepeat>(id + 3u, 2.1f, static comp => comp.NumCasts > 1, "Raidwide 3")
+        ComponentCondition<StormPulseRepeat>(id + 3u, 2.1f, static comp => comp.NumCasts > 1, "全屏伤害 3")
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<StormPulseRepeat>(id + 4u, 2.1f, static comp => comp.NumCasts > 2, "Raidwide 4")
+        ComponentCondition<StormPulseRepeat>(id + 4u, 2.1f, static comp => comp.NumCasts > 2, "全屏伤害 4")
             .DeactivateOnExit<StormPulseRepeat>()
             .SetHint(StateMachine.StateHint.Raidwide);
     }
@@ -82,52 +82,52 @@ sealed class Ex6ByakkoStates : StateMachineBuilder
     private void StateOfShock(uint id, float delay)
     {
         Cast(id, AID.StateOfShock, delay, 4f);
-        ComponentCondition<StateOfShock>(id + 0x10u, 0.9f, static comp => comp.NumStuns > 0, "Grab tank")
+        ComponentCondition<StateOfShock>(id + 0x10u, 0.9f, static comp => comp.NumStuns > 0, "抓住坦克")
             .ActivateOnEnter<StateOfShock>()
             .ActivateOnEnter<HighestStakes>();
         Cast(id + 0x20u, AID.HighestStakes, 1.5f, 5);
-        ComponentCondition<HighestStakes>(id + 0x30u, 0.8f, static comp => comp.NumCasts > 0, "Tower 1")
+        ComponentCondition<HighestStakes>(id + 0x30u, 0.8f, static comp => comp.NumCasts > 0, "踩塔 1")
             .DeactivateOnExit<StateOfShock>();
         ComponentCondition<StateOfShock>(id + 0x40u, 2f, static comp => comp.NumCasts > 0)
             .ActivateOnEnter<StateOfShock>();
-        ComponentCondition<StateOfShock>(id + 0x41u, 0.9f, static comp => comp.NumStuns > 0, "Grab tank");
+        ComponentCondition<StateOfShock>(id + 0x41u, 0.9f, static comp => comp.NumStuns > 0, "抓住坦克");
         Cast(id + 0x50u, AID.HighestStakes, 1.2f, 5);
-        ComponentCondition<HighestStakes>(id + 0x60u, 0.8f, static comp => comp.NumCasts > 1, "Tower 2")
+        ComponentCondition<HighestStakes>(id + 0x60u, 0.8f, static comp => comp.NumCasts > 1, "踩塔 2")
             .DeactivateOnExit<StateOfShock>()
             .DeactivateOnExit<HighestStakes>();
     }
 
     private void UnrelentingAnguish1(uint id, float delay)
     {
-        Cast(id, AID.UnrelentingAnguish, delay, 3f, "Orbs start");
+        Cast(id, AID.UnrelentingAnguish, delay, 3f, "球体出现");
         StormPulse(id + 0x10u, 2.2f);
         ComponentCondition<OminousWind>(id + 0x20u, 2.9f, static comp => comp.Targets.Any())
             .ActivateOnEnter<OminousWind>();
         Cast(id + 0x30u, AID.FireAndLightningBoss, 4.5f, 4f, "Line")
             .ActivateOnEnter<FireAndLightningBoss>()
             .DeactivateOnExit<FireAndLightningBoss>();
-        ComponentCondition<OminousWind>(id + 0x40u, 1.5f, static comp => comp.Targets.None(), "Orbs end")
+        ComponentCondition<OminousWind>(id + 0x40u, 1.5f, static comp => comp.Targets.None(), "球体消失")
             .DeactivateOnExit<OminousWind>();
     }
 
     private void Hakutei1(uint id, float delay)
     {
-        ActorTargetable(id, _module.Hakutei, true, delay, "Tiger appears")
+        ActorTargetable(id, _module.Hakutei, true, delay, "白虎出现")
             .ActivateOnEnter<AratamaPuddleBait>(); // icons appear ~2s before tiger
         ComponentCondition<AratamaPuddleBait>(id + 0x10, 3.1f, static comp => comp.NumFinishedSpreads > 0, "开始诱导地面范围")
             .ActivateOnEnter<AratamaPuddleVoidzone>();
         StormPulse(id + 0x20u, 4f)
             .ActivateOnEnter<SteelClaw>()
             .DeactivateOnExit<AratamaPuddleBait>();
-        ComponentCondition<SteelClaw>(id + 0x30u, 0.1f, static comp => comp.NumCasts > 0, "Cleave 1");
+        ComponentCondition<SteelClaw>(id + 0x30u, 0.1f, static comp => comp.NumCasts > 0, "顺劈 1");
         CastStart(id + 0x40u, AID.HeavenlyStrike, 6);
-        ComponentCondition<SteelClaw>(id + 0x41u, 0.1f, static comp => comp.NumCasts > 1, "Cleave 2")
+        ComponentCondition<SteelClaw>(id + 0x41u, 0.1f, static comp => comp.NumCasts > 1, "顺劈 2")
             .ActivateOnEnter<HeavenlyStrike>()
             .DeactivateOnExit<SteelClaw>();
         CastEnd(id + 0x42u, 3.9f, "Tankbuster")
             .DeactivateOnExit<HeavenlyStrike>()
             .SetHint(StateMachine.StateHint.Tankbuster);
-        ActorTargetable(id + 0x50u, _module.Hakutei, false, 3.1f, "Tiger disappears");
+        ActorTargetable(id + 0x50u, _module.Hakutei, false, 3.1f, "白虎消失");
 
         ComponentCondition<WhiteHerald>(id + 0x60u, 0.7f, static comp => comp.Active)
             .ActivateOnEnter<WhiteHerald>();
@@ -135,7 +135,7 @@ sealed class Ex6ByakkoStates : StateMachineBuilder
         ComponentCondition<WhiteHerald>(id + 0x62u, 2.7f, static comp => comp.NumFinishedSpreads > 0, "Flare")
             .ActivateOnEnter<DistantClap>()
             .DeactivateOnExit<WhiteHerald>();
-        ActorTargetable(id + 0x63u, _module.Hakutei, true, 2f, "Tiger reappears");
+        ActorTargetable(id + 0x63u, _module.Hakutei, true, 2f, "白虎重新出现");
         CastEnd(id + 0x64u, 0.3f, "Donut")
             .DeactivateOnExit<DistantClap>();
         ComponentCondition<FireAndLightningAdd>(id + 0x65u, 3.9f, static comp => comp.NumCasts > 0, "Line") // note: pretty large variance here
@@ -148,23 +148,23 @@ sealed class Ex6ByakkoStates : StateMachineBuilder
     private void Intermission(uint id, float delay)
     {
         ActorTargetable(id, _module.Boss, false, delay, "首领消失");
-        ActorCast(id + 0x10u, _module.Hakutei, AID.RoarOfThunder, 4.4f, 20f, true, "Add enrage") // note: pretty large variance here
+        ActorCast(id + 0x10u, _module.Hakutei, AID.RoarOfThunder, 4.4f, 20f, true, "小怪狂暴") // note: pretty large variance here
             .ActivateOnEnter<VoiceOfThunder>()
             .DeactivateOnExit<VoiceOfThunder>()
             .SetHint(StateMachine.StateHint.Raidwide | StateMachine.StateHint.DowntimeStart);
         ComponentCondition<Intermission>(id + 0x12u, 5.7f, static comp => comp.Active)
             .ActivateOnEnter<Intermission>()
             .OnExit(() => Module.Arena.Bounds = Ex6Byakko.GetIntermissionBounds());
-        ComponentCondition<IntermissionSweepTheLeg>(id + 0x20u, 36.5f, static comp => comp.NumCasts > 0, "Donut 1")
+        ComponentCondition<IntermissionSweepTheLeg>(id + 0x20u, 36.5f, static comp => comp.NumCasts > 0, "月环 1")
             .ActivateOnEnter<IntermissionOrbAratama>()
             .ActivateOnEnter<IntermissionSweepTheLeg>();
-        ComponentCondition<ImperialGuard>(id + 0x21u, 5.7f, static comp => comp.NumCasts > 0, "Line 1")
+        ComponentCondition<ImperialGuard>(id + 0x21u, 5.7f, static comp => comp.NumCasts > 0, "直线攻击 1")
             .ActivateOnEnter<ImperialGuard>();
-        ComponentCondition<ImperialGuard>(id + 0x22u, 12f, static comp => comp.NumCasts > 1, "Line 2");
-        ComponentCondition<IntermissionSweepTheLeg>(id + 0x23, 13.6f, static comp => comp.NumCasts > 1, "Donut 2")
+        ComponentCondition<ImperialGuard>(id + 0x22u, 12f, static comp => comp.NumCasts > 1, "直线攻击 2");
+        ComponentCondition<IntermissionSweepTheLeg>(id + 0x23, 13.6f, static comp => comp.NumCasts > 1, "月环 2")
             .DeactivateOnExit<IntermissionOrbAratama>()
             .DeactivateOnExit<IntermissionSweepTheLeg>();
-        ComponentCondition<ImperialGuard>(id + 0x24u, 3.4f, static comp => comp.NumCasts > 2, "Line 3")
+        ComponentCondition<ImperialGuard>(id + 0x24u, 3.4f, static comp => comp.NumCasts > 2, "直线攻击 3")
             .DeactivateOnExit<ImperialGuard>();
         ComponentCondition<Intermission>(id + 0x25u, 7.5f, static comp => !comp.Active)
             .DeactivateOnExit<Intermission>()
@@ -182,32 +182,32 @@ sealed class Ex6ByakkoStates : StateMachineBuilder
         ComponentCondition<HundredfoldHavoc>(id, delay, static comp => comp.Active)
             .ActivateOnEnter<HundredfoldHavoc>();
         CastStart(id + 1u, AID.StateOfShock, 2.1f);
-        ComponentCondition<HundredfoldHavoc>(id + 2u, 2.9f, static comp => comp.NumCasts > 0, "Exaflares start");
+        ComponentCondition<HundredfoldHavoc>(id + 2u, 2.9f, static comp => comp.NumCasts > 0, "连续扩散范围开始");
         CastEnd(id + 3u, 1.1f);
 
-        ComponentCondition<StateOfShock>(id + 0x10u, 0.9f, static comp => comp.NumStuns > 0, "Grab tank")
+        ComponentCondition<StateOfShock>(id + 0x10u, 0.9f, static comp => comp.NumStuns > 0, "抓住坦克")
             .ActivateOnEnter<StateOfShock>()
             .ActivateOnEnter<HighestStakes>();
         Cast(id + 0x20u, AID.HighestStakes, 1.5f, 5f)
             .DeactivateOnExit<HundredfoldHavoc>();
-        ComponentCondition<HighestStakes>(id + 0x30u, 0.8f, static comp => comp.NumCasts > 0, "Tower 1")
+        ComponentCondition<HighestStakes>(id + 0x30u, 0.8f, static comp => comp.NumCasts > 0, "踩塔 1")
             .DeactivateOnExit<StateOfShock>();
         ComponentCondition<StateOfShock>(id + 0x40u, 2f, static comp => comp.NumCasts > 0)
             .ActivateOnEnter<StateOfShock>();
-        ComponentCondition<StateOfShock>(id + 0x41u, 0.9f, static comp => comp.NumStuns > 0, "Grab tank");
+        ComponentCondition<StateOfShock>(id + 0x41u, 0.9f, static comp => comp.NumStuns > 0, "抓住坦克");
         Cast(id + 0x50u, AID.HighestStakes, 1.3f, 5f);
-        ComponentCondition<HighestStakes>(id + 0x60u, 0.8f, static comp => comp.NumCasts > 1, "Tower 2")
+        ComponentCondition<HighestStakes>(id + 0x60u, 0.8f, static comp => comp.NumCasts > 1, "踩塔 2")
             .DeactivateOnExit<StateOfShock>()
             .DeactivateOnExit<HighestStakes>();
 
-        Cast(id + 0x1000u, AID.SweepTheLegBoss, 1.9f, 4f, "Wide cone")
+        Cast(id + 0x1000u, AID.SweepTheLegBoss, 1.9f, 4f, "大扇形")
             .ActivateOnEnter<SweepTheLegBoss>()
             .DeactivateOnExit<SweepTheLegBoss>();
     }
 
     private void UnrelentingAnguish2(uint id, float delay)
     {
-        Cast(id, AID.UnrelentingAnguish, delay, 3f, "Orbs start");
+        Cast(id, AID.UnrelentingAnguish, delay, 3f, "球体出现");
         StormPulseDouble(id + 0x10u, 2.1f);
 
         ComponentCondition<GaleForce>(id + 0x20u, 2f, static comp => comp.CurrentBaits.Count > 0)
@@ -221,24 +221,24 @@ sealed class Ex6ByakkoStates : StateMachineBuilder
         Cast(id + 0x30u, AID.FireAndLightningBoss, 3.4f, 4f, "Line")
             .ActivateOnEnter<FireAndLightningBoss>()
             .DeactivateOnExit<FireAndLightningBoss>();
-        ComponentCondition<OminousWind>(id + 0x40u, 1.5f, static comp => comp.Targets.None(), "Orbs end")
+        ComponentCondition<OminousWind>(id + 0x40u, 1.5f, static comp => comp.Targets.None(), "球体消失")
             .DeactivateOnExit<OminousWind>();
 
         Cast(id + 0x50u, AID.FireAndLightningBoss, 3.4f, 4f, "Line")
             .ActivateOnEnter<FireAndLightningBoss>()
             .DeactivateOnExit<FireAndLightningBoss>();
-        ComponentCondition<VacuumClaw>(id + 0x60u, 0.7f, static comp => !comp.Active, "Voidzones end")
+        ComponentCondition<VacuumClaw>(id + 0x60u, 0.7f, static comp => !comp.Active, "地面伤害区消失")
             .DeactivateOnExit<VacuumClaw>();
     }
 
     private void Hakutei2(uint id, float delay)
     {
-        ActorTargetable(id, _module.Hakutei, true, delay, "Tiger appears")
+        ActorTargetable(id, _module.Hakutei, true, delay, "白虎出现")
             .ActivateOnEnter<AratamaPuddleBait>(); // icons appear ~2s before tiger
 
         ComponentCondition<AratamaPuddleBait>(id + 0x10u, 3.1f, static comp => comp.NumFinishedSpreads > 0, "开始诱导地面范围")
             .ActivateOnEnter<AratamaPuddleVoidzone>();
-        ActorTargetable(id + 0x20u, _module.Hakutei, false, 6f, "Tiger disappears");
+        ActorTargetable(id + 0x20u, _module.Hakutei, false, 6f, "白虎消失");
 
         ComponentCondition<WhiteHerald>(id + 0x30u, 0.7f, static comp => comp.Active)
             .ActivateOnEnter<WhiteHerald>();
@@ -246,18 +246,18 @@ sealed class Ex6ByakkoStates : StateMachineBuilder
         ComponentCondition<WhiteHerald>(id + 0x32u, 2.7f, static comp => comp.NumFinishedSpreads > 0, "Flare")
             .ActivateOnEnter<DistantClap>()
             .DeactivateOnExit<WhiteHerald>();
-        ActorTargetable(id + 0x33u, _module.Hakutei, true, 2f, "Tiger reappears");
-        CastEnd(id + 0x34u, 0.3f, "Donut 1")
+        ActorTargetable(id + 0x33u, _module.Hakutei, true, 2f, "白虎重新出现");
+        CastEnd(id + 0x34u, 0.3f, "月环 1")
             .DeactivateOnExit<DistantClap>();
 
         CastStart(id + 0x40u, AID.DistantClap, 3.2f)
             .ActivateOnEnter<FireAndLightningAdd>();
-        ComponentCondition<FireAndLightningAdd>(id + 0x41u, 0.7f, static comp => comp.NumCasts > 0, "Line 1")
+        ComponentCondition<FireAndLightningAdd>(id + 0x41u, 0.7f, static comp => comp.NumCasts > 0, "直线攻击 1")
             .ActivateOnEnter<DistantClap>()
             .DeactivateOnExit<FireAndLightningAdd>();
-        CastEnd(id + 0x42u, 4.3f, "Donut 2")
+        CastEnd(id + 0x42u, 4.3f, "月环 2")
             .DeactivateOnExit<DistantClap>();
-        ComponentCondition<FireAndLightningAdd>(id + 0x50u, 4f, static comp => comp.NumCasts > 0, "Line 2")
+        ComponentCondition<FireAndLightningAdd>(id + 0x50u, 4f, static comp => comp.NumCasts > 0, "直线攻击 2")
             .ActivateOnEnter<FireAndLightningAdd>()
             .DeactivateOnExit<FireAndLightningAdd>();
 
@@ -269,7 +269,7 @@ sealed class Ex6ByakkoStates : StateMachineBuilder
             .ActivateOnEnter<VoiceOfThunder>()
             .DeactivateOnExit<AratamaPuddleVoidzone>();
         StormPulseDouble(id + 0x210u, 5.6f);
-        ActorCastEnd(id + 0x220u, _module.Hakutei, 8.2f, false, "Add enrage")
+        ActorCastEnd(id + 0x220u, _module.Hakutei, 8.2f, false, "小怪狂暴")
             .DeactivateOnExit<VoiceOfThunder>()
             .SetHint(StateMachine.StateHint.Raidwide);
 
@@ -286,29 +286,29 @@ sealed class Ex6ByakkoStates : StateMachineBuilder
         ComponentCondition<HundredfoldHavoc>(id + 0x10u, 2.2f, static comp => comp.Active)
             .ActivateOnEnter<HundredfoldHavoc>();
         CastStart(id + 0x11u, AID.StateOfShock, 4.6f);
-        ComponentCondition<HundredfoldHavoc>(id + 0x12u, 0.4f, static comp => comp.NumCasts > 0, "Exaflares start");
+        ComponentCondition<HundredfoldHavoc>(id + 0x12u, 0.4f, static comp => comp.NumCasts > 0, "连续扩散范围开始");
         ComponentCondition<GaleForce>(id + 0x13u, 0.9f, static comp => comp.NumCasts > 0, "Baits")
             .ActivateOnEnter<VacuumClaw>()
             .DeactivateOnExit<GaleForce>();
         CastEnd(id + 0x14u, 2.7f);
 
-        ComponentCondition<StateOfShock>(id + 0x20u, 0.9f, static comp => comp.NumStuns > 0, "Grab tank")
+        ComponentCondition<StateOfShock>(id + 0x20u, 0.9f, static comp => comp.NumStuns > 0, "抓住坦克")
             .ActivateOnEnter<StateOfShock>()
             .ActivateOnEnter<HighestStakes>();
         Cast(id + 0x30u, AID.HighestStakes, 1.3f, 5f)
             .DeactivateOnExit<HundredfoldHavoc>();
-        ComponentCondition<HighestStakes>(id + 0x40u, 0.8f, static comp => comp.NumCasts > 0, "Tower 1")
+        ComponentCondition<HighestStakes>(id + 0x40u, 0.8f, static comp => comp.NumCasts > 0, "踩塔 1")
             .DeactivateOnExit<StateOfShock>();
         ComponentCondition<StateOfShock>(id + 0x50u, 2f, static comp => comp.NumCasts > 0)
             .ActivateOnEnter<StateOfShock>();
-        ComponentCondition<StateOfShock>(id + 0x51u, 0.9f, static comp => comp.NumStuns > 0, "Grab tank");
+        ComponentCondition<StateOfShock>(id + 0x51u, 0.9f, static comp => comp.NumStuns > 0, "抓住坦克");
         Cast(id + 0x60u, AID.HighestStakes, 1.2f, 5f)
             .DeactivateOnExit<VacuumClaw>();
-        ComponentCondition<HighestStakes>(id + 0x70u, 0.8f, static comp => comp.NumCasts > 1, "Tower 2")
+        ComponentCondition<HighestStakes>(id + 0x70u, 0.8f, static comp => comp.NumCasts > 1, "踩塔 2")
             .DeactivateOnExit<StateOfShock>()
             .DeactivateOnExit<HighestStakes>();
 
-        Cast(id + 0x1000u, AID.SweepTheLegBoss, 1.9f, 4f, "Wide cone")
+        Cast(id + 0x1000u, AID.SweepTheLegBoss, 1.9f, 4f, "大扇形")
             .ActivateOnEnter<SweepTheLegBoss>()
             .DeactivateOnExit<SweepTheLegBoss>();
     }

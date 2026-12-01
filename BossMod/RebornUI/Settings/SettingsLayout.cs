@@ -1,4 +1,4 @@
-﻿using BossMod.AI;
+using BossMod.AI;
 using BossMod.Autorotation;
 using BossMod.ClassShared;
 using BossMod.Pathfinding;
@@ -28,20 +28,37 @@ internal static class SettingsLayout
     public sealed record class Section(string Label, FontAwesomeIcon Icon, string[] Fields, string? StripPrefix = null);
 
     public sealed record class Field(string? Label = null, string? Tooltip = null, string? Depends = null, string? Format = null, string[]? Options = null, float? Min = null, float? Max = null,
-        M3ColorChoice[]? Choices = null);
+        M3ColorChoice[]? Choices = null, float Step = 0f, float Factor = 1f);
 
     private static readonly string[] _maturityOptions = ["占位（仅供开发）", "开发中", "已贡献", "已验证", "支持AI"];
 
     private static readonly M3ColorChoice[] _accentChoices =
     [
         new("Reborn 青色（默认）", M3ColorMath.FromRgb(0x5BA7B7)),
-        new("宝蓝", M3ColorMath.FromRgb(0x2F6DB5)),
-        new("紫罗兰", M3ColorMath.FromRgb(0x7E57C2)),
-        new("玫红", M3ColorMath.FromRgb(0xC2185B)),
-        new("绯红", M3ColorMath.FromRgb(0xC62828)),
-        new("琥珀", M3ColorMath.FromRgb(0xC98A00)),
+        new("海蓝", M3ColorMath.FromRgb(0x2F6DB5)),
+        new("蓝绿", M3ColorMath.FromRgb(0x00897B)),
         new("森林绿", M3ColorMath.FromRgb(0x3E8E41)),
+        new("琥珀", M3ColorMath.FromRgb(0xC98A00)),
+        new("紫罗兰", M3ColorMath.FromRgb(0x7E57C2)),
+        new("绯红", M3.DefaultSeed),
     ];
+
+    private const string ThemeSection = "主题";
+
+    private static void DrawResetSizes(InterfaceConfig config)
+    {
+        var isDefault = config.TextScale == 1f && config.ElementScale == 1f && config.PaddingScale == 1f && config.MotionScale == 1f;
+        if (!M3Widgets.Button("##theme_reset_sizes", "重置缩放", M3ButtonStyle.Text, FontAwesomeIcon.Undo, enabled: !isDefault))
+        {
+            return;
+        }
+
+        config.TextScale = 1f;
+        config.ElementScale = 1f;
+        config.PaddingScale = 1f;
+        config.MotionScale = 1f;
+        config.Modified.Fire();
+    }
 
     public static Node? For(Type type) => _nodes.GetValueOrDefault(type);
 
@@ -50,23 +67,29 @@ internal static class SettingsLayout
         [typeof(InterfaceConfig)] = new()
         {
             Icon = FontAwesomeIcon.PaintBrush,
-            Description = "BossMod Reborn 窗口的强调色、尺寸与动画",
+            Description = "调整 BossMod Reborn 窗口的强调色、尺寸、间距、动画和布局",
             Sections =
             [
-                new("主题", FontAwesomeIcon.Palette, [nameof(InterfaceConfig.AccentColor)]),
-                new("尺寸", FontAwesomeIcon.TextHeight,
+                new(ThemeSection, FontAwesomeIcon.Palette,
                 [
-                    nameof(InterfaceConfig.TextScale), nameof(InterfaceConfig.ElementScale), nameof(InterfaceConfig.PaddingScale), nameof(InterfaceConfig.MotionScale),
-                    nameof(InterfaceConfig.CompactSettings),
+                    nameof(InterfaceConfig.AccentColor), nameof(InterfaceConfig.TextScale), nameof(InterfaceConfig.ElementScale), nameof(InterfaceConfig.PaddingScale),
+                    nameof(InterfaceConfig.MotionScale), nameof(InterfaceConfig.CompactSettings), nameof(InterfaceConfig.InlineDescriptions), nameof(InterfaceConfig.IconSidebar),
                 ]),
             ],
             Fields = new()
             {
                 [nameof(InterfaceConfig.AccentColor)] = new(Choices: _accentChoices),
-                [nameof(InterfaceConfig.TextScale)] = new(Format: "%.2fx"),
-                [nameof(InterfaceConfig.ElementScale)] = new(Format: "%.2fx"),
-                [nameof(InterfaceConfig.PaddingScale)] = new(Format: "%.2fx"),
-                [nameof(InterfaceConfig.MotionScale)] = new(Format: "%.2fx"),
+                [nameof(InterfaceConfig.TextScale)] = new(Format: "%.2fx", Step: 0.05f),
+                [nameof(InterfaceConfig.ElementScale)] = new(Format: "%.2fx", Step: 0.05f),
+                [nameof(InterfaceConfig.PaddingScale)] = new(Format: "%.2fx", Step: 0.05f),
+                [nameof(InterfaceConfig.MotionScale)] = new(Format: "%.0f%", Step: 0.05f, Factor: 100f),
+            },
+            SectionExtras = static (node, section, _, _) =>
+            {
+                if (section == ThemeSection && node is InterfaceConfig config)
+                {
+                    DrawResetSizes(config);
+                }
             },
         },
 
@@ -151,7 +174,7 @@ internal static class SettingsLayout
 
         [typeof(ColorConfig)] = new()
         {
-            Name = "颜色",
+            Name = "Colors",
             Icon = FontAwesomeIcon.Palette,
             Description = "雷达、冷却规划与调试视图使用的颜色，均可恢复默认值",
             Tags = ["color scheme", "colour"],
@@ -195,17 +218,17 @@ internal static class SettingsLayout
             Description = "调整技能排队、目标选择与执行方式，适用于手动操作和自动循环",
             Sections =
             [
-                new("技能", FontAwesomeIcon.Bolt,
+                new("Actions", FontAwesomeIcon.Bolt,
                 [
                     nameof(ActionTweaksConfig.RemoveAnimationLockDelay), nameof(ActionTweaksConfig.AnimationLockDelayMax), nameof(ActionTweaksConfig.RemoveCooldownDelay),
                     nameof(ActionTweaksConfig.UseManualQueue), nameof(ActionTweaksConfig.AutoAutos), nameof(ActionTweaksConfig.AutoDismount), nameof(ActionTweaksConfig.CancelCastOnDeadTarget),
                 ]),
-                new("移动", FontAwesomeIcon.Running,
+                new("Movement", FontAwesomeIcon.Running,
                 [
                     nameof(ActionTweaksConfig.PreventMovingWhileCasting), nameof(ActionTweaksConfig.MoveEscapeHatch), nameof(ActionTweaksConfig.PyreticThreshold),
                     nameof(ActionTweaksConfig.MisdirectionThreshold), nameof(ActionTweaksConfig.RestoreRotation), nameof(ActionTweaksConfig.DashSafety), nameof(ActionTweaksConfig.DashSafetyExtra),
                 ]),
-                new("目标选择", FontAwesomeIcon.Crosshairs, [nameof(ActionTweaksConfig.PreferMouseover), nameof(ActionTweaksConfig.PreventForbiddenTargets), nameof(ActionTweaksConfig.GTMode)]),
+                new("Targeting", FontAwesomeIcon.Crosshairs, [nameof(ActionTweaksConfig.PreferMouseover), nameof(ActionTweaksConfig.PreventForbiddenTargets), nameof(ActionTweaksConfig.GTMode)]),
             ],
             Fields = new()
             {
@@ -219,7 +242,7 @@ internal static class SettingsLayout
             Custom = NoCustom,
             SectionExtras = static (node, section, _, _) =>
             {
-                if (section == "目标选择")
+                if (section == "Targeting")
                 {
                     SmartTargetingRow((ActionTweaksConfig)node);
                 }
@@ -297,7 +320,7 @@ internal static class SettingsLayout
             Tags = ["full duty automation", "zone", "quest"],
             Sections =
             [
-                new("常规", FontAwesomeIcon.None, [nameof(ZoneModuleConfig.MinMaturity), nameof(ZoneModuleConfig.EnableQuestBattles), nameof(ZoneModuleConfig.UseDash)]),
+                new("General", FontAwesomeIcon.None, [nameof(ZoneModuleConfig.MinMaturity), nameof(ZoneModuleConfig.EnableQuestBattles), nameof(ZoneModuleConfig.UseDash)]),
                 new("显示", FontAwesomeIcon.WindowMaximize, [nameof(ZoneModuleConfig.ShowWaypoints), nameof(ZoneModuleConfig.Lock), nameof(ZoneModuleConfig.TransparentMode)]),
             ],
             Fields = new() { [nameof(ZoneModuleConfig.MinMaturity)] = new(Options: _maturityOptions) },
@@ -317,13 +340,14 @@ internal static class SettingsLayout
                 ]),
                 new("数据包", FontAwesomeIcon.NetworkWired,
                 [
-                    nameof(ReplayManagementConfig.RecordServerPackets), nameof(ReplayManagementConfig.DumpServerPackets), nameof(ReplayManagementConfig.DumpServerPacketsPlayerOnly),
+                    nameof(ReplayManagementConfig.RecordServerPackets), nameof(ReplayManagementConfig.FilterNoisyServerPackets), nameof(ReplayManagementConfig.DumpServerPackets), nameof(ReplayManagementConfig.DumpServerPacketsPlayerOnly),
                     nameof(ReplayManagementConfig.DumpClientPackets),
                 ]),
             ],
             Fields = new()
             {
                 [nameof(ReplayManagementConfig.MaxReplays)] = new(Tooltip: "0 keeps every replay."),
+                [nameof(ReplayManagementConfig.FilterNoisyServerPackets)] = new(Depends: nameof(ReplayManagementConfig.RecordServerPackets)),
                 [nameof(ReplayManagementConfig.DumpServerPacketsPlayerOnly)] = new(Depends: nameof(ReplayManagementConfig.DumpServerPackets)),
             },
         },
@@ -341,8 +365,8 @@ internal static class SettingsLayout
     private static void SmartTargetingRow(ActionTweaksConfig config)
     {
         var rsrEnabled = ActionTweaksConfig.IsRSREnabled();
-        const string supporting = "常规目标（鼠标悬停或主目标）不适用于技能时，自动选择合适目标（例如将退避用于另一名坦克）。";
-        var row = M3SettingRow.Begin("智能技能目标", rsrEnabled ? $"{supporting}\n请勿与当前已加载的 Rotation Solver Reborn 同时使用。" : $"{supporting}\n请勿与 Rotation Solver Reborn 同时使用。",
+        const string supporting = "If the usual (mouseover/primary) target is not valid for an action, select the next best target automatically (e.g. co-tank for Shirk).";
+        var row = M3SettingRow.Begin("智能技能目标", rsrEnabled ? $"{supporting}\nDo not use with Rotation Solver Reborn, which is currently loaded." : $"{supporting}\nDo not use with Rotation Solver Reborn.",
             M3Widgets.SwitchSize(), rsrEnabled ? M3.Scheme.Error : null);
         ImGui.SetCursorScreenPos(row.ControlPosition);
         if (M3Widgets.Switch("##SmartTargeting", ref config.SmartTargeting))

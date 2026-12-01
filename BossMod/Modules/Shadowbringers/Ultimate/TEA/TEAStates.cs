@@ -569,7 +569,7 @@ sealed class TEAStates : StateMachineBuilder
     {
         ActorTargetable(id, _module.AlexPrime, false, delay)
             .SetHint(StateMachine.StateHint.DowntimeStart);
-        ComponentCondition<P3DivineJudgmentRaidwide>(id + 1u, 13.5f, static comp => comp.NumCasts > 0, "Tank LB")
+        ComponentCondition<P3DivineJudgmentRaidwide>(id + 1u, 13.5f, static comp => comp.NumCasts > 0, "坦克 LB")
             .ActivateOnEnter<P3DivineJudgmentRaidwide>()
             .DeactivateOnExit<P3DivineJudgmentRaidwide>()
             .SetHint(StateMachine.StateHint.Raidwide);

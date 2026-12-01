@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Savage.M10STheXtremes;
+namespace BossMod.Dawntrail.Savage.M10STheXtremes;
 
 sealed class DeepAerial(BossModule module) : Components.CastTowers(module, (uint)AID.DeepAerial, 6f, 2, 2);
 sealed class WateryGrave(BossModule module) : Components.Adds(module, (uint)OID.WateryGrave)
@@ -40,7 +40,7 @@ sealed class RedTether(BossModule module) : Components.BaitAwayIcon(module, new 
 
         if (actor.DistanceToPoint(source.Position) <= 30f)
         {
-            hints.Add("Stretch tether!");
+            hints.Add("拉长连线！");
         }
 
         var orbs = Module.Enemies((uint)OID.WateryGrave);
@@ -88,7 +88,7 @@ sealed class BlueTether(BossModule module) : Components.BaitAwayIcon(module, new
 
         if (actor.DistanceToPoint(source.Position) <= 30f)
         {
-            hints.Add("Stretch tether!");
+            hints.Add("拉长连线！");
         }
 
         var orbs = Module.Enemies((uint)OID.WateryGrave);

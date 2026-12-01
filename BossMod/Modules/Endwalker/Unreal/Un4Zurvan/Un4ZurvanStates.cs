@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Unreal.Un4Zurvan;
+namespace BossMod.Endwalker.Unreal.Un4Zurvan;
 
 sealed class Un4ZurvanStates : StateMachineBuilder
 {
@@ -185,8 +185,8 @@ sealed class Un4ZurvanStates : StateMachineBuilder
 
     private void SouthernCross(uint id, float delay)
     {
-        ActorCast(id, _module.BossP2, AID.SouthernCross, delay, 3f, true, "Puddles bait");
-        ComponentCondition<P2SouthernCross>(id + 0x10u, 3.6f, static comp => comp.NumCasts > 0, "Puddles resolve")
+        ActorCast(id, _module.BossP2, AID.SouthernCross, delay, 3f, true, "引导地面范围攻击");
+        ComponentCondition<P2SouthernCross>(id + 0x10u, 3.6f, static comp => comp.NumCasts > 0, "地面范围攻击结算")
             .ActivateOnEnter<P2SouthernCross>()
             .DeactivateOnExit<P2SouthernCross>();
     }

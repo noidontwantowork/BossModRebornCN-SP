@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Alliance.A10RhalgrEmissary;
+namespace BossMod.Endwalker.Alliance.A10RhalgrEmissary;
 
 sealed class A10RhalgrEmissaryStates : StateMachineBuilder
 {
@@ -40,7 +40,7 @@ sealed class A10RhalgrEmissaryStates : StateMachineBuilder
             .ExecOnExit<DestructiveCharge>(static comp => comp.NumCasts = 0);
         CastEnd(id + 0x30u, 0.6f);
         ComponentCondition<LightningBolt>(id + 0x40u, 1f, static comp => comp.Casters.Count != 0); // 3x3, 3sec cast each, 2s between sets
-        ComponentCondition<LightningBolt>(id + 0x50u, 7f, static comp => comp.Casters.Count == 0, "Puddles resolve");
+        ComponentCondition<LightningBolt>(id + 0x50u, 7f, static comp => comp.Casters.Count == 0, "地面范围攻击结算");
     }
 
     private void DestructiveChargeDestructiveStatic(uint id, float delay)

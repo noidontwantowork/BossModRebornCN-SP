@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Alliance.A34Eulogia;
+namespace BossMod.Endwalker.Alliance.A34Eulogia;
 
 sealed class A34EulogiaStates : StateMachineBuilder
 {
@@ -110,9 +110,9 @@ sealed class A34EulogiaStates : StateMachineBuilder
         Cast(id + 0x10u, AID.FullBright, 5.1f, 3);
         ComponentCondition<LovesLight>(id + 0x20u, 0.9f, static comp => comp.AOEs.Count > 0)
             .ActivateOnEnter<LovesLight>();
-        ComponentCondition<LovesLight>(id + 0x30u, 10.3f, static comp => comp.NumCasts >= 1, "Line 1");
-        ComponentCondition<LovesLight>(id + 0x31u, 2f, static comp => comp.NumCasts >= 2, "Line 2");
-        ComponentCondition<LovesLight>(id + 0x32u, 2f, static comp => comp.NumCasts >= 3, "Line 3");
+        ComponentCondition<LovesLight>(id + 0x30u, 10.3f, static comp => comp.NumCasts >= 1, "直线攻击 1");
+        ComponentCondition<LovesLight>(id + 0x31u, 2f, static comp => comp.NumCasts >= 2, "直线攻击 2");
+        ComponentCondition<LovesLight>(id + 0x32u, 2f, static comp => comp.NumCasts >= 3, "直线攻击 3");
         ComponentCondition<LovesLight>(id + 0x33u, 2f, static comp => comp.NumCasts >= 4, "Line 4")
             .DeactivateOnExit<LovesLight>();
     }

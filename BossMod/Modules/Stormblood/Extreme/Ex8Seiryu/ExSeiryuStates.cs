@@ -117,7 +117,7 @@ sealed class Ex8SeiryuStates : StateMachineBuilder
 
     private void IntermissionPart1(uint id, float delay)
     {
-        Targetable(id, false, delay, "Boss untargetable");
+        Targetable(id, false, delay, "首领不可选中");
         ComponentCondition<BlueBolt>(id + 0x10u, 5f, static comp => comp.CurrentBaits.Count != 0, "Line stack + baits appear")
             .ActivateOnEnter<BlueBolt>()
             .ActivateOnEnter<BlueBoltStretch>()
@@ -142,7 +142,7 @@ sealed class Ex8SeiryuStates : StateMachineBuilder
 
     private void IntermissionPart2(uint id, float delay)
     {
-        ComponentCondition<Adds>(id, delay, static comp => comp.Started, "Adds appear")
+        ComponentCondition<Adds>(id, delay, static comp => comp.Started, "小怪出现")
             .ActivateOnEnter<Adds>()
             .ActivateOnEnter<StrengthOfSpirit>()
             .ActivateOnEnter<Stoneskin>();
@@ -210,7 +210,7 @@ sealed class Ex8SeiryuStates : StateMachineBuilder
             .DeactivateOnExit<SerpentsDescendingAOE>();
         ComponentCondition<SerpentDescendingSpread>(id + 0x40u, 2f, static comp => comp.Spreads.Count == 0, "Spreads resolve")
             .DeactivateOnExit<SerpentDescendingSpread>();
-        ComponentCondition<SerpentAscending>(id + 0x50u, 2.2f, static comp => comp.NumCasts == 4, "Towers resolve")
+        ComponentCondition<SerpentAscending>(id + 0x50u, 2.2f, static comp => comp.NumCasts == 4, "踩塔结算")
             .DeactivateOnExit<SerpentAscending>();
     }
 
@@ -299,7 +299,7 @@ sealed class Ex8SeiryuStates : StateMachineBuilder
             .DeactivateOnExit<SerpentsDescendingAOE>();
         ComponentCondition<SerpentDescendingSpread>(id + 0x40u, 2f, static comp => comp.Spreads.Count == 0, "Spreads resolve")
             .DeactivateOnExit<SerpentDescendingSpread>();
-        ComponentCondition<SerpentAscending>(id + 0x50u, 2.2f, static comp => comp.NumCasts == 4, "Towers resolve")
+        ComponentCondition<SerpentAscending>(id + 0x50u, 2.2f, static comp => comp.NumCasts == 4, "踩塔结算")
             .DeactivateOnExit<SerpentAscending>();
         ComponentCondition<FortuneCalamityBladeSigil>(id + 0x60u, 2.4f, static comp => comp.NumCasts != 0, "Criss-cross AOEs 1");
         ComponentCondition<FortuneCalamityBladeSigil>(id + 0x70u, 1.5f, static comp => comp.NumCasts == 18, "Criss-cross AOEs 2")

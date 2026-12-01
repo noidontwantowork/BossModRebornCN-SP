@@ -63,7 +63,7 @@ class Towerfall(BossModule module) : Components.GenericAOEs(module)
 }
 
 class Soundwave(BossModule module) : Components.RaidwideCast(module, (uint)AID.Soundwave, "Raidwide + towers fall");
-class Subsonics(BossModule module) : Components.RaidwideCast(module, (uint)AID.Subsonics, "Raidwide x11");
+class Subsonics(BossModule module) : Components.RaidwideCast(module, (uint)AID.Subsonics, "全屏伤害 ×11");
 class RipperFang(BossModule module) : Components.SingleTargetDelayableCast(module, (uint)AID.RipperFang);
 class FallingBoulder(BossModule module) : Components.SimpleAOEs(module, (uint)AID.FallingBoulder, 4f);
 class FallingRock(BossModule module) : Components.SimpleAOEs(module, (uint)AID.FallingRock, 3f);

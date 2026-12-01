@@ -164,11 +164,11 @@ sealed class P9SKokytosStates : StateMachineBuilder
         ComponentCondition<LevinstrikeSummoningShock>(id + 0x30u, 2.5f, static comp => comp.NumCasts >= 1);
         ComponentCondition<LevinstrikeSummoningFiremeld>(id + 0x31u, 2.3f, static comp => comp.NumCasts >= 1);
         ComponentCondition<LevinstrikeSummoningIcemeld>(id + 0x32u, 0.2f, static comp => comp.NumCasts >= 1);
-        ComponentCondition<LevinstrikeSummoningShock>(id + 0x33u, 0.8f, static comp => comp.NumTowers >= 1, "Tower 1");
+        ComponentCondition<LevinstrikeSummoningShock>(id + 0x33u, 0.8f, static comp => comp.NumTowers >= 1, "踩塔 1");
         ComponentCondition<LevinstrikeSummoningShock>(id + 0x40u, 2.4f, static comp => comp.NumCasts >= 2);
         ComponentCondition<LevinstrikeSummoningFiremeld>(id + 0x41u, 2.3f, static comp => comp.NumCasts >= 2);
         ComponentCondition<LevinstrikeSummoningIcemeld>(id + 0x42u, 0.3f, static comp => comp.NumCasts >= 2);
-        ComponentCondition<LevinstrikeSummoningShock>(id + 0x43u, 0.8f, static comp => comp.NumTowers >= 2, "Tower 2");
+        ComponentCondition<LevinstrikeSummoningShock>(id + 0x43u, 0.8f, static comp => comp.NumTowers >= 2, "踩塔 2");
         ComponentCondition<LevinstrikeSummoningShock>(id + 0x50u, 2.4f, static comp => comp.NumCasts >= 3);
         ComponentCondition<LevinstrikeSummoningFiremeld>(id + 0x51u, 2.3f, static comp => comp.NumCasts >= 3);
         ComponentCondition<LevinstrikeSummoningIcemeld>(id + 0x52u, 0.3f, static comp => comp.NumCasts >= 3);

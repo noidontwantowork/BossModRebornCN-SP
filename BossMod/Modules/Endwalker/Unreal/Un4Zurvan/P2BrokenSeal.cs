@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Unreal.Un4Zurvan;
+namespace BossMod.Endwalker.Unreal.Un4Zurvan;
 
 sealed class P2BrokenSeal(BossModule module) : BossComponent(module)
 {
@@ -31,8 +31,15 @@ sealed class P2BrokenSeal(BossModule module) : BossComponent(module)
             Color.Ice => _iceTowers,
             _ => null
         };
-        if (towers?.Count > 0 && !towers.Any(t => actor.Position.InCircle(t.Position, 2)))
-            hints.Add("Soak the tower!");
+        if (towers?.Count > 0)
+        {
+            for (var i = 0; i < towers.Count; ++i)
+            {
+                if (actor.Position.InCircle(towers[i].Position, 2f))
+                    return;
+            }
+            hints.Add("踩塔！");
+        }
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

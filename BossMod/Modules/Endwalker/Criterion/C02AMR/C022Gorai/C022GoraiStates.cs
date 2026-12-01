@@ -69,7 +69,7 @@ abstract class C022GoraiStates : StateMachineBuilder
         Cast(id + 0x10u, AID.CloudToGround, 2.4f, 6.2f)
             .ActivateOnEnter<CloudToGround>()
             .SetHint(StateMachine.StateHint.PositioningStart);
-        ComponentCondition<CloudToGround>(id + 0x20u, 0.8f, static comp => comp.NumCasts > 0, "Exaflares start");
+        ComponentCondition<CloudToGround>(id + 0x20u, 0.8f, static comp => comp.NumCasts > 0, "连续扩散范围开始");
         ComponentCondition<SealOfScurryingSparks>(id + 0x30u, 1.9f, static comp => comp.NumMechanics > 0, "Stack/spread");
         ComponentCondition<SealOfScurryingSparks>(id + 0x40u, 5.0f, static comp => comp.NumMechanics > 1, "Spread/stack")
             .DeactivateOnExit<CloudToGround>() // last exaflare ~0.5s before resolve
@@ -97,7 +97,7 @@ abstract class C022GoraiStates : StateMachineBuilder
             .ActivateOnEnter<Thundercall>()
             .ActivateOnEnter<Flintlock>()
             .SetHint(StateMachine.StateHint.PositioningStart);
-        ComponentCondition<Flintlock>(id + 0x20u, 4.1f, static comp => comp.NumCasts > 0, "Wild charge")
+        ComponentCondition<Flintlock>(id + 0x20u, 4.1f, static comp => comp.NumCasts > 0, "直线冲锋分摊")
             .DeactivateOnExit<Flintlock>();
         ComponentCondition<Thundercall>(id + 0x21u, 0.1f, static comp => comp.NumCasts > 0, "AOEs")
             .DeactivateOnExit<Thundercall>()

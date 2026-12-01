@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Alliance.A11Prishe;
+namespace BossMod.Dawntrail.Alliance.A11Prishe;
 
 sealed class A11PrisheStates : StateMachineBuilder
 {
@@ -112,7 +112,7 @@ sealed class A11PrisheStates : StateMachineBuilder
     {
         Cast(id, AID.BanishStorm, delay, 4f);
         ComponentCondition<BanishStorm>(id + 0x10u, 2.7f, static comp => comp.Lines.Count != 0);
-        ComponentCondition<BanishStorm>(id + 0x20u, 9.1f, static comp => comp.NumCasts > 0, "Exaflares start");
+        ComponentCondition<BanishStorm>(id + 0x20u, 9.1f, static comp => comp.NumCasts > 0, "连续扩散范围开始");
         Holy(id + 0x100u, 4.4f);
         ComponentCondition<BanishStorm>(id + 0x200u, 2f, static comp => comp.Done, "Exaflares end")
             .ExecOnExit<BanishStorm>(static comp => comp.Reset());
@@ -151,7 +151,7 @@ sealed class A11PrisheStates : StateMachineBuilder
         Cast(id, AID.BanishStorm, delay, 4f);
         ComponentCondition<BanishStorm>(id + 0x10u, 2.7f, static comp => comp.Lines.Count != 0);
         CastStartMulti(id + 0x20u, [AID.KnuckleSandwichVisual1, AID.KnuckleSandwichVisual2, AID.KnuckleSandwichVisual3], 5.7f);
-        ComponentCondition<BanishStorm>(id + 0x21u, 3.4f, static comp => comp.NumCasts > 0, "Exaflares start");
+        ComponentCondition<BanishStorm>(id + 0x21u, 3.4f, static comp => comp.NumCasts > 0, "连续扩散范围开始");
         CastEnd(id + 0x22u, 8.6f);
         ComponentCondition<KnuckleSandwich>(id + 0x30u, 1, static comp => comp.NumCasts > 0, "Out");
         ComponentCondition<KnuckleSandwich>(id + 0x31u, 1.5f, static comp => comp.NumCasts > 1, "In")
@@ -201,7 +201,7 @@ sealed class A11PrisheStates : StateMachineBuilder
         CastStart(id + 0x20u, AID.CrystallineThorns, 1.7f);
         CastEnd(id + 0x21u, 4f);
         ComponentCondition<ArenaChanges>(id + 0x22u, 1.1f, static comp => comp.NumCasts > 0, "Spikes");
-        ComponentCondition<BanishStorm>(id + 0x30u, 2.4f, static comp => comp.NumCasts > 0, "Exaflares start");
+        ComponentCondition<BanishStorm>(id + 0x30u, 2.4f, static comp => comp.NumCasts > 0, "连续扩散范围开始");
         CastMulti(id + 0x40u, [AID.AuroralUppercut1, AID.AuroralUppercut2, AID.AuroralUppercut3], 0.7f, 11.4f)
             .ExecOnExit<AuroralUppercut>(static comp => comp.NumCasts = 0);
         ComponentCondition<AuroralUppercut>(id + 0x50, 4.6f, static comp => comp.NumCasts > 0, "Knockback")

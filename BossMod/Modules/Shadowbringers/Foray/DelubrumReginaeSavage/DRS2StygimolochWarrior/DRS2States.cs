@@ -85,7 +85,7 @@ sealed class DRS2StygimolochWarriorStates : StateMachineBuilder
             .SetHint(StateMachine.StateHint.Raidwide);
         ComponentCondition<LeapingSpark>(id + 0x121, 1.1f, static comp => comp.NumCasts >= 2)
             .SetHint(StateMachine.StateHint.Raidwide);
-        ComponentCondition<LeapingSpark>(id + 0x122, 1.1f, static comp => comp.NumCasts >= 3, "Raidwide x3")
+        ComponentCondition<LeapingSpark>(id + 0x122, 1.1f, static comp => comp.NumCasts >= 3, "全屏伤害 ×3")
             .DeactivateOnExit<LeapingSpark>()
             .SetHint(StateMachine.StateHint.Raidwide);
     }

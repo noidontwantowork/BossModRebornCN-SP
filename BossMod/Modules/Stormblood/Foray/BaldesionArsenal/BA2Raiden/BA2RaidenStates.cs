@@ -144,7 +144,7 @@ sealed class BA2RaidenStates : StateMachineBuilder
     private void BoomingLamentCloudToGround(uint id, float delay)
     {
         Cast(id, AID.BoomingLament, delay, 4f, "Circle AOE");
-        ComponentCondition<CloudToGround>(id + 0x10u, 8f, static comp => comp.Lines.Count != 0, "Exaflares start");
+        ComponentCondition<CloudToGround>(id + 0x10u, 8f, static comp => comp.Lines.Count != 0, "连续扩散范围开始");
         ComponentCondition<SilentLevin>(id + 0x20u, 15f, static comp => comp.Casters.Count != 0, "Baited circles 1");
         ComponentCondition<BitterBarbs>(id + 0x30u, 0.5f, static comp => comp.TethersAssigned, "Chains");
         ComponentCondition<SilentLevin>(id + 0x40u, 1.2f, static comp => comp.Casters.Count > 3, "Baited circles 2");
@@ -156,7 +156,7 @@ sealed class BA2RaidenStates : StateMachineBuilder
 
     private void CloudToGroundSilentLevin(uint id, float delay)
     {
-        ComponentCondition<CloudToGround>(id, delay, static comp => comp.Lines.Count != 0, "Exaflares start");
+        ComponentCondition<CloudToGround>(id, delay, static comp => comp.Lines.Count != 0, "连续扩散范围开始");
         ComponentCondition<SilentLevin>(id + 0x10u, 15f, static comp => comp.Casters.Count != 0, "Baited circles 1");
         ComponentCondition<BitterBarbs>(id + 0x20u, 0.5f, static comp => comp.TethersAssigned, "Chains");
         ComponentCondition<SilentLevin>(id + 0x30u, 1.2f, static comp => comp.Casters.Count > 3, "Baited circles 2");
@@ -168,7 +168,7 @@ sealed class BA2RaidenStates : StateMachineBuilder
 
     private void CloudToGroundLevinWhorl(uint id, float delay)
     {
-        ComponentCondition<CloudToGround>(id, delay, static comp => comp.Lines.Count != 0, "Exaflares start");
+        ComponentCondition<CloudToGround>(id, delay, static comp => comp.Lines.Count != 0, "连续扩散范围开始");
         Cast(id + 0x10u, AID.LevinwhorlVisual, 6.3f, 8f, "Raidwide")
             .SetHint(StateMachine.StateHint.Raidwide);
         ComponentCondition<CloudToGround>(id + 0x20u, 13.4f, static comp => comp.Lines.Count == 0, "Exaflares end");

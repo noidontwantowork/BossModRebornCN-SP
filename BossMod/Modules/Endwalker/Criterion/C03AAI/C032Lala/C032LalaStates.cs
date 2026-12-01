@@ -147,7 +147,7 @@ abstract class C032LalaStates : StateMachineBuilder
             .ActivateOnEnter<SymmetricSurge>();
         ComponentCondition<SymmetricSurge>(id + 0x71u, 3.8f, static comp => !comp.Active, "Stack")
             .DeactivateOnExit<SymmetricSurge>();
-        ComponentCondition<TelluricTheorem>(id + 0x72u, 0.7f, static comp => comp.NumCasts > 0, "Puddles resolve")
+        ComponentCondition<TelluricTheorem>(id + 0x72u, 0.7f, static comp => comp.NumCasts > 0, "地面范围攻击结算")
             .DeactivateOnExit<TelluricTheorem>()
             .DeactivateOnExit<ArcanePlot>();
     }

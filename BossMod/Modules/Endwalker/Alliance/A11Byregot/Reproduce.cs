@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Alliance.A11Byregot;
+namespace BossMod.Endwalker.Alliance.A11Byregot;
 
 sealed class Reproduce(BossModule module) : Components.Exaflare(module, 7f)
 {
@@ -29,7 +29,7 @@ sealed class Reproduce(BossModule module) : Components.Exaflare(module, 7f)
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}");
         }
     }
 }

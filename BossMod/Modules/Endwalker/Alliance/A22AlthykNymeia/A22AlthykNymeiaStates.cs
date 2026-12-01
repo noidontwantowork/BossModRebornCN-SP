@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Alliance.A22AlthykNymeia;
+namespace BossMod.Endwalker.Alliance.A22AlthykNymeia;
 
 sealed class A22AlthykNymeiaStates : StateMachineBuilder
 {
@@ -7,7 +7,7 @@ sealed class A22AlthykNymeiaStates : StateMachineBuilder
     public A22AlthykNymeiaStates(A22AlthykNymeia module) : base(module)
     {
         _module = module;
-        SimplePhase(0u, SinglePhase, "Single phase")
+        SimplePhase(0u, SinglePhase, "单阶段")
             .ActivateOnEnter<Axioma>()
             .Raw.Update = () => (_module.Althyk()?.IsDeadOrDestroyed ?? true) && (_module.Nymeia()?.IsDeadOrDestroyed ?? true);
     }
@@ -69,7 +69,7 @@ sealed class A22AlthykNymeiaStates : StateMachineBuilder
 
     private void Hydrorythmos(uint id, float delay)
     {
-        ActorCast(id, _module.Nymeia, AID.Hydrorythmos, delay, 5f, false, "Line 1")
+        ActorCast(id, _module.Nymeia, AID.Hydrorythmos, delay, 5f, false, "直线攻击 1")
             .ActivateOnEnter<Hydrorythmos>();
         ComponentCondition<Hydrorythmos>(id + 0x10u, 2.1f, static comp => comp.NumCasts == 3);
         ComponentCondition<Hydrorythmos>(id + 0x11u, 2.1f, static comp => comp.NumCasts == 5);
@@ -158,7 +158,7 @@ sealed class A22AlthykNymeiaStates : StateMachineBuilder
         ActorCastStart(id + 0x10u, _module.Althyk, AID.TimeAndTide, 1.5f)
             .ActivateOnEnter<SpinnersWheelArcaneAttraction>()
             .ActivateOnEnter<SpinnersWheelAttractionReversed>();
-        ActorCast(id + 0x20u, _module.Nymeia, AID.Hydrorythmos, 0.6f, 5f, false, "Line 1")
+        ActorCast(id + 0x20u, _module.Nymeia, AID.Hydrorythmos, 0.6f, 5f, false, "直线攻击 1")
             .ActivateOnEnter<Hydrorythmos>();
         ComponentCondition<Hydrorythmos>(id + 0x30u, 2.1f, static comp => comp.NumCasts == 3);
         ComponentCondition<Hydrorythmos>(id + 0x31u, 2.1f, static comp => comp.NumCasts == 5);

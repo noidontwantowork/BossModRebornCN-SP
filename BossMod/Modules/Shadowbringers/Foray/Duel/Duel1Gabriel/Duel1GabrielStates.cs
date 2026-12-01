@@ -62,9 +62,9 @@ sealed class Duel1GabrielStates : StateMachineBuilder
             .ActivateOnEnter<EnhancedMobility>()
             .ActivateOnEnter<EnhancedMobilityWeakpoint>()
             .ActivateOnEnter<Burst>();
-        ComponentCondition<Burst>(id + 0x20u, 1.3f, static comp => comp.NumCasts != default, "Tower 1");
+        ComponentCondition<Burst>(id + 0x20u, 1.3f, static comp => comp.NumCasts != default, "踩塔 1");
         ComponentCondition<EnhancedMobility>(id + 0x30u, 5.1f, static comp => comp.NumCasts == 2, "Knockback 2");
-        ComponentCondition<Burst>(id + 0x40u, 1.3f, static comp => comp.NumCasts == 2, "Tower 2")
+        ComponentCondition<Burst>(id + 0x40u, 1.3f, static comp => comp.NumCasts == 2, "踩塔 2")
             .DeactivateOnExit<EnhancedMobility>()
             .DeactivateOnExit<Burst>()
             .DeactivateOnExit<EnhancedMobilityWeakpoint>();
@@ -77,9 +77,9 @@ sealed class Duel1GabrielStates : StateMachineBuilder
             .ActivateOnEnter<EnhancedMobility>()
             .ActivateOnEnter<EnhancedMobilityWeakpoint>()
             .ActivateOnEnter<Burst>();
-        ComponentCondition<Burst>(id + 0x20u, 1.3f, static comp => comp.NumCasts != default, "Tower 1");
+        ComponentCondition<Burst>(id + 0x20u, 1.3f, static comp => comp.NumCasts != default, "踩塔 1");
         ComponentCondition<EnhancedMobility>(id + 0x30u, 5.1f, static comp => comp.NumCasts == 2, "Knockback 2");
-        ComponentCondition<Burst>(id + 0x40u, 1.3f, static comp => comp.NumCasts == 2, "Tower 2");
+        ComponentCondition<Burst>(id + 0x40u, 1.3f, static comp => comp.NumCasts == 2, "踩塔 2");
         ComponentCondition<EnhancedMobility>(id + 0x50u, 5.1f, static comp => comp.NumCasts == 3, "Knockback 3");
         ComponentCondition<Burst>(id + 0x60u, 1.3f, static comp => comp.NumCasts == 3, "Tower 3")
             .DeactivateOnExit<EnhancedMobility>()
@@ -94,7 +94,7 @@ sealed class Duel1GabrielStates : StateMachineBuilder
             .ActivateOnEnter<EnhancedMobility>()
             .ActivateOnEnter<Burst>()
             .ActivateOnEnter<EnhancedMobilityFullyAnalyzedHint>();
-        ComponentCondition<Burst>(id + 0x20u, 1.3f, static comp => comp.NumCasts != default, "Tower 1")
+        ComponentCondition<Burst>(id + 0x20u, 1.3f, static comp => comp.NumCasts != default, "踩塔 1")
             .DeactivateOnExit<EnhancedMobility>()
             .DeactivateOnExit<Burst>()
             .DeactivateOnExit<EnhancedMobilityFullyAnalyzedHint>();

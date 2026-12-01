@@ -10,7 +10,27 @@ sealed class Q1FinalVerseStates : StateMachineBuilder
         DeathPhase(default, SinglePhase)
             .ActivateOnEnter<Quantumlevel>()
             .ActivateOnEnter<TerrorEyeVoidTrapBallOfFire>()
-            ;
+            .ActivateOnEnter<BladeOfFirstLight>()
+            .ActivateOnEnter<ChainsOfCondemnation>()
+            .ActivateOnEnter<BallOfFireBait>()
+            .ActivateOnEnter<Eruption>()
+            .ActivateOnEnter<UnholyDarkness>()
+            .ActivateOnEnter<SelfDestruct>()
+            .ActivateOnEnter<SearingChain>()
+            .ActivateOnEnter<SearingChainCross>()
+            .ActivateOnEnter<Spinelash>()
+            .ActivateOnEnter<Vodoriga>()
+            .ActivateOnEnter<ShackleSpreadHint>()
+            .ActivateOnEnter<ShackleHint>()
+            .ActivateOnEnter<ArcaneFont>()
+            .ActivateOnEnter<HellishEarthPull>()
+            .ActivateOnEnter<ManifoldLashingsTower>()
+            .ActivateOnEnter<ManifoldLashingsTail>()
+            .ActivateOnEnter<Flameborn>()
+            .ActivateOnEnter<FlamebornAura>()
+            .ActivateOnEnter<CrimeAndPunishmentHint>()
+            .ActivateOnEnter<SinBearer>()
+            .ActivateOnEnter<Doom>();
     }
 
     enum QuantumLevel
@@ -92,7 +112,7 @@ sealed class Q1FinalVerseStates : StateMachineBuilder
             .SetHint(StateMachine.StateHint.Raidwide)
             .ExecOnExit<ScourgingBlaze>(static comp => comp.ShowAOEs())
             .DeactivateOnExit<BoundsOfSinTowers>();
-        ComponentCondition<ScourgingBlaze>(id + 0x80u, 6.9f, static comp => comp.NumCasts != 0, "Exaflares start");
+        ComponentCondition<ScourgingBlaze>(id + 0x80u, 6.9f, static comp => comp.NumCasts != 0, "连续扩散范围开始");
         ComponentCondition<ScourgingBlaze>(id + 0x90u, 7.8f, static comp => comp.Lines.Count == 0, "Exaflares end")
             .DeactivateOnExit<ScourgingBlaze>();
     }

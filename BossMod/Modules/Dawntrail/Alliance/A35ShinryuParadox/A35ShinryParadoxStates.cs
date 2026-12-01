@@ -171,7 +171,7 @@ sealed class A35ShinryuParadoxStates : StateMachineBuilder
     void CosmicFlame(uint id, float delay)
     {
         ActorCastStart(id, _module.BossP2M, AID.CosmicFlameVisual, delay);
-        ComponentCondition<CosmicFlame>(id + 0x10u, 5f, static f => f.NumCasts > 0, "Exaflares start");
+        ComponentCondition<CosmicFlame>(id + 0x10u, 5f, static f => f.NumCasts > 0, "连续扩散范围开始");
         ActorCast(id + 0x100u, _module.BossP2M, AID.AtomicRayVisual, 7.2f, 3f, true);
         ComponentCondition<CosmicFlame>(id + 0x110u, 4.2f, static f => f.NumCasts >= 40, "Exaflares end");
         CataclysmicBlade(id + 0x200u, 8f);

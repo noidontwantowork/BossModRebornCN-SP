@@ -319,7 +319,7 @@ class M12S2LindwurmStates : StateMachineBuilder
             .ActivateOnEnter<ArcadianHell5x>()
             .ActivateOnEnter<ArcadianHell9x>();
 
-        Cast(id + 0x10u, AID.ArcadianHellRaidwide, 8.5f, 5f, "Raidwide x5")
+        Cast(id + 0x10u, AID.ArcadianHellRaidwide, 8.5f, 5f, "全屏伤害 ×5")
             .SetHint(StateMachine.StateHint.Raidwide);
         Cast(id + 0x20u, AID.ArcadianHellRaidwide, 11.3f, 5f, "Raidwide x9")
             .SetHint(StateMachine.StateHint.Raidwide);

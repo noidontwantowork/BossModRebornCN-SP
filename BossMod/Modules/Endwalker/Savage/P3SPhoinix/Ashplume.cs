@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P3SPhoinix;
+namespace BossMod.Endwalker.Savage.P3SPhoinix;
 
 // state related to ashplumes (normal or parts of gloryplume)
 // normal ashplume is boss cast (with different IDs depending on stack/spread) + instant aoe some time later
@@ -33,15 +33,17 @@ sealed class Ashplume : BossComponent
             var numStacked = 0;
             var haveTanks = actor.Role == Role.Tank;
             var haveHealers = actor.Role == Role.Healer;
-            foreach (var pair in Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _stackRadius))
+            foreach (var pair in Raid.WithoutSlot(false, true, true))
             {
+                if (!(pair != actor && pair.Position.InCircle(actor.Position, _stackRadius)))
+                    continue;
                 ++numStacked;
                 haveTanks |= pair.Role == Role.Tank;
                 haveHealers |= pair.Role == Role.Healer;
             }
             if (numStacked != 3)
             {
-                hints.Add("Stack in fours!");
+                hints.Add("四人一组分摊！");
             }
             else if (haveTanks && haveHealers)
             {
@@ -50,7 +52,7 @@ sealed class Ashplume : BossComponent
         }
         else if (CurState == State.Spread)
         {
-            if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _spreadRadius).Any())
+            if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _spreadRadius))
             {
                 hints.Add("Spread!");
             }

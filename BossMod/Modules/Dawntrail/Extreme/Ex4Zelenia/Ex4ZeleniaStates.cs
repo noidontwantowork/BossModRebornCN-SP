@@ -6,6 +6,8 @@ sealed class Ex4ZeleniaStates : StateMachineBuilder
     {
         // splitting fight into 3 parts since you will likely be able to skip mechs in phase 1 once item lvl goes up
         SimplePhase(default, Phase1, "P1")
+            .ActivateOnEnter<ThornedCatharsisRaidwide>()
+            .ActivateOnEnter<PerfumedQuietusRaidwide>()
             .Raw.Update = () => Module.PrimaryActor.IsDeadOrDestroyed || (Module.PrimaryActor.CastInfo?.Action.ID ?? 0u) == (uint)AID.BlessedBarricade;
         SimplePhase(1u, BlessedBarricade, "Blessed Barricade")
             .ActivateOnEnter<RosebloodDrop>()
@@ -75,7 +77,7 @@ sealed class Ex4ZeleniaStates : StateMachineBuilder
         ComponentCondition<ShockSpread>(id + 0x20u, 5.7f, static comp => comp.NumCasts != 0, "Baits turn into AOEs")
             .ActivateOnEnter<ShockAOE>()
             .DeactivateOnExit<ShockSpread>();
-        ComponentCondition<Towers1>(id + 0x30u, 1.2f, static comp => comp.NumCasts != 0, "Towers resolve")
+        ComponentCondition<Towers1>(id + 0x30u, 1.2f, static comp => comp.NumCasts != 0, "踩塔结算")
             .DeactivateOnExit<Towers1>();
         ComponentCondition<ShockAOE>(id + 0x40u, 4.2f, static comp => comp.Done, "AOEs disappear")
             .DeactivateOnExit<ShockAOE>();
@@ -181,7 +183,7 @@ sealed class Ex4ZeleniaStates : StateMachineBuilder
         ComponentCondition<Emblazon>(id + 0x10u, 1.9f, static comp => comp.Towers.Count != 0, "Rose markers appear");
         ComponentCondition<Emblazon>(id + 0x20u, 6.8f, static comp => comp.NumCasts != 0, "Rose markers resolve")
             .DeactivateOnExit<Emblazon>();
-        ComponentCondition<DonutSectorTowers>(id + 0x30u, 4.3f, static comp => comp.NumCasts != 0, "Towers resolve")
+        ComponentCondition<DonutSectorTowers>(id + 0x30u, 4.3f, static comp => comp.NumCasts != 0, "踩塔结算")
             .DeactivateOnExit<DonutSectorTowers>();
     }
 
@@ -264,11 +266,11 @@ sealed class Ex4ZeleniaStates : StateMachineBuilder
 
     private void RosebloodBloomV(uint id, float delay)
     {
-        ComponentCondition<ValorousAscension>(id, delay, static comp => comp.NumCasts != 0, "Raidwide 1")
+        ComponentCondition<ValorousAscension>(id, delay, static comp => comp.NumCasts != 0, "全屏伤害 1")
             .SetHint(StateMachine.StateHint.Raidwide)
             .ActivateOnEnter<ValorousAscension>()
             .ActivateOnEnter<ValorousAscensionRect>();
-        ComponentCondition<ValorousAscension>(id + 0x10u, 1.8f, static comp => comp.NumCasts == 3, "Raidwide 3")
+        ComponentCondition<ValorousAscension>(id + 0x10u, 1.8f, static comp => comp.NumCasts == 3, "全屏伤害 3")
             .DeactivateOnExit<ValorousAscension>()
             .ActivateOnExit<ActiveTiles>()
             .ActivateOnExit<ThunderSlash>()
@@ -316,7 +318,7 @@ sealed class Ex4ZeleniaStates : StateMachineBuilder
         ComponentCondition<HolyHazard>(id + 0x30u, 3.3f, static comp => comp.NumCasts != 0, "Cone AOEs 1");
         ComponentCondition<HolyHazard>(id + 0x40u, 3f, static comp => comp.NumCasts == 4, "Cone AOEs 2")
             .DeactivateOnExit<HolyHazard>();
-        ComponentCondition<DonutSectorTowers>(id + 0x50u, 0.1f, static comp => comp.NumCasts != 0, "Towers resolve")
+        ComponentCondition<DonutSectorTowers>(id + 0x50u, 0.1f, static comp => comp.NumCasts != 0, "踩塔结算")
             .DeactivateOnExit<DonutSectorTowers>();
     }
 }

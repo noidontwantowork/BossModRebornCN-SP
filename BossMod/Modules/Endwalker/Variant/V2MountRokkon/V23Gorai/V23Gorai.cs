@@ -36,7 +36,7 @@ sealed class TorchingTorment(BossModule module) : Components.BaitAwayIcon(module
 sealed class PureShock(BossModule module) : Components.RaidwideCast(module, (uint)AID.PureShock);
 sealed class HumbleHammer(BossModule module) : Components.SimpleAOEs(module, (uint)AID.HumbleHammer, 3f);
 sealed class FightingSpirits(BossModule module) : Components.RaidwideCast(module, (uint)AID.FightingSpirits);
-sealed class BiwaBreaker(BossModule module) : Components.RaidwideCast(module, (uint)AID.BiwaBreakerFirst, "Raidwide x5");
+sealed class BiwaBreaker(BossModule module) : Components.RaidwideCast(module, (uint)AID.BiwaBreakerFirst, "全屏伤害 ×5");
 
 [ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "The Combat Reborn Team (Malediktus, LTS)", PrimaryActorOID = (uint)OID.Gorai, GroupType = BossModuleInfo.GroupType.CFC, GroupID = 945u, NameID = 12373u, SortOrder = 5, Category = BossModuleInfo.Category.VariantCriterion, Expansion = BossModuleInfo.Expansion.Endwalker)]
 public sealed class V23Gorai(WorldState ws, Actor primary) : BossModule(ws, primary, new(741f, -190f), new ArenaBoundsSquare(22.5f))

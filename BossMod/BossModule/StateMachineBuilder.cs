@@ -1,4 +1,4 @@
-﻿namespace BossMod;
+namespace BossMod;
 
 // utility for building state machines for boss modules
 // conventions for id:
@@ -150,7 +150,7 @@ public class StateMachineBuilder(BossModule module)
     // create a phase for typical single-phase fight (triggered by primary actor dying)
     public Phase DeathPhase(uint seqID, Action<uint> buildState)
     {
-        var phase = SimplePhase(seqID, buildState, "Boss death");
+        var phase = SimplePhase(seqID, buildState, "首领倒下");
         phase.Raw.Update = () => Module.PrimaryActor.IsDeadOrDestroyed || Module.PrimaryActor.HPMP.CurHP == default;
         return phase;
     }

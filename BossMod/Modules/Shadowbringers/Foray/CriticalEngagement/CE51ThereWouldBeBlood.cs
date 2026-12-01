@@ -81,5 +81,6 @@ public sealed class CE51ThereWouldBeBlood(WorldState ws, Actor primary) : BossMo
     public const float ArenaRadius = 30f;
     public const float SafeRadius = 25f;
 
-    protected override bool CheckPull() => base.CheckPull() && Raid.Player()!.Position.InCircle(Arena.Center, SafeRadius);
+    protected override bool CheckPull() => base.CheckPull() && Raid.Player() is Actor player && player.Position.InCircle(Arena.Center, SafeRadius);
+
 }

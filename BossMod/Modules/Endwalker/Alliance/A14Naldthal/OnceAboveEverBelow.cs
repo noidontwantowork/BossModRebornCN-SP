@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Alliance.A14Naldthal;
+namespace BossMod.Endwalker.Alliance.A14Naldthal;
 
 sealed class OnceAboveEverBelow(BossModule module) : Components.Exaflare(module, 6f)
 {
@@ -54,7 +54,7 @@ sealed class OnceAboveEverBelow(BossModule module) : Components.Exaflare(module,
                     return;
                 }
             }
-            ReportError($"Failed to find entry for {caster.InstanceID:X}, {pos} / {dir}");
+            ReportError($"找不到施法者 {caster.InstanceID:X}, {pos} / {dir}");
         }
     }
 }

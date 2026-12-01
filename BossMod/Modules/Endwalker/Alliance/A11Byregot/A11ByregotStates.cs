@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Alliance.A11Byregot;
+namespace BossMod.Endwalker.Alliance.A11Byregot;
 
 sealed class A11ByregotStates : StateMachineBuilder
 {
@@ -86,7 +86,7 @@ sealed class A11ByregotStates : StateMachineBuilder
     {
         Cast(id, AID.Reproduce, delay, 3f);
         ComponentCondition<Reproduce>(id + 0x10u, 5f, static comp => comp.Lines.Count != 0);
-        ComponentCondition<Reproduce>(id + 0x20u, 7f, static comp => comp.NumCasts > 0, "Exaflares start");
+        ComponentCondition<Reproduce>(id + 0x20u, 7f, static comp => comp.NumCasts > 0, "连续扩散范围开始");
         ComponentCondition<Reproduce>(id + 0x30u, 6.6f, static comp => comp.Lines.Count == 0, "Exaflares resolve")
             .ExecOnExit<Reproduce>(static comp => comp.NumCasts = 0);
     }

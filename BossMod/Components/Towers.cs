@@ -140,7 +140,7 @@ public class GenericTowers(BossModule module, uint aid = default, bool prioritiz
                 }
                 else
                 {
-                    hints.Add("Soak the tower!", false);
+                    hints.Add("踩塔！", false);
                 }
             }
             else // Check if any tower has insufficient soakers
@@ -161,7 +161,7 @@ public class GenericTowers(BossModule module, uint aid = default, bool prioritiz
                 }
                 if (insufficientSoakers)
                 {
-                    hints.Add("Soak the tower!");
+                    hints.Add("踩塔！");
                 }
             }
         }
@@ -565,7 +565,7 @@ public class GenericTowersOpenWorld(BossModule module, uint aid = default, bool 
                 }
                 else
                 {
-                    hints.Add("Soak the tower!", false);
+                    hints.Add("踩塔！", false);
                 }
             }
             else // Check if any tower has insufficient soakers
@@ -586,7 +586,7 @@ public class GenericTowersOpenWorld(BossModule module, uint aid = default, bool 
                 }
                 if (insufficientSoakers)
                 {
-                    hints.Add("Soak the tower!");
+                    hints.Add("踩塔！");
                 }
             }
         }

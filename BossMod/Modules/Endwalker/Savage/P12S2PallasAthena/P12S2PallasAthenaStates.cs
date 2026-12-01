@@ -34,10 +34,10 @@ sealed class P12S2PallasAthenaStates : StateMachineBuilder
 
     private void PalladianGraspResolve(uint id, float delay)
     {
-        ComponentCondition<PalladianGrasp>(id, delay, static comp => comp.NumCasts >= 1, "Cleave 1")
+        ComponentCondition<PalladianGrasp>(id, delay, static comp => comp.NumCasts >= 1, "顺劈 1")
             .SetHint(StateMachine.StateHint.Tankbuster);
         Cast(id + 0x10u, AID.PalladianGrasp2, 2.1f, 1);
-        ComponentCondition<PalladianGrasp>(id + 0x20u, 0.2f, static comp => comp.NumCasts >= 2, "Cleave 2")
+        ComponentCondition<PalladianGrasp>(id + 0x20u, 0.2f, static comp => comp.NumCasts >= 2, "顺劈 2")
             .DeactivateOnExit<PalladianGrasp>()
             .SetHint(StateMachine.StateHint.Tankbuster);
     }

@@ -51,12 +51,14 @@ class MagitekTurret(BossModule module) : Components.GenericAOEs(module, (uint)AI
 
     private readonly List<Mine> Mines = [];
 
+    private readonly List<AOEInstance> _aoesBuffer = [];
     public override ReadOnlySpan<AOEInstance> ActiveAOEs(int slot, Actor actor)
     {
         var count = Mines.Count;
         if (count == 0)
             return [];
-        var aoes = new List<AOEInstance>();
+        var aoes = _aoesBuffer;
+        aoes.Clear();
         for (var i = 0; i < count; ++i)
         {
             var m = Mines[i];
@@ -162,7 +164,7 @@ class MagitekVanguardIPrototypeStates : StateMachineBuilder
         Condition(id + 2, 300, () => BossHPRatio < 0.75f, "小怪 2");
         Condition(id + 4, 300, () => BossHPRatio < 0.65f, "Turrets").ActivateOnEnter<MagitekTurret>();
         Condition(id + 6, 300, () => BossHPRatio < 0.55f, "小怪 3");
-        Condition(id + 8, 300, () => BossHPRatio < 0.4f, "Cutscene").ActivateOnEnter<MagitekSelfDetonate>();
+        Condition(id + 8, 300, () => BossHPRatio < 0.4f, "过场动画").ActivateOnEnter<MagitekSelfDetonate>();
         ComponentCondition<MagitekSelfDetonate>(id + 10, 18, m => m.NumCasts > 0);
         CastEnd(id + 12, 60, "Self-detonate").SetHint(StateMachine.StateHint.DowntimeStart);
     }

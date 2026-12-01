@@ -1,4 +1,4 @@
-﻿using BossMod.Autorotation;
+using BossMod.Autorotation;
 using BossMod.Autorotation.xan;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Game.ClientState.Objects.Types;
@@ -28,6 +28,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
     private readonly DebugCollision _debugCollision = new();
     private readonly DebugQuests _debugQuests = new();
     private readonly DebugCastMovement _debugCastMovement = new(ws, autorot.Hints, amex, move, rsr);
+    private readonly DebugArenaRecorder _debugArenaRecorder = new();
 
     protected override void Dispose(bool disposing)
     {
@@ -61,6 +62,8 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
             DebugObjects.DumpObjectTable();
             DebugGraphics.DumpScene();
         }
+
+        _debugArenaRecorder.UpdateAndDrawOverlay();
 
         if (ImGui.CollapsingHeader("Obstacles"))
         {
@@ -111,7 +114,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         {
             _debugMapEffect.Draw();
         }
-        if (ImGui.CollapsingHeader("Autorotation"))
+        if (ImGui.CollapsingHeader("自动循环"))
         {
             _debugAutorot.Draw();
         }
@@ -170,7 +173,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         {
             _debugInput.Draw();
         }
-        if (ImGui.CollapsingHeader("Markers"))
+        if (ImGui.CollapsingHeader("标记"))
         {
             DrawMarkers();
         }
@@ -217,6 +220,11 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         if (ImGui.CollapsingHeader("Cast / movement (RSR)"))
         {
             _debugCastMovement.Draw();
+        }
+
+        if (ImGui.CollapsingHeader("场地顶点记录器"))
+        {
+            _debugArenaRecorder.Draw();
         }
     }
 
