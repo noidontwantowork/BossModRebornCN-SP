@@ -8,11 +8,17 @@
         "resolved": "15.0.0",
         "contentHash": "411vwC8/X8Z/sQ2TI6v3SvOn66xFPeOjFn3Zn+h0d3Ox2t1kFm66AhDvmx/qcMwVrR+Hidxj0dadpQ2dgyXMBQ=="
       },
+      "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
+        "type": "Direct",
+        "requested": "[5.6.0, )",
+        "resolved": "5.6.0",
+        "contentHash": "Kcobt3pnOdO0A+6CKiMHZdTEluJpsfxiV20axtZdmfBQnDmiWTKPJADlgAfdTuKNAnVarrkJa0UEGwuOo91muw=="
+      },
       "RebornMaterial": {
         "type": "Direct",
-        "requested": "[7.5.8.7, )",
-        "resolved": "7.5.8.7",
-        "contentHash": "NuP+HdvQ2yjlv0AmVSSaALDCmr1K6aZBQ5luF6WZwVd66jUSfrScvWEAxKH0J8KwCx1z3GSDbEF8GaXBZBmzLg=="
+        "requested": "[7.5.8.22, )",
+        "resolved": "7.5.8.22",
+        "contentHash": "VSJhwU3duF9VFAHh3cn+ZDZdMPUYg0qARPNehhLruxM64vy+XBXIhKFDKMUw3bzet0Yo5FRdoBcNotHELqP0mA=="
       },
       "TerraFX.Interop.Windows": {
         "type": "Direct",

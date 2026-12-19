@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Criterion.C01AMT.C013PariOfPlenty;
+namespace BossMod.Dawntrail.Criterion.C01AMT.C013PariOfPlenty;
 
 sealed class FourLongNightsSide(BossModule module) : Components.GenericAOEs(module)
 {

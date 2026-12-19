@@ -13,8 +13,12 @@ sealed class PureOfHeartBrightwing(BossModule module) : Components.GenericBaitAw
             var charibert = bossmod.SerCharibert();
             if (charibert != null)
             {
-                foreach (var target in Raid.WithoutSlot(false, true, true).SortedByRange(charibert.Position).Take(2))
-                    CurrentBaits.Add(new(charibert, target, _shape));
+                List<Actor> sorted = [];
+                Raid.WithoutSlot(false, true, true).SortedByRange(charibert.Position, sorted);
+                for (var i = 0; i < sorted.Count && i < 2; ++i)
+                {
+                    CurrentBaits.Add(new(charibert, sorted[i], _shape));
+                }
             }
         }
     }
@@ -25,7 +29,9 @@ sealed class PureOfHeartBrightwing(BossModule module) : Components.GenericBaitAw
         {
             ++NumCasts;
             foreach (var t in spell.Targets)
+            {
                 ForbiddenPlayers.Set(Raid.FindSlot(t.ID));
+            }
         }
     }
 }
@@ -38,8 +44,17 @@ sealed class PureOfHeartSkyblindBait(BossModule module) : BossComponent(module)
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        if (_baiters[slot] && Raid.WithSlot(false, true, true).ExcludedFromMask(_baiters).InRadius(actor.Position, _radius).Any())
-            hints.Add("远离队友！");
+        if (_baiters[slot])
+        {
+            foreach (var (s, p) in Raid.WithSlot(false, true, true))
+            {
+                if (!_baiters[s] && p.Position.InCircle(actor.Position, _radius))
+                {
+                    hints.Add("远离队友！");
+                    break;
+                }
+            }
+        }
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)
@@ -50,20 +65,28 @@ sealed class PureOfHeartSkyblindBait(BossModule module) : BossComponent(module)
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         foreach (var (s_, player) in Raid.WithSlot(false, true, true))
+        {
             if (_baiters[s_])
+            {
                 Arena.ZoneCircleOutline(player.Position, _radius, Colors.Danger);
+            }
+        }
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
     {
         if (status.ID == (uint)SID.Skyblind)
+        {
             _baiters.Set(Raid.FindSlot(actor.InstanceID));
+        }
     }
 
     public override void OnStatusLose(Actor actor, ref ActorStatus status)
     {
         if (status.ID == (uint)SID.Skyblind)
+        {
             _baiters.Clear(Raid.FindSlot(actor.InstanceID));
+        }
     }
 }
 

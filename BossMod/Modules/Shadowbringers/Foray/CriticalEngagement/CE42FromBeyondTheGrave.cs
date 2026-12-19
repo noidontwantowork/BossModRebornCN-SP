@@ -12,7 +12,7 @@ public enum OID : uint
     LlofiiTheForthright = 0x3236, // R0.5
     Monoceros = 0x3237, // R1.8
     LivingCorpseSpawn = 0x1EB07A, // R0.5
-    Helper = 0x233C
+    Helper = 0x233C // R0.500, x6, and more spawn during fight
 }
 
 public enum AID : uint
@@ -256,7 +256,10 @@ class SoulPurge(BossModule module) : Components.GenericAOEs(module)
     {
         var count = _aoes.Count;
         if (count == 0)
+        {
             return [];
+        }
+
         var aoes = CollectionsMarshal.AsSpan(_aoes);
         for (var i = 0; i < count; ++i)
         {
@@ -264,11 +267,16 @@ class SoulPurge(BossModule module) : Components.GenericAOEs(module)
             if (i == 0)
             {
                 if (count > 1)
+                {
                     aoe.Color = Colors.Danger;
+                }
+
                 aoe.Risky = true;
             }
             else
+            {
                 aoe.Risky = false;
+            }
         }
         return aoes;
     }
@@ -282,15 +290,25 @@ class SoulPurge(BossModule module) : Components.GenericAOEs(module)
                 break;
             case (uint)AID.SoulPurgeDonut:
                 if (!dualCast)
+                {
                     AddAOE(donut);
+                }
                 else
+                {
                     AddAOEs(donut, circle);
+                }
+
                 break;
             case (uint)AID.SoulPurgeCircle:
                 if (!dualCast)
+                {
                     AddAOE(circle);
+                }
                 else
+                {
                     AddAOEs(circle, donut);
+                }
+
                 break;
         }
         void AddAOE(AOEShape shape, float delay = default) => _aoes.Add(new(shape, spell.LocXZ, default, Module.CastFinishAt(spell, delay)));
@@ -305,7 +323,9 @@ class SoulPurge(BossModule module) : Components.GenericAOEs(module)
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (_aoes.Count != 0 && spell.Action.ID is (uint)AID.SoulPurgeCircle or (uint)AID.SoulPurgeCircleDual or (uint)AID.SoulPurgeDonut or (uint)AID.SoulPurgeDonutDual)
+        {
             _aoes.RemoveAt(0);
+        }
     }
 }
 

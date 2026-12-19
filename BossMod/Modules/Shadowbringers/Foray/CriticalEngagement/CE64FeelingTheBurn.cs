@@ -68,7 +68,10 @@ sealed class AntiPersonnelMissile(BossModule module) : Components.GenericAOEs(mo
     {
         var count = _aoes.Count;
         if (count == 0)
+        {
             return [];
+        }
+
         var max = count > 2 ? 2 : count;
         return CollectionsMarshal.AsSpan(_aoes)[..max];
     }
@@ -77,13 +80,17 @@ sealed class AntiPersonnelMissile(BossModule module) : Components.GenericAOEs(mo
     {
         // TODO: activation time (icon pairs are ~3s apart, but explosion pairs are ~2.6s apart; first explosion is ~2.1s after visual cast end)
         if (iconID == (uint)IconID.BallisticImpact)
+        {
             _aoes.Add(new(_shape, actor.Position, default, WorldState.FutureTime(11d)));
+        }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (_aoes.Count != 0 && spell.Action.ID == WatchedAction)
+        {
             _aoes.RemoveAt(0);
+        }
     }
 }
 
@@ -104,7 +111,9 @@ sealed class ChainCannonEscort(BossModule module) : Components.GenericAOEs(modul
         {
             var caster = _casters[i];
             if (IsTrackingPlayer(caster, pc))
+            {
                 Rect.Outline(Arena, _casters[i]);
+            }
         }
     }
 
@@ -116,7 +125,9 @@ sealed class ChainCannonEscort(BossModule module) : Components.GenericAOEs(modul
         {
             var caster = _casters[i];
             if (!IsTrackingPlayer(caster, pc))
+            {
                 Rect.Draw(Arena, caster);
+            }
         }
     }
 

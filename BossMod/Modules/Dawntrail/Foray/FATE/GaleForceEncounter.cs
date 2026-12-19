@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Foray.FATE.NH104Stormcaller;
+namespace BossMod.Dawntrail.Foray.FATE.NH104Stormcaller;
 
 public enum OID : uint {
     Stormcaller = 0x4BEC,

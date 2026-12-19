@@ -1,4 +1,4 @@
-namespace BossMod.Heavensward.Dungeon.D02SohmAl.D022Myath;
+﻿namespace BossMod.Heavensward.Dungeon.D02SohmAl.D022Myath;
 
 public enum OID : uint
 {
@@ -21,6 +21,12 @@ public enum AID : uint
     TheLastSong = 4995 // ChymeOfTheMountain->self, 12.0s cast, range 60 circle
 }
 
+public enum IconID : uint
+{
+    Spread = 140, // player
+    Stackmarker = 62, // player
+}
+
 class ThirdLegForward(BossModule module) : Components.Cleave(module, (uint)AID.ThirdLegForward, new AOEShapeCone(10.9f, 60f.Degrees()))
 {
     private readonly MadDashStack _stack = module.FindComponent<MadDashStack>()!;
@@ -28,24 +34,31 @@ class ThirdLegForward(BossModule module) : Components.Cleave(module, (uint)AID.T
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_stack.ActiveStacks.Count == 0)
+        {
             base.AddHints(slot, actor, hints);
+        }
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
         if (_stack.ActiveStacks.Count == 0)
+        {
             base.AddAIHints(slot, actor, assignment, hints);
+        }
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         if (_stack.ActiveStacks.Count == 0)
+        {
             base.DrawArenaForeground(pcSlot, pc);
+        }
     }
 }
 
 class RazorScales(BossModule module) : Components.SimpleAOEs(module, (uint)AID.RazorScales, new AOEShapeCone(64.9f, 30f.Degrees()));
 class PrimordialRoar(BossModule module) : Components.RaidwideCast(module, (uint)AID.PrimordialRoar);
+class TheLastSong(BossModule module) : Components.RaidwideCast(module, (uint)AID.TheLastSong);
 class MadDashSpread(BossModule module) : Components.SpreadFromCastTargets(module, (uint)AID.MadDash, 6f);
 class MadDashStack(BossModule module) : Components.StackWithCastTargets(module, (uint)AID.MadDashStack, 6f, 4, 4);
 
@@ -56,6 +69,7 @@ class D022MyathStates : StateMachineBuilder
         TrivialPhase()
             .ActivateOnEnter<MadDashStack>()
             .ActivateOnEnter<MadDashSpread>()
+            .ActivateOnEnter<TheLastSong>()
             .ActivateOnEnter<ThirdLegForward>()
             .ActivateOnEnter<ThirdLegForward>()
             .ActivateOnEnter<RazorScales>()
@@ -63,7 +77,7 @@ class D022MyathStates : StateMachineBuilder
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "The Combat Reborn Team (Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 37, NameID = 3793)]
+[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "VeraNala (ported from upstream and modified by The Combat Reborn Team - Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 37, NameID = 3793)]
 public class D022Myath(WorldState ws, Actor primary) : BossModule(ws, primary, arena.Center, arena)
 {
     private static readonly WPos[] vertices = [new(162.7f, -125.94f), new(166.72f, -125.83f), new(167.19f, -125.64f), new(189.76f, -103.09f), new(189.69f, -102.56f),

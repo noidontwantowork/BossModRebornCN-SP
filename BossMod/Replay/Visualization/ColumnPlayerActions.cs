@@ -1,6 +1,6 @@
 using Dalamud.Bindings.ImGui;
 
-namespace BossMod.ReplayVisualization;
+namespace BossMod.Replays.Visualization;
 
 public sealed class ColumnPlayerActions : Timeline.ColumnGroup
 {
@@ -168,7 +168,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
                         }
                     }
                 }
-                data.Column?.AddHistoryEntryDot(enc.Time.Start, a.Timestamp, $"CD reduced by {actualReduction:f1}/{cdr.cd:f1}s: {actionName}", actualReduction < cdr.cd ? Colors.TextColor2 : Colors.TextColor11).AddActionTooltip(a);
+                data.Column?.AddHistoryEntryDot(enc.Time.Start, a.Timestamp, $"冷却缩短 {actualReduction:f1}/{cdr.cd:f1} 秒：{actionName}", actualReduction < cdr.cd ? Colors.TextColor2 : Colors.TextColor11).AddActionTooltip(a);
             }
         }
 
@@ -190,7 +190,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
 
     public void DrawConfig(UITree tree)
     {
-        if (ImGui.Button("全部显示"))
+        if (UIMisc.M3Button("全部显示"))
         {
             foreach (var col in Columns)
             {
@@ -199,7 +199,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("全部隐藏"))
+        if (UIMisc.M3Button("全部隐藏"))
         {
             foreach (var col in Columns)
             {
@@ -210,7 +210,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
         foreach (var col in Columns)
         {
             var visible = col.Width > 0;
-            if (ImGui.Checkbox(col.Name, ref visible))
+            if (UIMisc.Checkbox(col.Name, ref visible))
             {
                 col.Width = visible ? ColumnGenericHistory.DefaultWidth : 0;
             }
@@ -358,7 +358,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
             // already at max charges, assume previous cooldown is slightly smaller than expected
             var deficit = (data.ChargeCooldownEnd - data.Cursor).TotalSeconds;
             var e = data.Column!.AddHistoryEntryLine(encStart, timestamp, aid.ToString(), Colors.TextColor1);
-            e.TooltipExtra = (res, _) => res.Add($"- cooldown {deficit:f1}s smaller than expected");
+            e.TooltipExtra = (res, _) => res.Add($"- 冷却比预期短 {deficit:f1} 秒");
             data.ChargeCooldownEnd = data.Cursor.AddSeconds(actionDef.Cooldown);
         }
         data.ChargeCooldown = actionDef.Cooldown;

@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Foray.FATE.AllureOfTheOccult;
+namespace BossMod.Dawntrail.Foray.FATE.AllureOfTheOccult;
 
 public enum OID : uint {
     SensualSandy = 0x4D56,
@@ -15,6 +15,11 @@ public enum AID : uint {
     ExtensibleTendrils = 48947, // SensualSandy->self, 3.0s cast, range 30 width 6 cross
     PoisonPassel = 48951, // SensualSandy->self, 3.0s cast, single-target
     Burst = 48950, // 4D57->self, 5.0s cast, range 10 circle
+}
+
+public enum SID : uint
+{
+    Poison = 2104, // 4D57->player, extra=0x0
 }
 
 sealed class PutridBreath(BossModule module) : Components.SimpleAOEGroups(module, [(uint)AID.PutridBreath, (uint)AID.PutridBreath1],

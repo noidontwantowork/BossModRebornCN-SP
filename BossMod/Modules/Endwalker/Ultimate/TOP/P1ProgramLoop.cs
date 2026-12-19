@@ -13,7 +13,7 @@ sealed class P1ProgramLoop(BossModule module) : P1CommonAssignments(module)
     protected override (GroupAssignmentUnique assignment, bool global) Assignments()
     {
         var config = Service.Config.Get<TOPConfig>();
-        return (config.P1ProgramLoopAssignments, config.P1ProgramLoopGlobalPriority);
+        return (config.ProgramLoopAssignments, config.ProgramLoopGlobalPriority);
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -22,28 +22,42 @@ sealed class P1ProgramLoop(BossModule module) : P1CommonAssignments(module)
 
         var order = PlayerStates[slot].Order;
         if (order == 0)
+        {
             return;
+        }
 
-        var nextTowers = _towers.Skip(NumTowersDone).Take(2);
-        var soakingTower = nextTowers.InRadius(actor.Position, _towerRadius).Any();
+        var soakingTower = _towers.SpanRange(NumTowersDone, 2).AnyInRadius(actor.Position, _towerRadius);
         if (order == NextTowersOrder())
+        {
             hints.Add("Soak next tower", !soakingTower);
+        }
         else if (soakingTower)
+        {
             hints.Add("GTFO from tower!");
+        }
 
         if (order != NextTethersOrder())
         {
             if (_tethers[slot])
+            {
                 hints.Add("Pass the tether!");
-            if (Raid.WithSlot(false, true, true).IncludedInMask(_tethers).InRadiusExcluding(actor, _tetherRadius).Any())
+            }
+
+            if (Raid.WithSlot(false, true, true).AnyInRadius(_tethers, actor.Position, _tetherRadius, actor))
+            {
                 hints.Add("GTFO from tether targets!");
+            }
         }
         else if (_tethers.Any())
         {
             if (!_tethers[slot])
-                hints.Add("接住连线！");
+            {
+                hints.Add("Grab the tether!");
+            }
             else if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _tetherRadius))
-                hints.Add("远离队友！");
+            {
+                hints.Add("GTFO from raid!");
+            }
         }
     }
 
@@ -55,7 +69,7 @@ sealed class P1ProgramLoop(BossModule module) : P1CommonAssignments(module)
         var ps = PlayerStates[pcSlot];
         var soakTowers = ps.Order == NextTowersOrder();
         var towerToSoak = soakTowers ? SelectTowerForGroup(ps.Group) : null;
-        foreach (var t in _towers.Skip(NumTowersDone).Take(2))
+        foreach (var t in _towers.SpanRange(NumTowersDone, 2))
         {
             Arena.ZoneCircleOutline(t.Position, _towerRadius, soakTowers && (towerToSoak == null || towerToSoak == t) ? Colors.Safe : default, 2f);
         }
@@ -65,7 +79,9 @@ sealed class P1ProgramLoop(BossModule module) : P1CommonAssignments(module)
             // show next tower to soak if possible
             var futureTowerToSoak = SelectTowerForGroup(ps.Group, 1);
             if (futureTowerToSoak != null)
+            {
                 Arena.ZoneCircleOutline(futureTowerToSoak.Position, _towerRadius, Colors.Safe);
+            }
         }
 
         var grabThisTether = ps.Order == NextTethersOrder();
@@ -73,7 +89,10 @@ sealed class P1ProgramLoop(BossModule module) : P1CommonAssignments(module)
         foreach (var (s, t) in Raid.WithSlot(false, true, true))
         {
             if (!_tethers[s])
+            {
                 continue;
+            }
+
             var ts = PlayerStates[s];
             var correctSoaker = ts.Order == NextTethersOrder();
             var tetherToGrab = ts.Group == ps.Group && (grabNextTether ? correctSoaker : grabThisTether && NumTethersDone > 0 && ts.Order == NextTethersOrder(-1));
@@ -86,14 +105,18 @@ sealed class P1ProgramLoop(BossModule module) : P1CommonAssignments(module)
             // show hint for tether position
             var spot = GetTetherDropSpot(ps.Group);
             if (spot != null)
+            {
                 Arena.ZoneCircleOutline(spot.Value, 1f, Colors.Safe);
+            }
         }
     }
 
     public override void OnActorCreated(Actor actor)
     {
         if (actor.OID == (uint)OID.Tower2)
+        {
             _towers.Add(actor);
+        }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
@@ -113,13 +136,17 @@ sealed class P1ProgramLoop(BossModule module) : P1CommonAssignments(module)
     public override void OnTethered(Actor source, in ActorTetherInfo tether)
     {
         if (tether.ID == (uint)TetherID.Blaster)
+        {
             _tethers.Set(Raid.FindSlot(source.InstanceID));
+        }
     }
 
     public override void OnUntethered(Actor source, in ActorTetherInfo tether)
     {
         if (tether.ID == (uint)TetherID.Blaster)
+        {
             _tethers.Clear(Raid.FindSlot(source.InstanceID));
+        }
     }
 
     private int NextTowersOrder(int skip = 0)
@@ -139,27 +166,39 @@ sealed class P1ProgramLoop(BossModule module) : P1CommonAssignments(module)
     {
         var offset = tower.Position - Arena.Center;
         if (Math.Abs(offset.Z) > Math.Abs(offset.X))
+        {
             return offset.Z < 0 ? 0 : 2;
+        }
         else
+        {
             return offset.X > 0 ? 1 : 3;
+        }
     }
 
     private Actor? SelectTowerForGroup(int group, int skip = 0)
     {
         var firstIndex = NumTowersDone + skip * 2;
         if (group == 0 || _towers.Count < firstIndex + 2)
+        {
             return null;
+        }
+
         var t1 = _towers[firstIndex];
         var t2 = _towers[firstIndex + 1];
         if (ClassifyTower(t2) < ClassifyTower(t1))
+        {
             Utils.Swap(ref t1, ref t2);
+        }
+
         return group == 1 ? t1 : t2;
     }
 
     private WPos? GetTetherDropSpot(int group)
     {
         if (group == 0 || _towers.Count < NumTowersDone + 2)
+        {
             return null;
+        }
 
         var safeSpots = new BitMask(0xF);
         safeSpots.Clear(ClassifyTower(_towers[NumTowersDone]));

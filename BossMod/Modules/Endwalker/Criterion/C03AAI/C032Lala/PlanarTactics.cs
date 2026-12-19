@@ -24,7 +24,9 @@ sealed class PlanarTactics(BossModule module) : Components.GenericAOEs(module)
         {
             var len = p.StartingOffsets.Length;
             for (var i = 0; i < len; ++i)
+            {
                 Arena.ZoneCircleOutline(Arena.Center + p.StartingOffsets[i], 1f, Colors.Safe);
+            }
         }
     }
 
@@ -34,11 +36,17 @@ sealed class PlanarTactics(BossModule module) : Components.GenericAOEs(module)
         {
             case (uint)SID.SubtractiveSuppressorAlpha:
                 if (Raid.FindSlot(actor.InstanceID) is var slot3 && slot3 >= 0 && slot3 < Players.Length)
+                {
                     Players[slot3].SubtractiveStacks = status.Extra;
+                }
+
                 break;
             case (uint)SID.SurgeVector:
                 if (Raid.FindSlot(actor.InstanceID) is var slot4 && slot4 >= 0 && slot4 < Players.Length)
+                {
                     Players[slot4].StackTarget = true;
+                }
+
                 break;
         }
     }
@@ -60,7 +68,10 @@ sealed class PlanarTactics(BossModule module) : Components.GenericAOEs(module)
         WDir safeCornerOffset = default;
         var count = Mines.Count;
         for (var i = 0; i < count; ++i)
+        {
             safeCornerOffset -= Mines[i].Origin + new WDir(0, 4) - Arena.Center;
+        }
+
         var reverse = _config.PlanarTacticsReverse;
         var relSouth = (safeCornerOffset + (reverse ? safeCornerOffset.OrthoR() : safeCornerOffset.OrthoL())) / 16f;
         var relWest = reverse ? relSouth.OrthoL() : relSouth.OrthoR();
@@ -75,7 +86,9 @@ sealed class PlanarTactics(BossModule module) : Components.GenericAOEs(module)
         {
             ref readonly var p = ref Players[i];
             if (p.StackTarget)
+            {
                 sumStacks += p.SubtractiveStacks;
+            }
         }
 
         for (var i = 0; i < len; ++i)
@@ -108,7 +121,10 @@ sealed class PlanarTacticsForcedMarch : Components.GenericForcedMarch
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_rotation[slot] != default)
-            hints.Add($"旋转方向：{(_rotation[slot].Rad < 0 ? "CW" : "CCW")}", false);
+        {
+            hints.Add($"Rotation: {(_rotation[slot].Rad < 0 ? "CW" : "CCW")}", false);
+        }
+
         base.AddHints(slot, actor, hints);
     }
 
@@ -119,12 +135,18 @@ sealed class PlanarTacticsForcedMarch : Components.GenericForcedMarch
             case (uint)SID.TimesThreePlayer:
                 _activation = status.ExpireAt;
                 if (Raid.FindSlot(actor.InstanceID) is var slot1 && slot1 >= 0 && slot1 < _rotationCount.Length)
+                {
                     _rotationCount[slot1] = -1;
+                }
+
                 break;
             case (uint)SID.TimesFivePlayer:
                 _activation = status.ExpireAt;
                 if (Raid.FindSlot(actor.InstanceID) is var slot2 && slot2 >= 0 && slot2 < _rotationCount.Length)
+                {
                     _rotationCount[slot2] = 1;
+                }
+
                 break;
             case (uint)SID.ForcedMarch:
                 State.GetOrAdd(actor.InstanceID).PendingMoves.Clear();

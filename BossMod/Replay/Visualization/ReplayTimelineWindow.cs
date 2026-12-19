@@ -2,7 +2,7 @@ using BossMod.Autorotation;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 
-namespace BossMod.ReplayVisualization;
+namespace BossMod.Replays.Visualization;
 
 sealed class ReplayTimelineWindow : UIWindow
 {
@@ -36,12 +36,12 @@ sealed class ReplayTimelineWindow : UIWindow
 
     public override void Draw()
     {
-        if (ImGui.Button("配置"))
+        if (UIMisc.M3Button("配置"))
         {
             ImGui.OpenPopup("config");
         }
         ImGui.SameLine();
-        if (ImGui.Button($"保存 {(_colPlayers.AnyPlanModified ? "所有更改" : "（无更改）")}"))
+        if (UIMisc.M3Button($"保存 {(_colPlayers.AnyPlanModified ? "全部更改" : "（无更改）")}##save_plans"))
         {
             _colPlayers.SaveAll();
         }

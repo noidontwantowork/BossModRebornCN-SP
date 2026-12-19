@@ -242,6 +242,6 @@ sealed class P3Sludge(BossModule module) : Components.VoidzoneAtCastTarget(modul
     }
 }
 
-sealed class P3SingleGaol(BossModule module) : Components.Adds(module, (uint)OID.GraniteGaol, 1, true);
+sealed class P3SingleGaol(BossModule module) : Components.Adds(module, (uint)OID.GraniteGaol, 1);
 
 sealed class P3GraniteImpact(BossModule module) : Components.CastHint(module, (uint)AID.GraniteImpactShort, "击碎花岗岩牢狱！", true);

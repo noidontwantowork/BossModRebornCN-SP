@@ -6,7 +6,20 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
 
     private readonly List<(Actor actor, Buff buff)> _adds = [];
 
-    public bool Active => _adds.Any(a => AddActive(a.actor));
+    public bool Active
+    {
+        get
+        {
+            for (var i = 0; i < _adds.Count; ++i)
+            {
+                if (AddActive(_adds[i].actor))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
 
     public override void OnActorCreated(Actor actor)
     {
@@ -18,11 +31,25 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        if (_adds.Any(a => a.buff == Buff.Sword && a.actor.CastInfo?.TargetID == actor.InstanceID && a.actor.CastInfo.IsSpell(AID.HolyBladedance)))
+        var mitigate = false;
+        var swap = false;
+        for (var i = 0; i < _adds.Count; ++i)
+        {
+            var (add, buff) = _adds[i];
+            if (buff == Buff.Sword && add.CastInfo is ActorCastInfo cast && cast.TargetID == actor.InstanceID && cast.Action.ID == (uint)AID.HolyBladedance)
+            {
+                mitigate = true;
+            }
+            else if (buff == Buff.Shield && add.TargetID != actor.InstanceID && add.InstanceID == actor.TargetID)
+            {
+                swap = true;
+            }
+        }
+        if (mitigate)
         {
             hints.Add("立即使用减伤！");
         }
-        if (_adds.Any(a => a.buff == Buff.Shield && a.actor.TargetID != actor.InstanceID && a.actor.InstanceID == actor.TargetID))
+        if (swap)
         {
             hints.Add("切换攻击目标！");
         }
@@ -30,23 +57,46 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        if (_adds.Count(a => !AddActive(a.actor)) == 2 && _adds[0].actor.Position.InCircle(_adds[1].actor.Position, 10f)) // TODO: verify range
+        // was counting *inactive* adds, so the hint only appeared once both were gone; it should show while both are up and close together
+        Actor? first = null, second = null;
+        Actor? focus = null;
+        for (var i = 0; i < _adds.Count; ++i)
+        {
+            var (add, buff) = _adds[i];
+            if (buff == Buff.Sword && focus == null)
+            {
+                focus = add;
+            }
+
+            if (!AddActive(add))
+            {
+                continue;
+            }
+
+            if (first == null)
+            {
+                first = add;
+            }
+            else
+            {
+                second ??= add;
+            }
+        }
+        if (first != null && second != null && first.Position.InCircle(second.Position, 10f)) // TODO: verify range
         {
             hints.Add("拉开小怪！");
         }
-
-        var focus = _adds.Find(a => a.buff == Buff.Sword);
-        if (focus.actor != null)
+        if (focus != null)
         {
-            hints.Add($"集火 {focus.actor.Name}!");
+            hints.Add($"集火 {focus.Name}!");
         }
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
-        foreach (var a in _adds)
+        for (var i = 0; i < _adds.Count; ++i)
         {
-            Arena.Actor(a.actor, Colors.Enemy);
+            Arena.Actor(_adds[i].actor);
         }
     }
 
@@ -106,7 +156,9 @@ sealed class SkywardLeap(BossModule module) : Components.GenericBaitAway(module,
         {
             ++NumCasts;
             if (CurrentBaits.Count > 0)
+            {
                 CurrentBaits.RemoveAt(0);
+            }
         }
     }
 }

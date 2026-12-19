@@ -1,4 +1,4 @@
-namespace BossMod.Heavensward.Dungeon.D13SohrKhai.D130CloudGardener;
+﻿namespace BossMod.Heavensward.Dungeon.D13SohrKhai.D130CloudGardener;
 
 public enum OID : uint
 {
@@ -156,7 +156,7 @@ public class D130CloudGardener(WorldState ws, Actor primary) : BossModule(ws, pr
     private static readonly ArenaBoundsCustom arena2 = new([new PolygonCustom(vertices2)]);
     public static readonly uint[] Trash = [(uint)OID.Boss, (uint)OID.EnchantedFan, (uint)OID.GardenCloudtrap, (uint)OID.SanctuarySkipper, (uint)OID.GardenSankchinni, (uint)OID.GardenMelia];
 
-    protected override bool CheckPull() => Arena.InBounds(Raid.Player()!.Position);
+    protected override bool CheckPull() => Raid.Player() is Actor player && Arena.InBounds(player.Position);
 
     protected override void DrawEnemies(int pcSlot, Actor pc)
     {
@@ -167,6 +167,8 @@ public class D130CloudGardener(WorldState ws, Actor primary) : BossModule(ws, pr
     {
         var count = hints.PotentialTargets.Count;
         for (var i = 0; i < count; ++i)
+        {
             hints.PotentialTargets[i].Priority = 0;
+        }
     }
 }

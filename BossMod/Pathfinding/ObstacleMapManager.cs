@@ -11,8 +11,31 @@ public sealed class DeveloperConfig : ConfigNode
     [PropertyDisplay("障碍物地图：从源加载")]
     public bool MapLoadFromSource;
 
-    [PropertyDisplay("障碍物地图：源路径", tooltip: "应为 <仓库根目录>/BossModReborn/Pathfinding/ObstacleMaps/maplist.json")]
+    [PropertyDisplay("Obstacle maps: source path", tooltip: "Should be <repo root>/BossModReborn/Pathfinding/ObstacleMaps/maplist.json", depends: nameof(MapLoadFromSource))]
     public string MapSourcePath = "";
+
+    [SectionStart("Replay packets", icon: Dalamud.Interface.FontAwesomeIcon.NetworkWired)]
+    [PropertyDisplay("Record and store server packets in the replay")]
+    public bool RecordServerPackets = false;
+
+    [PropertyDisplay("Filter noisy server packets (movement, HP/MP, inventory) when recording", depends: nameof(RecordServerPackets))]
+    public bool FilterNoisyServerPackets = false;
+
+    [PropertyDisplay("Dump server packets into dalamud.log")]
+    public bool DumpServerPackets = false;
+
+    [PropertyDisplay("Ignore packets for other players when dumping to dalamud.log", depends: nameof(DumpServerPackets))]
+    public bool DumpServerPacketsPlayerOnly = false;
+
+    [PropertyDisplay("Dump client packets into dalamud.log")]
+    public bool DumpClientPackets = false;
+
+    [SectionStart("Replay library", icon: Dalamud.Interface.FontAwesomeIcon.Database)]
+    [PropertyDisplay("Save downloaded replays in a 'library' subfolder", tooltip: "Keeps downloaded replays apart from your own recordings, so they don't count toward the replay limit and don't show up in the upload list.")]
+    public bool LibrarySubfolder = true;
+
+    public string ReplayLibraryKey = "";
+    public string ReplayLibraryLabel = "";
 }
 
 public sealed class ObstacleMapManager : IDisposable
@@ -25,14 +48,25 @@ public sealed class ObstacleMapManager : IDisposable
         int PassableComponents // count of passable regions (higher = more fragmented)
     );
 
+    private static readonly Lock _sharedLock = new();
+    private static readonly ObstacleMapDatabase _sharedDatabase = new();
+    private static string _sharedDatabaseKey = "";
+    private static readonly Dictionary<string, WeakReference<Bitmap>> _bitmapCache = [];
+
     public readonly WorldState World;
-    public readonly ObstacleMapDatabase Database = new();
+    public ObstacleMapDatabase Database => _sharedDatabase;
     public string RootPath { get; private set; } = ""; // empty or ends with slash
     private readonly DeveloperConfig _config = Service.Config.Get<DeveloperConfig>();
     private readonly EventSubscriptions _subscriptions;
     private readonly List<(ObstacleMapDatabase.Entry entry, Bitmap data)> _entries = [];
+    private sealed class TempMapHolder(ObstacleMapDatabase.Entry entry, Bitmap data)
+    {
+        public readonly ObstacleMapDatabase.Entry Entry = entry;
+        public readonly Bitmap Data = data;
+    }
+
     private readonly Lock _tempMapLock = new();
-    private (ObstacleMapDatabase.Entry entry, Bitmap data)? _tempMap;
+    private TempMapHolder? _tempMap;
     private Task? _generationTask;
 
     public bool LoadFromSource => _config.MapLoadFromSource;
@@ -41,10 +75,10 @@ public sealed class ObstacleMapManager : IDisposable
     {
         World = ws;
         _subscriptions = new(
-            _config.Modified.Subscribe(ReloadDatabase),
+            _config.Modified.Subscribe(() => ReloadDatabase(false)),
             ws.CurrentZoneChanged.Subscribe(op => LoadMaps(op.Zone, op.CFCID))
         );
-        ReloadDatabase();
+        ReloadDatabase(false);
     }
 
     public void Dispose()
@@ -55,12 +89,10 @@ public sealed class ObstacleMapManager : IDisposable
 
     public (ObstacleMapDatabase.Entry? entry, Bitmap? data) Find(Vector3 pos)
     {
-        lock (_tempMapLock)
+        var temp = Volatile.Read(ref _tempMap);
+        if (temp != null && temp.Entry.Contains(pos))
         {
-            if (_tempMap is { } temp && temp.entry.Contains(pos))
-            {
-                return temp;
-            }
+            return (temp.Entry, temp.Data);
         }
         foreach (var e in _entries)
         {
@@ -76,22 +108,14 @@ public sealed class ObstacleMapManager : IDisposable
     public uint ZoneKey(ushort zoneId, ushort cfcId) => ((uint)zoneId << 16) | cfcId;
     public uint CurrentKey() => ZoneKey(World.CurrentZone, World.CurrentCFCID);
     public TaskStatus GenerationStatus => _generationTask?.Status ?? TaskStatus.RanToCompletion;
-    public bool HasTempMap()
-    {
-        lock (_tempMapLock)
-        {
-            return _tempMap != null;
-        }
-    }
+    public bool HasTempMap() => Volatile.Read(ref _tempMap) != null;
 
     public (string Filename, int Width, int Height)? TempMapMeta
     {
         get
         {
-            lock (_tempMapLock)
-            {
-                return _tempMap is { } t ? (t.entry.Filename, t.data.Width, t.data.Height) : null;
-            }
+            var t = Volatile.Read(ref _tempMap);
+            return t != null ? (t.Entry.Filename, t.Data.Width, t.Data.Height) : null;
         }
     }
 
@@ -106,8 +130,8 @@ public sealed class ObstacleMapManager : IDisposable
                 return false;
             }
 
-            entry = new ObstacleMapDatabase.Entry(t.entry.MinBounds, t.entry.MaxBounds, t.entry.Origin, t.entry.ViewWidth, t.entry.ViewHeight, t.entry.Filename);
-            bitmap = t.data.Clone();
+            entry = new ObstacleMapDatabase.Entry(t.Entry.MinBounds, t.Entry.MaxBounds, t.Entry.Origin, t.Entry.ViewWidth, t.Entry.ViewHeight, t.Entry.Filename);
+            bitmap = t.Data.Clone();
             return true;
         }
     }
@@ -116,18 +140,28 @@ public sealed class ObstacleMapManager : IDisposable
     {
         var totalCells = bitmap.Width * bitmap.Height;
         if (totalCells <= 0)
+        {
             return new(1, 0, 1, 0, 0);
+        }
 
         var blockedCells = 0;
         for (var y = 0; y < bitmap.Height; ++y)
+        {
             for (var x = 0; x < bitmap.Width; ++x)
+            {
                 if (bitmap[x, y])
+                {
                     ++blockedCells;
+                }
+            }
+        }
 
         var passableCells = totalCells - blockedCells;
         var blockedFraction = (float)blockedCells / totalCells;
         if (passableCells <= 0)
+        {
             return new(blockedFraction, 0, 1, 0, 0);
+        }
 
         var visited = new bool[totalCells];
         var queue = new Queue<int>();
@@ -143,11 +177,15 @@ public sealed class ObstacleMapManager : IDisposable
             for (var x = 0; x < bitmap.Width; ++x)
             {
                 if (bitmap[x, y])
+                {
                     continue; // blocked
+                }
 
                 var start = toIndex(x, y);
                 if (visited[start])
+                {
                     continue;
+                }
 
                 ++passableClusters;
                 visited[start] = true;
@@ -201,7 +239,9 @@ public sealed class ObstacleMapManager : IDisposable
 
                 largestCluster = Math.Max(largestCluster, clusterSize);
                 if (clusterSize <= tinyThreshold)
+                {
                     tinyPassableClusters += clusterSize;
+                }
             }
         }
 
@@ -236,7 +276,9 @@ public sealed class ObstacleMapManager : IDisposable
                 }
 
                 if (hasNeighbor && !hasSameNeighbor)
+                {
                     ++isolatedCells;
+                }
             }
         }
 
@@ -249,24 +291,34 @@ public sealed class ObstacleMapManager : IDisposable
 
     public BitmapQuality? EvaluateTempMapQuality()
     {
-        lock (_tempMapLock)
-            return _tempMap is { } t ? EvaluateBitmapQuality(t.data) : null;
+        var t = Volatile.Read(ref _tempMap);
+        return t != null ? EvaluateBitmapQuality(t.Data) : null;
     }
 
-    public void ReloadDatabase()
-    {
-        Service.Log($"Loading obstacle database from {(_config.MapLoadFromSource ? _config.MapSourcePath : "<embedded>")}");
-        RootPath = _config.MapLoadFromSource ? _config.MapSourcePath[..(_config.MapSourcePath.LastIndexOfAny(['\\', '/']) + 1)] : "";
+    public void ReloadDatabase() => ReloadDatabase(true);
 
-        try
+    private void ReloadDatabase(bool force)
+    {
+        RootPath = _config.MapLoadFromSource ? _config.MapSourcePath[..(_config.MapSourcePath.LastIndexOfAny(['\\', '/']) + 1)] : "";
+        var key = DatabaseKey();
+        lock (_sharedLock)
         {
-            using var dbStream = _config.MapLoadFromSource ? File.OpenRead(_config.MapSourcePath) : GetEmbeddedResource("maplist.json");
-            Database.Load(dbStream);
-        }
-        catch (Exception ex)
-        {
-            Service.Log($"Failed to load obstacle database: {ex}");
-            Database.Entries.Clear();
+            if (force || key != _sharedDatabaseKey)
+            {
+                Service.Log($"Loading obstacle database from {(_config.MapLoadFromSource ? _config.MapSourcePath : "<embedded>")}");
+                try
+                {
+                    using var dbStream = _config.MapLoadFromSource ? File.OpenRead(_config.MapSourcePath) : GetEmbeddedResource("maplist.json");
+                    _sharedDatabase.Load(dbStream);
+                    _sharedDatabaseKey = key;
+                }
+                catch (Exception ex)
+                {
+                    Service.Log($"Failed to load obstacle database: {ex}");
+                    _sharedDatabase.Entries.Clear();
+                    _sharedDatabaseKey = "";
+                }
+            }
         }
 
         LoadMaps(World.CurrentZone, World.CurrentCFCID);
@@ -279,8 +331,67 @@ public sealed class ObstacleMapManager : IDisposable
             return;
         }
 
-        Database.Save(_config.MapSourcePath);
+        lock (_sharedLock)
+        {
+            Database.Save(_config.MapSourcePath);
+            _sharedDatabaseKey = DatabaseKey();
+        }
         LoadMaps(World.CurrentZone, World.CurrentCFCID);
+    }
+
+    private string DatabaseKey()
+    {
+        if (!_config.MapLoadFromSource)
+        {
+            return "<embedded>";
+        }
+        var path = _config.MapSourcePath;
+        return File.Exists(path) ? $"{path}|{File.GetLastWriteTimeUtc(path).Ticks}" : path;
+    }
+
+    private Bitmap LoadBitmap(string filename)
+    {
+        string key;
+        if (_config.MapLoadFromSource)
+        {
+            var path = RootPath + filename;
+            key = $"{path}|{File.GetLastWriteTimeUtc(path).Ticks}";
+        }
+        else
+        {
+            key = "<embedded>" + filename;
+        }
+
+        lock (_sharedLock)
+        {
+            if (_bitmapCache.TryGetValue(key, out var weak) && weak.TryGetTarget(out var cached))
+            {
+                return cached;
+            }
+        }
+
+        using var stream = _config.MapLoadFromSource ? File.OpenRead(RootPath + filename) : GetEmbeddedResource(filename);
+        var bitmap = new Bitmap(stream);
+        lock (_sharedLock)
+        {
+            List<string>? dead = null;
+            foreach (var (k, w) in _bitmapCache)
+            {
+                if (!w.TryGetTarget(out _))
+                {
+                    (dead ??= []).Add(k);
+                }
+            }
+            if (dead != null)
+            {
+                foreach (var k in dead)
+                {
+                    _bitmapCache.Remove(k);
+                }
+            }
+            _bitmapCache[key] = new(bitmap);
+        }
+        return bitmap;
     }
 
     private void LoadMaps(ushort zoneId, ushort cfcId)
@@ -293,9 +404,7 @@ public sealed class ObstacleMapManager : IDisposable
             {
                 try
                 {
-                    using var eStream = _config.MapLoadFromSource ? File.OpenRead(RootPath + e.Filename) : GetEmbeddedResource(e.Filename);
-                    var bitmap = new Bitmap(eStream);
-                    _entries.Add((e, bitmap));
+                    _entries.Add((e, LoadBitmap(e.Filename)));
                 }
                 catch (Exception ex)
                 {
@@ -317,39 +426,44 @@ public sealed class ObstacleMapManager : IDisposable
             return false;
         }
 
-        _generationTask = Service.Framework.RunOnTick(() =>
+        var zone = World.CurrentZone;
+        var key = CurrentKey();
+        var filename = writeToFile ? GeneratePersistentMapName() : Path.GetRandomFileName() + ".bmp";
+        var rootPath = RootPath;
+        _generationTask = Task.Run(async () =>
         {
-            var minBounds = new Vector3(centerWorld.X - radius, -1024, centerWorld.Z - radius);
-            var maxBounds = new Vector3(centerWorld.X + radius, 1024, centerWorld.Z + radius);
-            var pixelSize = 0.5f;
-            var filename = writeToFile ? GeneratePersistentMapName() : Path.GetRandomFileName() + ".bmp";
-            var fullPath = writeToFile ? RootPath + filename : Path.Combine(Path.GetTempPath(), filename);
-
             try
             {
-                var build = Service.PluginInterface.GetIpcSubscriber<Vector3, string, float, Vector3, Vector3, (Vector3, Vector3)>("vnavmesh.Nav.BuildBitmapBounded");
-                var (actualMin, actualMax) = build.InvokeFunc(centerWorld, fullPath, pixelSize, minBounds, maxBounds);
-
-                using var stream = File.OpenRead(fullPath);
-                // keep x/z bounds as-is, but make y bounds permissive
-                var min = new Vector3(actualMin.X, -1024, actualMin.Z);
-                var max = new Vector3(actualMax.X, 1024, actualMax.Z);
-                var entry = new ObstacleMapDatabase.Entry(min, max, new(actualMin.XZ()), 60, 60, filename);
-                var bitmap = new Bitmap(stream);
+                var minBounds = new Vector3(centerWorld.X - radius, -1024, centerWorld.Z - radius);
+                var maxBounds = new Vector3(centerWorld.X + radius, 1024, centerWorld.Z + radius);
+                var result = Mesh.NavBitmapBaker.Bake(zone, [centerWorld], minBounds, maxBounds);
+                Service.Log($"Obstacle map baked for zone {zone}: {result.Bitmap.Width}x{result.Bitmap.Height}, {result.Triangles} triangles, {result.ReachedSpans} reachable spans, {result.SceneMs + result.RasterMs + result.FloodMs:f0}ms");
+                var min = new Vector3(result.Min.X, -1024, result.Min.Z);
+                var max = new Vector3(result.Max.X, 1024, result.Max.Z);
+                var entry = new ObstacleMapDatabase.Entry(min, max, new(result.Min.XZ()), 60, 60, filename);
                 if (writeToFile)
                 {
-                    var entryList = Database.Entries.GetOrAdd(CurrentKey());
-                    if (insertAtFront)
-                        entryList.Insert(0, entry);
-                    else
-                        entryList.Add(entry);
-                    SaveDatabase();
+                    result.Bitmap.Save(rootPath + filename);
+                    await Service.Framework.RunOnFrameworkThread(() =>
+                    {
+                        var entryList = Database.Entries.GetOrAdd(key);
+                        if (insertAtFront)
+                        {
+                            entryList.Insert(0, entry);
+                        }
+                        else
+                        {
+                            entryList.Add(entry);
+                        }
+
+                        SaveDatabase();
+                    });
                 }
                 else
                 {
                     lock (_tempMapLock)
                     {
-                        _tempMap = (entry, bitmap);
+                        Volatile.Write(ref _tempMap, new TempMapHolder(entry, result.Bitmap));
                     }
                 }
             }
@@ -358,21 +472,7 @@ public sealed class ObstacleMapManager : IDisposable
                 Service.Log($"Obstacle map generation failed: {ex}");
                 throw;
             }
-            finally
-            {
-                if (!writeToFile)
-                {
-                    try
-                    {
-                        File.Delete(fullPath);
-                    }
-                    catch (Exception ex)
-                    {
-                        Service.Log($"Failed to delete temporary obstacle map '{fullPath}': {ex}");
-                    }
-                }
-            }
-        }, delayTicks: 1);
+        });
         return true;
     }
 
@@ -381,7 +481,7 @@ public sealed class ObstacleMapManager : IDisposable
         lock (_tempMapLock)
         {
             var has = _tempMap != null;
-            _tempMap = null;
+            Volatile.Write(ref _tempMap, null);
             return has;
         }
     }

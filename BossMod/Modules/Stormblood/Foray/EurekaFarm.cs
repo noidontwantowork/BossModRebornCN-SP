@@ -53,7 +53,9 @@ public abstract class EurekaZone<NM> : ZoneModule where NM : struct, Enum
     private void OnFateSpawn(ClientState.OpFateInfo fate)
     {
         if (GetFateID(FarmTarget) == fate.FateID)
+        {
             FarmTarget = default;
+        }
     }
 
     protected override void Dispose(bool disposing)
@@ -89,12 +91,16 @@ public abstract class EurekaZone<NM> : ZoneModule where NM : struct, Enum
                 {
                     ++count;
                     if (count >= farmMax)
+                    {
                         return;
+                    }
                 }
             }
         }
         if (farmNameID == 0)
+        {
             return;
+        }
 
         // only need to check "undesirable" targets, as mobs already attacking party members will be handled by autofarm
         static bool canTarget(AIHints.Enemy enemy) => enemy.Priority == AIHints.Enemy.PriorityUndesirable && (!globalConfig.AssistMode || enemy.Actor.InCombat);
@@ -102,19 +108,28 @@ public abstract class EurekaZone<NM> : ZoneModule where NM : struct, Enum
         foreach (var e in hints.PotentialTargets)
         {
             if (!(e.Actor.NameID == farmNameID))
+            {
                 continue;
+            }
+
             if (canTarget(e) && (e.Actor.Position - player.Position).LengthSq() <= farmRange * farmRange)
             {
                 // only level 61+ wraiths spawn golde
                 if (farmNameID == 8058 && e.Actor.ForayInfo.Level < 61)
+                {
                     continue;
+                }
 
                 if (e.Actor.InCombat)
+                {
                     // someone else pulled
                     e.Priority = 0;
+                }
                 else
+                {
                     // we pull
                     e.ShouldBeTargeted = true;
+                }
             }
         }
     }
@@ -134,7 +149,9 @@ public abstract class EurekaZone<NM> : ZoneModule where NM : struct, Enum
     {
         var tar = FarmTarget;
         if (UICombo.Enum("Prep", ref tar, t => GetAttr(t)?.Label ?? t.ToString()))
+        {
             FarmTarget = tar;
+        }
 
         ImGui.Spacing();
 
@@ -143,10 +160,12 @@ public abstract class EurekaZone<NM> : ZoneModule where NM : struct, Enum
         ImGui.SetNextItemWidth(200);
         modified |= ImGui.DragFloat("寻找新怪物的最大距离", ref globalConfig.MaxPullDistance, 1, 20, 80);
         ImGui.SetNextItemWidth(200);
-        modified |= ImGui.DragInt("最大拉怪数量（设为0表示无限制）", ref globalConfig.MaxPullCount, 1, 0, 30);
-        modified |= ImGui.Checkbox("辅助模式（只攻击已进入战斗的怪物）", ref globalConfig.AssistMode);
+        modified |= ImGui.DragInt("Max mobs to pull (set to 0 for no limit)", ref globalConfig.MaxPullCount, 1, 0, 30);
+        modified |= UIMisc.Checkbox("Assist mode (only attack mobs that are already in combat)", ref globalConfig.AssistMode);
 
         if (modified)
+        {
             globalConfig.Modified.Fire();
+        }
     }
 }

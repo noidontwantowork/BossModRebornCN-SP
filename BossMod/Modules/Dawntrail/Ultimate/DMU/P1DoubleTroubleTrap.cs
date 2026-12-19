@@ -61,7 +61,7 @@ class DoubleTroubleTrapStacks(BossModule module) : Components.UniformStackSpread
 
         base.DrawArenaForeground(pcSlot, pc);
 
-        if (!dmuConfig.P1DoubleTroubleKnockbackHints || dmuConfig.P1DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
+        if (!dmuConfig.P1DoubleTroubleKnockbackHints || dmuConfig.DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
         {
             return;
         }
@@ -78,7 +78,7 @@ class DoubleTroubleTrapStacks(BossModule module) : Components.UniformStackSpread
 
         base.AddHints(slot, actor, hints);
 
-        if (dmuConfig.P1DoubleTrouble != DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
+        if (dmuConfig.DoubleTrouble != DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
         {
             hints.Add(IsStackTarget(actor) ? "有纸屑状态：站外侧引导击退" : "协助分摊：站内侧，被击退到对面", false);
         }
@@ -91,7 +91,7 @@ class DoubleTroubleTrapStacks(BossModule module) : Components.UniformStackSpread
             return;
         }
 
-        if (dmuConfig.P1DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
+        if (dmuConfig.DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
         {
             return;
         }

@@ -115,7 +115,9 @@ sealed class FireShot(BossModule module) : Components.VoidzoneAtCastTarget(modul
         var enemies = module.Enemies((uint)OID.FireShot);
         var count = enemies.Count;
         if (count == 0)
+        {
             return [];
+        }
 
         var voidzones = new Actor[count];
         var index = 0;
@@ -123,7 +125,9 @@ sealed class FireShot(BossModule module) : Components.VoidzoneAtCastTarget(modul
         {
             var z = enemies[i];
             if (z.EventState != 7)
+            {
                 voidzones[index++] = z;
+            }
         }
         return voidzones[..index];
     }

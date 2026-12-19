@@ -1,4 +1,4 @@
-namespace BossMod.Heavensward.Dungeon.D03Aery.D033Nidhogg;
+﻿namespace BossMod.Heavensward.Dungeon.D03Aery.D033Nidhogg;
 
 public enum OID : uint
 {
@@ -6,7 +6,7 @@ public enum OID : uint
     TheSablePrice = 0x39CB, // R1.0
     Liegedrake = 0x39CD, // R3.6
     Ahleh = 0x39CC, // R5.0
-    Helper = 0x233C
+    Helper = 0x233C // x3
 }
 
 public enum AID : uint
@@ -48,9 +48,15 @@ class Fetters(BossModule module) : BossComponent(module)
     {
         var fetters = chaintarget?.FindStatus((uint)SID.Fetters) != null;
         if (fetters)
+        {
             chainsactive = true;
+        }
+
         if (fetters && !chained)
+        {
             chained = true;
+        }
+
         if (chaintarget != null && !fetters && !casting)
         {
             chained = false;
@@ -62,7 +68,9 @@ class Fetters(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (chaintarget != null && chainsactive)
+        {
             hints.Add($"Destroy fetters on {chaintarget.Name}!");
+        }
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -84,7 +92,9 @@ class Fetters(BossModule module) : BossComponent(module)
         var fetters = Module.Enemies((uint)OID.TheSablePrice);
         var fetter = fetters.Count != 0 ? fetters[0] : null;
         if (fetter != null && !fetter.IsDead)
+        {
             hints.AddForbiddenZone(new SDInvertedCircle(fetter.Position, fetter.HitboxRadius + 3));
+        }
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -99,7 +109,9 @@ class Fetters(BossModule module) : BossComponent(module)
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == (uint)AID.SableWeave)
+        {
             casting = false;
+        }
     }
 }
 
@@ -112,6 +124,18 @@ class HorridRoarSpread(BossModule module) : Components.SpreadFromCastTargets(mod
 class HorridRoar(BossModule module) : Components.SimpleAOEs(module, (uint)AID.HorridRoar, 6f);
 class HorridBlaze(BossModule module) : Components.StackWithCastTargets(module, (uint)AID.HorridBlaze, 6f, 4, 4);
 class Massacre(BossModule module) : Components.RaidwideCast(module, (uint)AID.Massacre);
+
+class Touchdown(BossModule module) : Components.RaidwideInstant(module, (uint)AID.Touchdown, 7.3d)
+{
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
+    {
+        base.OnEventCast(caster, spell);
+        if (spell.Action.ID == (uint)AID.Massacre)
+        {
+            Activation = WorldState.FutureTime(Delay);
+        }
+    }
+}
 class TheScarletPrice(BossModule module) : Components.SingleTargetDelayableCast(module, (uint)AID.TheScarletPrice);
 class Roast(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Roast, new AOEShapeRect(30f, 4f));
 
@@ -128,13 +152,14 @@ class D033NidhoggStates : StateMachineBuilder
             .ActivateOnEnter<HorridBlaze>()
             .ActivateOnEnter<DeafeningBellow>()
             .ActivateOnEnter<Massacre>()
+            .ActivateOnEnter<Touchdown>()
             .ActivateOnEnter<Fetters>()
             .ActivateOnEnter<TheScarletPrice>()
             .ActivateOnEnter<Roast>();
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "The Combat Reborn Team (Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 39, NameID = 3458)]
+[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "VeraNala (ported from upstream and modified by The Combat Reborn Team - Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 39, NameID = 3458)]
 public class D033Nidhogg(WorldState ws, Actor primary) : BossModule(ws, primary, arena.Center, arena)
 {
     private static readonly ArenaBoundsCustom arena = new([new Circle(new(35, -267), 32.5f)], [new Rectangle(new(35, -299.5f), 20, 0.75f), new Rectangle(new(35, -233.5f), 20, 1.25f)]);

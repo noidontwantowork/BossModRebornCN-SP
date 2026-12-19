@@ -1,7 +1,7 @@
-﻿using Dalamud.Bindings.ImGui;
+using Dalamud.Bindings.ImGui;
 using System.IO;
 
-namespace BossMod.ReplayVisualization;
+namespace BossMod.Replays.Visualization;
 
 sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Info? moduleInfo, IEnumerable<WorldState.Operation> ops, Action<DateTime> scrollTo)
 {
@@ -52,7 +52,9 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
     void RebuildNodes()
     {
         if (!_filterTask.IsCompleted)
+        {
             return;
+        }
 
         _filterTask = Task.Run(() =>
         {
@@ -80,7 +82,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
         if (!_nodesUpToDate)
         {
             RebuildNodes();
-            ImGui.Text($"Filtering...");
+            ImGui.Text($"正在过滤…");
             return;
         }
 
@@ -372,13 +374,15 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
             }
 
             if (ImGui.MenuItem("跳转到时间戳", "双击"))
+            {
                 scrollTo(o.Timestamp);
+            }
         };
     }
 
     private void ContextMenuDirectorUpdate(WorldState.OpDirectorUpdate op)
     {
-        if (ImGui.MenuItem($"Filter out type {op.UpdateID:X8}"))
+        if (ImGui.MenuItem($"过滤掉类型 {op.UpdateID:X8}"))
         {
             _filteredDirectorUpdateTypes.Add(op.UpdateID);
             _nodesUpToDate = false;
@@ -388,7 +392,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
     private void ContextMenuActor(ActorState.Operation op)
     {
         var oid = replay.FindParticipant(op.InstanceID, op.Timestamp)!.OID;
-        if (ImGui.MenuItem($"Filter out OID {oid:X}"))
+        if (ImGui.MenuItem($"过滤掉 OID {oid:X}"))
         {
             _filteredOIDs.Add(oid);
             _nodesUpToDate = false;
@@ -400,7 +404,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
         ContextMenuActor(op);
         foreach (var s in FindStatuses(op.InstanceID, op.Index, op.Timestamp))
         {
-            if (ImGui.MenuItem($"Filter out {Utils.StatusString(s.ID)}"))
+            if (ImGui.MenuItem($"过滤掉 {Utils.StatusString(s.ID)}"))
             {
                 _filteredStatuses.Add(s.ID);
                 _nodesUpToDate = false;
@@ -412,7 +416,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
     {
         ContextMenuActor(op);
         var cast = FindCast(replay.FindParticipant(op.InstanceID, op.Timestamp), op.Timestamp, op.Value != null);
-        if (cast != null && ImGui.MenuItem($"Filter out {cast.ID}"))
+        if (cast != null && ImGui.MenuItem($"过滤掉 {cast.ID}"))
         {
             _filteredActions.Add(cast.ID);
             _nodesUpToDate = false;
@@ -422,7 +426,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
     private void ContextMenuEventCast(ActorState.OpCastEvent op)
     {
         ContextMenuActor(op);
-        if (ImGui.MenuItem($"Filter out {op.Value.Action}"))
+        if (ImGui.MenuItem($"过滤掉 {op.Value.Action}"))
         {
             _filteredActions.Add(op.Value.Action);
             _nodesUpToDate = false;

@@ -1,6 +1,6 @@
 ﻿using FFXIVClientStructs.FFXIV.Client.Game.Gauge;
 
-namespace BossMod.ReplayVisualization;
+namespace BossMod.Replays.Visualization;
 
 #region Base
 public abstract class ColumnPlayerGauge : Timeline.ColumnGroup, IToggleableColumn
@@ -38,7 +38,7 @@ public abstract class ColumnPlayerGauge : Timeline.ColumnGroup, IToggleableColum
     protected ColumnPlayerGauge(Timeline timeline, StateMachineTree tree, List<int> phaseBranches, Replay replay, Replay.Encounter enc, Replay.Participant player)
         : base(timeline)
     {
-        Name = "Gauge";
+        Name = "量表";
         Replay = replay;
         Encounter = enc;
     }
@@ -209,15 +209,15 @@ public sealed class ColumnPlayerGaugeMNK : ColumnPlayerGauge
         : base(timeline, tree, phaseBranches, replay, enc, player)
     {
         _chakras = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _chakras.Name = "Chakras";
+        _chakras.Name = "脉轮";
         _beast1 = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _beast1.Name = "Beast Chakra 1";
+        _beast1.Name = "兽脉轮 1";
         _beast2 = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _beast2.Name = "Beast Chakra 2";
+        _beast2.Name = "兽脉轮 2";
         _beast3 = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _beast3.Name = "Beast Chakra 3";
+        _beast3.Name = "兽脉轮 3";
         _nadi = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _nadi.Name = "Nadi";
+        _nadi.Name = "阴阳";
         var prevChakras = 0;
         var prevBeast1 = default(BeastChakraType);
         var prevBeast2 = default(BeastChakraType);
@@ -534,9 +534,9 @@ public sealed class ColumnPlayerGaugeMCH : ColumnPlayerGauge
         : base(timeline, tree, phaseBranches, replay, enc, player)
     {
         _heat = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _heat.Name = "Heat";
+        _heat.Name = "热量";
         _battery = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _battery.Name = "Battery";
+        _battery.Name = "电量";
 
         var prevHeat = 0;
         var prevBattery = 0;

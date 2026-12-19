@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Foray.FATE.Thunderregnum;
+namespace BossMod.Dawntrail.Foray.FATE.Thunderregnum;
 
 public enum OID : uint {
     Cresceregina = 0x4D63,

@@ -2,17 +2,17 @@
 
 public enum OID : uint
 {
-    Boss = 0x1661, // R5.500, x?
-    CalofisteriHelper1 = 0x1B2, // R0.500, x?, 523 type
-    CalofisteriHelper2 = 0x138F, // R0.500, x?, 523 type
-    LurkingLock = 0x1667, // R1.000, x?
-    Entanglement = 0x1668, // R5.920, x?
-    GrandBijou = 0x1666, // R1.430, x?
-    Bijou1 = 0x1665, // R0.660, x?
-    Bijou2 = 0x1682, // R0.330, x?
-    LivingLock1 = 0x1663, // R3.600, x?
-    LivingLock2 = 0x1664, // R3.600, x?
-    LivingLock3 = 0x1662, // R3.600, x?
+    Boss = 0x1661, // R=5.500
+    CalofisteriHelper1 = 0x1B2, // R=0.500
+    CalofisteriHelper2 = 0x138F, // R=0.500
+    LurkingLock = 0x1667, // R=1.000
+    Entanglement = 0x1668, // R=5.920
+    GrandBijou = 0x1666, // R=1.430
+    Bijou1 = 0x1665, // R=0.660
+    Bijou2 = 0x1682,
+    LivingLock1 = 0x1663, // R=3.600
+    LivingLock2 = 0x1664, // R=3.600
+    LivingLock3 = 0x1662, // R=3.600
 }
 
 public enum AID : uint
@@ -39,16 +39,16 @@ public enum AID : uint
     FeintParticleBeam1 = 6439, // CalofisteriHelper1->location, 3.5s cast, range 3 circle
     FeintParticleBeam2 = 6440, // CalofisteriHelper1->location, no cast, range 3 circle
 
-    Garrotte1 = 6407, // Entanglement->self, no cast, ???
-    Garrotte2 = 6174, // Entanglement->self, 7.0s cast, ???
+    Garrotte1 = 6407,
+    Garrotte2 = 6174, // Garrote, 7.0s base cast
 
     Graft = 6172, // LurkingLock->self, 3.0s cast, range 5 circle
 
-    Haircut1 = 6155, // Boss->self, 2.0s cast, range 60+R 180-degree cone
-    Haircut2 = 6159, // Boss->self, 2.0s cast, range 60+R 180-degree cone
+    Haircut1 = 6155, // Boss->self, 2.0s cast, range 60+R 180.000-degree cone
+    Haircut2 = 6159, // Boss->self, 2.0s cast, range 60+R 180.000-degree cone
 
     ManaDrain = 6169, // Boss->self, no cast, single-target
-    Penetration = 6178, // Boss->self, 5.0s cast, range 60 circle //in kb
+    Penetration = 6178, // Boss->self, 5.0s cast, range 60 circle
 
     Recharge1 = 6437, // Bijou1->Boss, 30.0s cast, single-target
     Recharge2 = 6438, // GrandBijou->Boss, 60.0s cast, single-target
@@ -57,7 +57,7 @@ public enum AID : uint
     SplitEnd2 = 6160, // Boss->self, no cast, range 20+R ?-degree cone
 
     Unknown1 = 6157, // Boss->self, no cast, single-target
-    Unknown2 = 6173, // Entanglement->self, no cast, ???
+    Unknown2 = 6173,
     Unknown3 = 6161, // Boss->self, no cast, single-target
 }
 
@@ -67,8 +67,8 @@ public enum SID : uint
     BrinkOfDeath = 44, // none->player, extra=0x0
     Fetters = 668, // Entanglement->player, extra=0x0
     FleshWound = 264, // Boss->player, extra=0x0
-    VulnerabilityUp1 = 202, // CalofisteriHelper1->player, extra=0x1/0x2
-    VulnerabilityUp2 = 714, // LivingLock1/LivingLock2/LivingLock3->player, extra=0x1/0x2/0x4/0x3/0x5
+    VulnerabilityUp1 = 202, // Damage taken is increased.
+    VulnerabilityUp2 = 714, // Damage taken is increased.
     Stun = 149, // Boss->player, extra=0x0
     Weakness = 43, // none->player, extra=0x0
     Transcendent = 418, // none->player, extra=0x0
@@ -76,5 +76,5 @@ public enum SID : uint
 
 public enum IconID : uint
 {
-    Nox = 197, // player Nox Chasing AOE icon
+    Nox = 197, // player->self
 }

@@ -9,16 +9,23 @@ sealed class TEAStates : StateMachineBuilder
         _module = module;
         SimplePhase(0u, Phase1LivingLiquid, "P1: Living Liquid")
             .ActivateOnEnter<P1HandOfPain>()
+            .ActivateOnEnter<P1NaurProteans>()
             .Raw.Update = () => Module.PrimaryActor.IsDeadOrDestroyed; // phase 1 ends either with wipe (everything destroyed) or success (boss dies, then is destroyed few seconds into next phase)
         SimplePhase(1u, Phase2BruteJusticeCruiseChaser, "P2: BJ+CC")
+            .ActivateOnEnter<P2NaurHints>()
             .Raw.Update = () =>
             {
                 var bj = _module.BruteJustice();
                 var cc = _module.CruiseChaser();
                 if (bj == null || cc == null)
+                {
                     return true; // shouldn't happen - BJ & CC should exist from the start
+                }
+
                 if (Module.PrimaryActor.IsDestroyed && bj.IsDestroyed && cc.IsDestroyed)
+                {
                     return true; // wipe in p1/p2 => all actors are destroyed; BJ/CC are not destroyed otherwise
+                }
                 // BJ/CC start untargetable, then both become targetable after intermission and stay targetable until the end
                 // when either reaches 1hp, it becomes untargetable, and the remaining one starts casting enrage
                 // some time after becoming untargetable, BJ/CC get healed to full - so the pass condition is: both untargetable and at least one at non-full hp (this prevents triggering during intermission)
@@ -29,9 +36,14 @@ sealed class TEAStates : StateMachineBuilder
             {
                 var alex = _module.AlexPrime();
                 if (alex == null)
+                {
                     return true; // shouldn't happen - alex should exist from the start
+                }
+
                 if (Module.PrimaryActor.IsDestroyed && alex.IsDestroyed)
+                {
                     return true; // wipe in p1/p2/p3 => all actors are destroyed; alex is not destroyed otherwise
+                }
                 // alex swaps between targetable and untargetable state; consider that state transition happens at 1hp when enrage cast is interrupted
                 return alex.HPMP.CurHP <= 1u && alex.CastInfo == null;
             };
@@ -299,14 +311,14 @@ sealed class TEAStates : StateMachineBuilder
         ComponentCondition<P2Enumeration>(id + 0x60u, 2.1f, static comp => !comp.Active, "Enumerations + Ice")
             .ActivateOnEnter<P2EarthMissileIce>()
             .DeactivateOnExit<P2Enumeration>();
-        ComponentCondition<P2EarthMissileIce>(id + 0x70u, 0.8f, comp => comp.Sources(Module).Any());
+        ComponentCondition<P2EarthMissileIce>(id + 0x70u, 0.8f, static comp => comp.HasSources());
         // +4.0s: ice voidzone grows
         // +5.6s: gelid gaol spawns where tornado is (assuming it is in ice voidzone)
         // +6.3s: tornado is destroyed
         // +6.3s: if any mine is not soaked, they explode now
         // +6.8s: smaller ice voidzone disappears (eventstate 7)
         // +7.7s: fire voidzones disappear (eventstate 7)
-        ComponentCondition<P2EarthMissileIce>(id + 0x80u, 9.8f, comp => !comp.Sources(Module).Any(), "Voidzones disappear")
+        ComponentCondition<P2EarthMissileIce>(id + 0x80u, 9.8f, static comp => !comp.HasSources(), "Voidzones disappear")
             .ExecOnEnter<P2Nisi>(static comp => comp.ShowPassHint = 2) // second nisi pass should happen after enumerations are resolved
             .ExecOnEnter<P2CompressedWaterLightning>(static comp => comp.ResolveImminent = true) // should start moving to debuff stacks after nisi pass
             .DeactivateOnExit<P2Drainage>()

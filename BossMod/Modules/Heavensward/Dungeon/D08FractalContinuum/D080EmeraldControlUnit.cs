@@ -1,4 +1,4 @@
-namespace BossMod.Heavensward.Dungeon.D08FractalContinuum.D080EmeraldControlUnit;
+﻿namespace BossMod.Heavensward.Dungeon.D08FractalContinuum.D080EmeraldControlUnit;
 
 public enum OID : uint
 {
@@ -34,7 +34,9 @@ sealed class ClockworkReservoir(BossModule module) : Components.Voidzone(module,
         var enemies = module.Enemies((uint)OID.ClockworkReservoir);
         var count = enemies.Count;
         if (count == 0)
+        {
             return [];
+        }
 
         var voidzones = new Actor[count];
         var index = 0;
@@ -42,7 +44,9 @@ sealed class ClockworkReservoir(BossModule module) : Components.Voidzone(module,
         {
             var z = enemies[i];
             if (z.EventState != 7)
+            {
                 voidzones[index++] = z;
+            }
         }
         return voidzones[..index];
     }
@@ -107,9 +111,9 @@ public sealed class D080EmeraldControlUnit : BossModule
 
     private static readonly uint[] trash = [(uint)OID.ImmortalizedColossus, (uint)OID.ImmortalizedInterceptorDrone, (uint)OID.ClockworkPredator, (uint)OID.ClockworkReservoir];
 
-    public override bool CheckReset() => !Arena.InBounds(Raid.Player()!.Position);
+    public override bool CheckReset() => Raid.Player() is Actor player && !Arena.InBounds(player.Position);
 
-    protected override bool CheckPull() => Arena.InBounds(Raid.Player()!.Position) && IsAnyActorInCombat(trash);
+    protected override bool CheckPull() => Raid.Player() is Actor player && Arena.InBounds(player.Position) && IsAnyActorInCombat(trash);
 
     protected override void DrawEnemies(int pcSlot, Actor pc)
     {

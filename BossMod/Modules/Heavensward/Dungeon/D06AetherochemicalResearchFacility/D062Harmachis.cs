@@ -3,7 +3,7 @@
 public enum OID : uint
 {
     Boss = 0xE9A, // R2.000-5.300, x1
-    Helper = 0x1B2
+    Helper = 0x1B2 // R=0.500
 }
 
 public enum AID : uint
@@ -43,6 +43,36 @@ public enum IconID : uint
 
 sealed class Paradox(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Paradox, 5f);
 sealed class Petrifaction(BossModule module) : Components.CastGaze(module, (uint)AID.Petrifaction);
+
+sealed class CircleOfFlames(BossModule module) : Components.UniformStackSpread(module, default, 5f)
+{
+    public override void OnCastFinished(Actor caster, ActorCastInfo spell)
+    {
+        if (spell.Action.ID == (uint)AID.Petrifaction)
+        {
+            var party = Raid.WithoutSlot();
+            for (var i = 0; i < party.Length; ++i)
+            {
+                AddSpread(party[i]);
+            }
+        }
+    }
+
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
+    {
+        if (spell.Action.ID == (uint)AID.CircleOfFlames && ++NumCasts >= 2)
+        {
+            NumCasts = 0;
+            Spreads.Clear();
+        }
+    }
+
+    public int NumCasts;
+}
+
+sealed class FormNaga(BossModule module) : Components.CastHint(module, (uint)AID.WeighingOfTheHeart1, "Naga form: gaze, then 2 spread hits");
+sealed class FormMachina(BossModule module) : Components.CastHint(module, (uint)AID.WeighingOfTheHeart2, "Machina form: pair stacks, then party stack");
+sealed class FormCobra(BossModule module) : Components.CastHint(module, (uint)AID.WeighingOfTheHeart3, "Cobra form: damage up + cleave");
 sealed class Ka(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Ka, new AOEShapeCone(45f, 30f.Degrees()));
 sealed class GaseousBomb(BossModule module) : Components.StackWithIcon(module, (uint)IconID.Stack, (uint)AID.GaseousBomb, 5f, 4.1d, 4, 4);
 
@@ -51,13 +81,17 @@ sealed class BallisticMissile(BossModule module) : Components.UniformStackSpread
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
     {
         if (status.ID == (uint)SID.Bind)
+        {
             AddStack(actor, WorldState.FutureTime(6.2d));
+        }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID == (uint)AID.BallisticMissile2)
+        {
             Stacks.Clear();
+        }
     }
 }
 
@@ -98,6 +132,10 @@ sealed class D062HarmachisStates : StateMachineBuilder
         TrivialPhase()
             .ActivateOnEnter<Paradox>()
             .ActivateOnEnter<Petrifaction>()
+            .ActivateOnEnter<CircleOfFlames>()
+            .ActivateOnEnter<FormNaga>()
+            .ActivateOnEnter<FormMachina>()
+            .ActivateOnEnter<FormCobra>()
             .ActivateOnEnter<Ka>()
             .ActivateOnEnter<GaseousBomb>()
             .ActivateOnEnter<BallisticMissile>()

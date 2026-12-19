@@ -4,7 +4,7 @@ public enum OID : uint
 {
     Boss = 0xE82, // R7.84
     IceFloor = 0x1E9944, // R0.5
-    Helper = 0xED6
+    Helper = 0xED6 // R=0.500
 }
 
 public enum AID : uint
@@ -27,6 +27,7 @@ class Repel(BossModule module) : Components.SimpleKnockbacks(module, (uint)AID.R
 class LiquefyCenter(BossModule module) : Components.SimpleAOEs(module, (uint)AID.LiquefyCenter, new AOEShapeRect(57.84f, 4));
 class LiquefySides(BossModule module) : Components.SimpleAOEs(module, (uint)AID.LiquefySides, new AOEShapeRect(57.84f, 3.5f));
 class Disclosure(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Disclosure, new AOEShapeRect(20.5f, 11f));
+class WordsOfWinter(BossModule module) : Components.RaidwideCast(module, (uint)AID.WordsOfWinter);
 
 class DisclosureSpin(BossModule module) : Components.GenericAOEs(module)
 {
@@ -66,11 +67,12 @@ class D051DemonTomeStates : StateMachineBuilder
             .ActivateOnEnter<LiquefySides>()
             .ActivateOnEnter<Repel>()
             .ActivateOnEnter<Disclosure>()
-            .ActivateOnEnter<DisclosureSpin>();
+            .ActivateOnEnter<DisclosureSpin>()
+            .ActivateOnEnter<WordsOfWinter>();
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "The Combat Reborn Team (Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 31, NameID = 3923)]
+[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "VeraNala (ported from upstream and modified by The Combat Reborn Team - Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 31, NameID = 3923)]
 public class D051DemonTome(WorldState ws, Actor primary) : BossModule(ws, primary, DefaultArena.Center, DefaultArena)
 {
     private static readonly Rectangle midRect = new(new(-0.182f, 0.014f), 3.475f, 4.5f, 0.02f.Degrees());

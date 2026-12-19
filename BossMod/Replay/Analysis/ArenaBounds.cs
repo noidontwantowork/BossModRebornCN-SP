@@ -2,7 +2,7 @@ using Clipper2Lib;
 using Dalamud.Bindings.ImGui;
 using System.Globalization;
 
-namespace BossMod.ReplayAnalysis;
+namespace BossMod.Replays.Analysis;
 
 sealed class ArenaBounds
 {

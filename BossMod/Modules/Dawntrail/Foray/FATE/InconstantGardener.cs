@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Foray.FATE.InconstantGardener;
+namespace BossMod.Dawntrail.Foray.FATE.InconstantGardener;
 
 public enum OID : uint {
     Iambe = 0x4C41,

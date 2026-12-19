@@ -112,7 +112,6 @@ sealed class CrucibleEyeRoulette(BossModule module) : BossComponent(module)
         if (hints.FindEnemy(hourglass) is { } enemy)
         {
             enemy.Priority = safe ? 10 : AIHints.Enemy.PriorityForbidden;
-            enemy.ForbidDOTs = true; // delayed ticks must not stop a later dangerous sector
         }
         if (safe)
             hints.ForcedTarget = hourglass;

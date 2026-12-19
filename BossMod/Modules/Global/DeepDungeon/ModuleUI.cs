@@ -1,4 +1,4 @@
-﻿using Dalamud.Bindings.ImGui;
+using Dalamud.Bindings.ImGui;
 
 namespace BossMod.Global.DeepDungeon;
 
@@ -22,7 +22,9 @@ abstract partial class AutoClear : ZoneModule
 
         var targetRoom = new Minimap(Palace, player?.Rotation ?? default, DesiredRoom, Math.Max(0, playerSlot), player?.InstanceID ?? default).Draw();
         if (targetRoom >= 0)
+        {
             DesiredRoom = targetRoom;
+        }
 
         ImGui.Text($"击杀数: {Kills}");
 
@@ -42,14 +44,16 @@ abstract partial class AutoClear : ZoneModule
             Config.Modified.Fire();
         }
 
-        if (ImGui.Button("重新加载障碍物"))
+        if (UIMisc.M3Button("Reload obstacles"))
         {
             _obstacles.Dispose();
             _obstacles = new(World);
         }
 
         if (player == null)
+        {
             return;
+        }
 
         var (entry, data) = _obstacles.Find(player.PosRot.XYZ());
         if (entry == null)
@@ -64,7 +68,7 @@ abstract partial class AutoClear : ZoneModule
             UIMisc.HelpMarker(() => $"地图分辨率错误；应为 0.5，实际为 {data.PixelSize}", Dalamud.Interface.FontAwesomeIcon.ExclamationTriangle);
         }
 
-        if (ImGui.Button("将最近的陷阱位置设为忽略"))
+        if (UIMisc.M3Button("Set closest trap location as ignored"))
         {
             WPos? pos = null;
             var minDistanceSq = float.MaxValue;
@@ -84,7 +88,9 @@ abstract partial class AutoClear : ZoneModule
                 }
 
                 if (isProblematic)
+                {
                     continue;
+                }
 
                 var distanceSq = (trap - player.Position).LengthSq();
 

@@ -99,21 +99,28 @@ sealed class LunarCry(BossModule module) : Components.CastLineOfSightAOE(module,
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
         if (_knockback?.Casters.Count > 0)
+        {
             return; // resolve knockbacks first
+        }
+
         base.AddAIHints(slot, actor, assignment, hints);
     }
 
     public override void OnActorCreated(Actor actor)
     {
         if (actor.OID == (uint)OID.Icicle)
+        {
             _safePillars.Add(actor);
+        }
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
         base.OnCastStarted(caster, spell);
         if (spell.Action.ID == (uint)AID.PillarPierce)
+        {
             _safePillars.Remove(caster);
+        }
     }
 }
 
@@ -162,7 +169,10 @@ sealed class AgeOfEndlessFrost(BossModule module) : Components.GenericRotatingAO
         if (_rotation.Count == 6 && _increment != default)
         {
             for (var i = 0; i < 6; ++i)
+            {
                 Sequences.Add(new(_shape, _pos, _rotation[i], _increment, _activation, 2f, 7));
+            }
+
             _rotation.Clear();
             _increment = default;
         }
@@ -192,7 +202,9 @@ sealed class AgeOfEndlessFrost(BossModule module) : Components.GenericRotatingAO
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID is (uint)AID.AgeOfEndlessFrostFirstAOE or (uint)AID.AgeOfEndlessFrostRestAOE)
+        {
             AdvanceSequence(spell.LocXZ, spell.Rotation, WorldState.CurrentTime);
+        }
     }
 }
 

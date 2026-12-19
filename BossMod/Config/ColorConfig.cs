@@ -1,9 +1,12 @@
+using Dalamud.Interface;
+
 namespace BossMod;
 
 [ConfigDisplay(Name = "配色方案", Order = -1)]
 public sealed class ColorConfig : ConfigNode
 {
-    [PropertyDisplay("场地: 背景")]
+    [SectionStart("Arena", icon: FontAwesomeIcon.Bullseye)]
+    [PropertyDisplay("Arena: background")]
     public Color ArenaBackground = new(0xc00f0f0f);
 
     [PropertyDisplay("场地: 边框")]
@@ -28,10 +31,7 @@ public sealed class ColorConfig : ConfigNode
     [PropertyDisplay("场地: 非敌人的重要物件（不可选中的连线源、可交互物体等）")]
     public Color ArenaObject = new(0xff0080ff);
 
-    [PropertyDisplay("场地: 玩家角色")]
-    public Color ArenaPC = new(0xff00ff00);
-
-    [PropertyDisplay("场地: 陷阱")]
+    [PropertyDisplay("Arena: trap")]
     public Color ArenaTrap = new(0x80000080);
 
     [PropertyDisplay("场地: 光照")]
@@ -49,7 +49,13 @@ public sealed class ColorConfig : ConfigNode
     [PropertyDisplay("场地: 其他")]
     public Color[] ArenaOther = [new(0xffff0080), new(0xff8080ff), new(0xff80ff80), new(0xffff8040), new(0xff40c0c0), new(0x40008080), new(0xffffff00), new(0xffff8000), new(0xffffa080)];
 
-    [PropertyDisplay("场地: 重要玩家（机制相关）")]
+    [PropertyDisplay("Outlines and shadows")]
+    public Color Shadows = new(0xFF000000);
+
+    [PropertyDisplay("Arena: player character")]
+    public Color ArenaPC = new(0xff00ff00);
+
+    [PropertyDisplay("Arena: interesting player, important for a mechanic")]
     public Color ArenaPlayerInteresting = new(0xffc0c0c0);
 
     [PropertyDisplay("场地: 普通/无关玩家（可根据设置被职能颜色覆盖）")]
@@ -76,10 +82,7 @@ public sealed class ColorConfig : ConfigNode
     [PropertyDisplay("场地: 普通/无关 焦点目标")]
     public Color ArenaPlayerGenericFocus = Color.FromComponents(0, 255, 255);
 
-    [PropertyDisplay("轮廓和阴影")]
-    public Color Shadows = new(0xFF000000);
-
-    [PropertyDisplay("场景标记A")]
+    [PropertyDisplay("Waymark: A")]
     public Color WaymarkA = new(0xff964ee5);
 
     [PropertyDisplay("场景标记B")]
@@ -118,7 +121,8 @@ public sealed class ColorConfig : ConfigNode
     [PropertyDisplay("身位颜色")]
     public Color[] PositionalColors = [new(0xff00ff00), new(0xff0000ff), new(0xffffffff), new(0xff00ffff)];
 
-    [PropertyDisplay("规划器: 背景")]
+    [SectionStart("Cooldown planner", icon: FontAwesomeIcon.CalendarAlt)]
+    [PropertyDisplay("Planner: background")]
     public Color PlannerBackground = new(0x80362b00);
 
     [PropertyDisplay("规划器: 背景高亮")]

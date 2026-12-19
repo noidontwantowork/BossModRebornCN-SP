@@ -36,27 +36,24 @@ public static class AOEIPC
         }
     }
 
-    public static string CollectActiveAOEs(BossModuleManager bossmod)
+    internal static string CollectActiveAOEs(BossModule module, Actor pc)
     {
-        var module = bossmod.ActiveModule;
-        if (module == null)
-        {
-            return "[]";
-        }
-
         var result = new List<AOEIPCDto>(16);
-        var player = Service.ObjectTable.LocalPlayer;
-        var defaultY = player?.Position.Y ?? 0f;
+        var defaultY = module.Arena.ExternalZoneHeight(module.ResolveArenaProjectionLayer(pc), pc.PosRot.Y);
 
-        // zones explicitly drawn by the active module this frame
-        foreach (var zone in MiniArena.DrawnZones)
+        // zones the active module draws this frame: the drawing is replayed with rendering suppressed,
+        // so every zone is captured with the real height of the floor it belongs to
+        foreach (var zone in module.CaptureExternalZones(0, pc))
         {
-            var dto = ConvertZone(zone, defaultY);
+            var dto = ConvertZone(zone);
             if (dto != null)
             {
                 result.Add(dto);
             }
         }
+
+        // zones coming from components below are deduplicated against the captured ones only
+        var capturedCount = result.Count;
 
         var components = module.Components;
         var count = components.Count;
@@ -72,14 +69,15 @@ public static class AOEIPC
             }
             foreach (var stack in stackSpread.Stacks)
             {
-                if (stackSpread.IncludeDeadTargets || !stack.Target.IsDead)
+                var layer = stack.ResolveArenaProjectionLayer(module);
+                if ((stackSpread.IncludeDeadTargets || !stack.Target.IsDead) && MatchesFloor(layer, stack.RestrictToArenaProjectionLayer))
                 {
                     result.Add(new AOEIPCDto
                     {
                         ShapeType = (int)AOEIPCShapeType.Stack,
                         OriginX = stack.Target.Position.X,
                         OriginZ = stack.Target.Position.Z,
-                        OriginY = defaultY,
+                        OriginY = TargetHeight(stack.Target, layer),
                         Rotation = 0f,
                         P1 = stack.Radius,
                         IsDanger = true,
@@ -89,14 +87,15 @@ public static class AOEIPC
             }
             foreach (var spread in stackSpread.Spreads)
             {
-                if (stackSpread.IncludeDeadTargets || !spread.Target.IsDead)
+                var layer = spread.ResolveArenaProjectionLayer(module);
+                if ((stackSpread.IncludeDeadTargets || !spread.Target.IsDead) && MatchesFloor(layer, spread.RestrictToArenaProjectionLayer))
                 {
                     result.Add(new AOEIPCDto
                     {
                         ShapeType = (int)AOEIPCShapeType.Spread,
                         OriginX = spread.Target.Position.X,
                         OriginZ = spread.Target.Position.Z,
-                        OriginY = defaultY,
+                        OriginY = TargetHeight(spread.Target, layer),
                         Rotation = 0f,
                         P1 = spread.Radius,
                         IsDanger = true,
@@ -118,46 +117,39 @@ public static class AOEIPC
             var isStack = baitAway is GenericBaitStack;
             foreach (var bait in baitAway.ActiveBaits)
             {
-                var origin = (baitAway.CenterAtTarget ? bait.Target : bait.Source).Position + bait.Offset;
-                if (isStack)
+                var layer = bait.ResolveArenaProjectionLayer(module);
+                if (!MatchesFloor(layer, bait.RestrictToArenaProjectionLayer))
                 {
-                    switch (bait.Shape)
-                    {
-                        case AOEShapeCircle circle:
-                            result.Add(new AOEIPCDto
-                            {
-                                ShapeType = (int)AOEIPCShapeType.Stack,
-                                OriginX = origin.X,
-                                OriginZ = origin.Z,
-                                OriginY = defaultY,
-                                P1 = circle.Radius,
-                                IsDanger = true,
-                                Batch = batch,
-                            });
-                            break;
-                        case AOEShapeRect rect:
-                            result.Add(new AOEIPCDto
-                            {
-                                ShapeType = (int)AOEIPCShapeType.FriendlyRect,
-                                OriginX = origin.X,
-                                OriginZ = origin.Z,
-                                OriginY = defaultY,
-                                Rotation = (bait.Rotation + rect.DirectionOffset).Rad,
-                                P1 = rect.LengthFront,
-                                P2 = rect.HalfWidth,
-                                P3 = rect.LengthBack,
-                                IsDanger = true,
-                                Batch = batch,
-                            });
-                            break;
-                        default:
-                            AddConvertedShape(result, bait.Shape, origin, bait.Rotation, defaultY, batch);
-                            break;
-                    }
+                    continue;
                 }
-                else
+                var origin = (baitAway.CenterAtTarget ? bait.Target : bait.Source).Position + bait.Offset;
+                var dto = ConvertShape(bait.Shape, origin, bait.Rotation, module.Arena.ExternalZoneHeight(layer, defaultY));
+                if (dto == null)
                 {
-                    AddConvertedShape(result, bait.Shape, origin, bait.Rotation, defaultY, batch);
+                    continue;
+                }
+                dto.Batch = batch;
+                var capturedIndex = FindCapturedZone(result, capturedCount, dto);
+                if (isStack && capturedIndex >= 0)
+                {
+                    // the module already drew the stack zone itself, just mark it as a friendly stack
+                    result[capturedIndex].IsFriendly = true;
+                    result[capturedIndex].IsDanger = true;
+                }
+                else if (isStack)
+                {
+                    dto.IsFriendly = true;
+                    dto.ShapeType = (AOEIPCShapeType)(byte)dto.ShapeType switch
+                    {
+                        AOEIPCShapeType.Rect => (int)AOEIPCShapeType.FriendlyRect,
+                        AOEIPCShapeType.Circle => (int)AOEIPCShapeType.Stack,
+                        _ => dto.ShapeType,
+                    };
+                    result.Add(dto);
+                }
+                else if (capturedIndex < 0)
+                {
+                    result.Add(dto);
                 }
             }
         }
@@ -175,13 +167,18 @@ public static class AOEIPC
             {
                 continue;
             }
+            var layer = module.ResolveTargetArenaProjectionLayer(tgt, tankbuster.ArenaProjectionLayer, tankbuster.RestrictToArenaProjectionLayer);
+            if (!MatchesFloor(layer, tankbuster.RestrictToArenaProjectionLayer))
+            {
+                continue;
+            }
             var origin = tankbuster.OriginAtTarget ? tgt.Position : src.Position;
             var rotation = tankbuster.OriginAtTarget ? default : Angle.FromDirection(tgt.Position - src.Position);
-            var dto = ConvertShape(tankbuster.Shape, origin, rotation, defaultY);
+            var dto = ConvertShape(tankbuster.Shape, origin, rotation, module.Arena.ExternalZoneHeight(layer, defaultY));
             if (dto != null)
             {
                 dto.Batch = batch;
-                if (!AlreadyInDrawnZones(dto))
+                if (FindCapturedZone(result, capturedCount, dto) < 0)
                 {
                     result.Add(dto);
                 }
@@ -189,41 +186,41 @@ public static class AOEIPC
         }
 
         // knockback pushes of the local player, reported as directional vectors
-        var localPlayer = module.WorldState.Party.Player();
-        if (localPlayer != null)
+        batch = 0;
+        for (var i = 0; i < count; ++i)
         {
-            batch = 0;
-            for (var i = 0; i < count; ++i)
+            ++batch;
+            if (components[i] is not GenericKnockback knockback)
             {
-                ++batch;
-                if (components[i] is not GenericKnockback knockback)
+                continue;
+            }
+            var movements = knockback.CalculateMovements(0, pc);
+            var movesCount = movements.Count;
+            for (var j = 0; j < movesCount; ++j)
+            {
+                var (from, to) = movements[j];
+                var dir = to - from;
+                var len = dir.Length();
+                if (len < 0.1f)
                 {
                     continue;
                 }
-                var movements = knockback.CalculateMovements(0, localPlayer);
-                var movesCount = movements.Count;
-                for (var j = 0; j < movesCount; ++j)
+                result.Add(new AOEIPCDto
                 {
-                    var (from, to) = movements[j];
-                    var dir = to - from;
-                    var len = dir.Length();
-                    if (len < 0.1f)
-                    {
-                        continue;
-                    }
-                    result.Add(new AOEIPCDto
-                    {
-                        ShapeType = (int)AOEIPCShapeType.Knockback,
-                        OriginX = from.X,
-                        OriginZ = from.Z,
-                        OriginY = defaultY,
-                        Rotation = Angle.FromDirection(dir).Rad,
-                        P1 = len,
-                        Batch = batch,
-                    });
-                }
+                    ShapeType = (int)AOEIPCShapeType.Knockback,
+                    OriginX = from.X,
+                    OriginZ = from.Z,
+                    OriginY = defaultY,
+                    Rotation = Angle.FromDirection(dir).Rad,
+                    P1 = len,
+                    Batch = batch,
+                });
             }
         }
+
+        // consumers cannot do anything sensible with broken geometry, so it is dropped here
+        result.RemoveAll(dto => !float.IsFinite(dto.OriginX) || !float.IsFinite(dto.OriginY) || !float.IsFinite(dto.OriginZ)
+            || !float.IsFinite(dto.Rotation) || !float.IsFinite(dto.P1) || !float.IsFinite(dto.P2) || !float.IsFinite(dto.P3));
 
         var sig = string.Join(",", result.Select(d => $"{(AOEIPCShapeType)(byte)d.ShapeType}@({d.OriginX:0},{d.OriginZ:0}){(d.IsDanger ? "*" : "")}"));
         if (result.Count != _lastSentCount || sig != _lastSentSig)
@@ -235,33 +232,36 @@ public static class AOEIPC
 
         return JsonSerializer.Serialize(result);
 
-        void AddConvertedShape(List<AOEIPCDto> list, AOEShape shape, WPos origin, Angle rotation, float y, int zoneBatch)
-        {
-            var dto = ConvertShape(shape, origin, rotation, y);
-            if (dto != null)
-            {
-                dto.Batch = zoneBatch;
-                if (!AlreadyInDrawnZones(dto))
-                {
-                    list.Add(dto);
-                }
-            }
-        }
+        bool MatchesFloor(int? mechanicLayer, bool? restrict) => module.ActorMatchesArenaProjectionLayer(pc, mechanicLayer, restrict);
 
-        bool AlreadyInDrawnZones(AOEIPCDto dto) => MiniArena.DrawnZones.Any(z =>
-            z.Batch == dto.Batch && z.Shape == dto.ShapeType
-            && MathF.Abs(z.Origin.X - dto.OriginX) < 0.01f && MathF.Abs(z.Origin.Z - dto.OriginZ) < 0.01f
-            && MathF.Abs(z.P1 - dto.P1) < 0.01f && MathF.Abs(z.P2 - dto.P2) < 0.01f);
+        float TargetHeight(Actor target, int? layer) => module.Arena.ExternalZoneHeight(layer, target.PosRot.Y);
     }
 
-    private static AOEIPCDto? ConvertZone(in MiniArena.DrawnZone zone, float defaultY)
+    // returns the index of an already captured zone with the same geometry, so that component zones do not duplicate the drawn ones
+    private static int FindCapturedZone(List<AOEIPCDto> list, int count, AOEIPCDto dto)
+    {
+        for (var i = 0; i < count; ++i)
+        {
+            var other = list[i];
+            if (other.Batch == dto.Batch && other.ShapeType == dto.ShapeType
+                && MathF.Abs(other.OriginX - dto.OriginX) < 0.01f && MathF.Abs(other.OriginY - dto.OriginY) < 0.01f && MathF.Abs(other.OriginZ - dto.OriginZ) < 0.01f
+                && MathF.Abs(other.P1 - dto.P1) < 0.01f && MathF.Abs(other.P2 - dto.P2) < 0.01f && MathF.Abs(other.P3 - dto.P3) < 0.01f
+                && MathF.Abs(MathF.IEEERemainder(other.Rotation - dto.Rotation, MathF.PI * 2f)) < 0.001f)
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static AOEIPCDto? ConvertZone(in MiniArena.DrawnZone zone)
     {
         var dto = new AOEIPCDto
         {
             ShapeType = zone.Shape,
             OriginX = zone.Origin.X,
             OriginZ = zone.Origin.Z,
-            OriginY = defaultY,
+            OriginY = zone.OriginY,
             Rotation = zone.Rotation.Rad,
             IsDanger = zone.IsDanger,
             IsFriendly = zone.IsFriendly,

@@ -1,4 +1,4 @@
-﻿namespace BossMod.Dawntrail.Savage.M05SDancingGreen;
+namespace BossMod.Dawntrail.Savage.M05SDancingGreen;
 
 sealed class LetsDance(BossModule module) : Components.GenericAOEs(module)
 {
@@ -112,7 +112,9 @@ sealed class LetsDanceRemix(BossModule module) : Components.GenericAOEs(module)
                 sb.Append(shapeHint);
 
                 if (i < count - 1)
+                {
                     sb.Append(" -> ");
+                }
             }
             hints.Add(sb.ToString());
         }

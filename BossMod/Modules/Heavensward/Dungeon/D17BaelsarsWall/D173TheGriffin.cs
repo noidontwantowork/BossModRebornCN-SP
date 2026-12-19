@@ -1,4 +1,4 @@
-namespace BossMod.Heavensward.Dungeon.D17BaelsarsWall.D173TheGriffin;
+﻿namespace BossMod.Heavensward.Dungeon.D17BaelsarsWall.D173TheGriffin;
 
 public enum OID : uint
 {
@@ -49,9 +49,15 @@ class RestraintCollar(BossModule module) : BossComponent(module)
     {
         var fetters = chaintarget?.FindStatus((uint)SID.Fetters) != null;
         if (fetters)
+        {
             chainsactive = true;
+        }
+
         if (fetters && !chained)
+        {
             chained = true;
+        }
+
         if (chaintarget != null && !fetters && !casting)
         {
             chained = false;
@@ -63,9 +69,13 @@ class RestraintCollar(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (chaintarget != null && !chainsactive)
+        {
             hints.Add($"{chaintarget.Name} is about to be fettered!");
+        }
         else if (chaintarget != null && chainsactive)
+        {
             hints.Add($"Destroy fetters on {chaintarget.Name}!");
+        }
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -73,7 +83,9 @@ class RestraintCollar(BossModule module) : BossComponent(module)
         var collar = Module.Enemies((uint)OID.RestraintCollar);
         var ironchain = collar.Count != 0 ? collar[0] : null;
         if (ironchain != null && ironchain.IsTargetable && !ironchain.IsDead)
+        {
             hints.AddForbiddenZone(new SDInvertedCircle(ironchain.Position, ironchain.HitboxRadius + 2.6f));
+        }
     }
 
     public override void OnEventIcon(Actor actor, uint iconID, ulong targetID)
@@ -88,30 +100,40 @@ class RestraintCollar(BossModule module) : BossComponent(module)
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == (uint)AID.RestraintCollar)
+        {
             casting = false;
+        }
     }
 }
 
 class BigBoot(BossModule module) : Components.GenericKnockback(module, (uint)AID.BigBoot, stopAtWall: true)
 {
     private Actor? _target;
+    private readonly Knockback[] _oneKnockback = new Knockback[1];
     public override ReadOnlySpan<Knockback> ActiveKnockbacks(int slot, Actor actor)
     {
         if (_target != null && _target == actor)
-            return new Knockback[1] { new(Module.PrimaryActor.Position, 15f, ignoreImmunes: true) };
+        {
+            _oneKnockback[0] = new(Module.PrimaryActor.Position, 15f, ignoreImmunes: true);
+            return _oneKnockback;
+        }
         return [];
     }
 
     public override void OnEventIcon(Actor actor, uint iconID, ulong targetID)
     {
         if (iconID == (uint)IconID.Knockback)
+        {
             _target = actor;
+        }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID == (uint)AID.BigBoot)
+        {
             _target = null;
+        }
     }
 }
 
@@ -125,14 +147,22 @@ class Corrosion(BossModule module) : Components.GenericAOEs(module)
         var blades = Module.Enemies((uint)OID.BladeOfTheGriffin);
         var countB = blades.Count;
         if (countB == 0)
+        {
             return [];
+        }
+
         var aoes = CollectionsMarshal.AsSpan(_aoes);
         if (countB < 9)
+        {
             return aoes;
+        }
+
         for (var i = 0; i < countB; ++i)
         {
             if (blades[i].IsDead)
+            {
                 return aoes;
+            }
         }
 
         return [];
@@ -141,7 +171,9 @@ class Corrosion(BossModule module) : Components.GenericAOEs(module)
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == (uint)AID.Corrosion)
+        {
             _aoes.Add(new(circle, spell.LocXZ, default, Module.CastFinishAt(spell), actorID: caster.InstanceID));
+        }
     }
 
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
@@ -179,11 +211,12 @@ class D173TheGriffinStates : StateMachineBuilder
             .ActivateOnEnter<SanguineBlade>()
             .ActivateOnEnter<ClawOfTheGriffin>()
             .ActivateOnEnter<BeakOfTheGriffin>()
+            .ActivateOnEnter<Lionshead>()
             .ActivateOnEnter<FlashPowder>();
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "The Combat Reborn Team (Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 219, NameID = 5564)]
+[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "VeraNala (ported from upstream and modified by The Combat Reborn Team - Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 219, NameID = 5564)]
 public class D173TheGriffin(WorldState ws, Actor primary) : BossModule(ws, primary, arena.Center, arena)
 {
     private static readonly WPos[] vertices = [new(352.07f, 372.3f), new(358.25f, 373.34f), new(363.71f, 376.21f), new(367.87f, 380.41f), new(370.04f, 386.28f),

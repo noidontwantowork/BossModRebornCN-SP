@@ -1,29 +1,30 @@
 # BossModReborn 合并版（国服本地化 + 斗兽奇弈 + 博兹雅）
 
-上游项目：[FFXIV-CombatReborn/BossmodReborn](https://github.com/FFXIV-CombatReborn/BossmodReborn) —— 本版本在其 **7.5.8.13** 源码基线之上构建，再合并国服本地化、斗兽奇弈支持与博兹雅增强。上游的一切功劳归 The Combat Reborn Team 及其贡献者。
+上游项目：[FFXIV-CombatReborn/BossmodReborn](https://github.com/FFXIV-CombatReborn/BossmodReborn) —— 本版本在其 **7.5.8.21** 源码基线之上构建，再合并国服本地化、斗兽奇弈支持与博兹雅增强。上游的一切功劳归 The Combat Reborn Team 及其贡献者。
 
-以 **7.5.8.13 国服本地化版**（[NiGuangOwO/DalamudPlugins](https://github.com/NiGuangOwO/DalamudPlugins/tree/main/plugins/BossModReborn)）为本地化与独有功能基线，合入 **7.5.6.17 斗兽版**独有的「斗兽奇弈（Crucible of the Unbroken / Beastmaster）」副本支持，以及 **7.5.6.21 博兹雅版**（[duyaxxx/BossmodRebornCN](https://github.com/duyaxxx/BossmodRebornCN)，分支 `codex/bzy-ce-fate-updates`）对南方博兹雅战线 / 扎杜诺尔高原的机制绘制与 AI 避让增强，产出一个可直接被卫月（Dalamud）加载的插件。
+以 **7.5.8.19 国服本地化版**（[NiGuangOwO/DalamudPlugins](https://github.com/NiGuangOwO/DalamudPlugins/tree/main/plugins/BossModReborn)）为本地化与独有功能基线，合入 **7.5.6.17 斗兽版**独有的「斗兽奇弈（Crucible of the Unbroken / Beastmaster）」副本支持，以及 **7.5.6.21 博兹雅版**（[duyaxxx/BossmodRebornCN](https://github.com/duyaxxx/BossmodRebornCN)，分支 `codex/bzy-ce-fate-updates`）对南方博兹雅战线 / 扎杜诺尔高原的机制绘制与 AI 避让增强，产出一个可直接被卫月（Dalamud）加载的插件。
+
+完整汉化方案见 [`汉化方案.md`](汉化方案.md)。
 
 ## 产物
 
 | 文件 | 说明 |
 | --- | --- |
-| `BossModReborn.dll` | 主插件（约 105 MB，内嵌 456 个资源：字体、着色器、寻路障碍图） |
-| `BossModReborn.json` | 插件清单（`InternalName` = `BossModReborn`，`AssemblyVersion` = `7.5.8.13`） |
+| `BossModReborn.dll` | 主插件（约 108 MB，内嵌字体、着色器、寻路障碍图与 `BossMod.Localization.*.json` 本地化资源） |
+| `BossModReborn.json` | 插件清单（`InternalName` = `BossModReborn`，`AssemblyVersion` = `7.5.8.21`） |
 | `BossModReborn.pdb` | 调试符号（可选，便于异常栈定位） |
-| `RebornMaterial.dll` | UI 材质依赖（RebornMaterial 7.5.8.7） |
-| `DefaultRotationPresets.json` | 自动循环默认预设 |
-| `RebornPresets.json` | 附加预设 |
+| `RebornMaterial.dll` | UI 材质依赖（RebornMaterial 7.5.8.22，与上游 7.5.8.21 一致） |
+| `RebornPresets.json` | 附加预设（上游 7.5.8.19 起移除 `DefaultRotationPresets.json`） |
 
-安装：卫月 → 设置 → 插件 → 第三方插件，填入仓库链接 `https://raw.githubusercontent.com/noidontwantowork/BossModRebornCN-SP/main/pluginmaster.json` ，即可在插件列表看到「BossMod Reborn」。
+安装：卫月 → 设置 → 插件 → 第三方插件，填入仓库链接 `https://raw.githubusercontent.com/noidontwantowork/DalamudPlugins/main/pluginmaster.json` ，即可在插件列表看到「BossMod Reborn」。
 
-打包好的插件 zip（21,386,435 B，与 `dist/` 内文件一致）：`https://raw.githubusercontent.com/noidontwantowork/BossModRebornCN-SP/main/dist/BossModRebornCN-SP-7.5.8.2.zip`
+打包好的插件 zip 随 Release 附件发布：`https://github.com/noidontwantowork/BossModRebornCN-SP/releases`
 
 ## 合并内容
 
-### 1. 斗兽奇弈模块（来自 7.5.6.17 斗兽版）
+### 1. 斗兽奇弈模块（7.5.6.17 斗兽版移植 → 7.5.8.15 起采用上游原生实现）
 
-- `BossMod\Modules\Dawntrail\Foray\Crucible\`：38 个文件，XBMB01–XBMB45 共 45 个副本模块及全部机制组件（CrucibleArena / CrucibleSpells / CrucibleOIDResolver / CrucibleEnums / High・Low 分层机制 / Lauda・Sphinx・Eye・Dragon・Gargoyle・Golem・Morbol・Owl・Taurus・Medusa・Manticore・Minotaur・Gatler・Siren・Durga・Atomos・Mindflayer・Bomb・Zu・Ymir・Catoblepas・Lahamu・Chimera・Jelly 等）。
+- `BossMod\Modules\Dawntrail\Foray\Crucible\`：38 个文件，XBMB01–XBMB45 共 45 个副本模块及全部机制组件（CrucibleArena / CrucibleSpells / CrucibleOIDResolver / CrucibleEnums / High・Low 分层机制 / Lauda・Sphinx・Eye・Dragon・Gargoyle・Golem・Morbol・Owl・Taurus・Medusa・Manticore・Minotaur・Gatler・Siren・Durga・Atomos・Mindflayer・Bomb・Zu・Ymir・Catoblepas・Lahamu・Chimera・Jelly 等）。早期由 7.5.6.17 斗兽版移植的 `Modules\Global\CrucibleOfTheUnbroken\` 已于 7.5.8.15 删除，改用上游同名实现（见第 10 节）。
 - `BossMod\Modules\Dawntrail\Foray\CriticalEngagement\ReplayValidatedCastAOEs.cs`：斗兽战斗专用的加速/回放去重 AOE 基类（`ReplayValidatedCastAOEs` / `ReplayValidatedOppositeAOEs`），Crucible 组件全部继承自它。
 
 ### 2. 为支撑上述模块补齐的运行时 API
@@ -218,9 +219,50 @@ public RelSimplifiedComplexPolygon ClipCone(WDir centerOffset, float innerRadius
 
 新增依赖：`RebornMaterial` 7.5.8.7、`TerraFX.Interop.Windows` 10.0.28000（与上游 7.5.8.13 的 `csproj` 一致），随附 `RebornMaterial.dll` 387 072 B 与国服版同源。
 
+### 10. 升级到上游 7.5.8.15
+
+以上游 `FFXIV-CombatReborn/BossmodReborn` 标签 `7.5.8.15` 与国服本地化版 7.5.8.15 为新基线（7.5.8.13 → 7.5.8.15），三方合并（基线 7.5.8.13、新上游 7.5.8.15、本合并树）：
+
+- 冲突文件按类型分别处理：博兹雅 CE / FATE、斗兽奇弈、框架层（`AIConfig` / `AIManager` / `AIBehaviour` / `AIManagementWindow` / `AIHintsBuilder`）等逐项对齐上游新结构，再把本树的独有功能与中文化回灌进去。
+- **斗兽奇弈（Crucible of the Unbroken）改为直接采用上游原生实现**：上游 7.5.8.15 已自带 `Modules/Dawntrail/Foray/Crucible/`（38 个文件、45 个 `XBMB01–45` 模块，`Category = CrucibleOfTheUnbroken`、`GroupType = CrucibleOfTheUnbroken`、`GroupID = 1088…1092`，机制拆分更细、`XBMBattles.cs` 52 271 B，中文提示 11 885 字，数据源为「斗兽技能机制资料.xlsx」）。因此删除旧的 `Modules/Global/CrucibleOfTheUnbroken/`（43 个文件：45 个 XBMB 早期版 + 41 个棋盘子模块）。
+  - 理由：两套模块使用相同的 `(GroupType, GroupID, NameID)` 键，共存会触发 33 对 `BMSG005` 重复注册警告，且运行时按注册顺序只保留第一套（行为不确定）。上游的 `NameID` 已校正为官方 `BNpcName` 行号（旧移植为早期占位值），并且不再保留独立棋子类，`BoneBishop` 等棋子的机制已并入对应的 `XBMB` 模块。
+  - 删除后构建 **0 警告 0 错误**，此前 33 条 `BMSG005` 全部消失。
+- 国服本地化回灌（按上游 7.5.8.15 新增文案逐条补齐）：`Config/ConfigUI.cs`（`自动移动命令：`）、`AI/AIManager.cs`（`/bmrai` 帮助表 36 条中文）、`AI/AIControls.cs`（`自动移动`、`AI 自动循环预设`）、`AI/AIConfig.cs`（远近战拆分字段的中文 `PropertyDisplay`）、`AI/AIManagementWindow.cs`（全中文界面）、`RebornUI/Settings/SettingsLayout.cs`（`提示预览`、「仅身位」横幅）、`RebornUI/Settings/SettingsWindow.Commands.cs`（命令卡标题 `自动移动`）、`BossModule/BossModuleConfig.cs`（`雷达窗口透明背景`、`提示文字加粗`、`文字描边`）、`Modules/Endwalker/Ultimate/DSW2/DSW2Config.cs`（3 条策略项）。
+
+以下为本版保留的国服/斗兽/博兹雅独有内容（逐项核验仍在）：
+
+| 特性 | 位置 | 状态 |
+| --- | --- | --- |
+| 近战/远程到目标最大距离拆分 | `AI/AIConfig.cs` 的 `MaxDistanceToTargetMelee` / `MaxDistanceToTargetRanged` / `GetMaxDistanceToTarget(Role)` | 保留（上游只有单一 `MaxDistanceToTarget`） |
+| `/bmrai maxdistancetargetmelee`・`ranged` 命令 | `AI/AIManager.cs` | 保留（`MAXDISTANCETARGET` 双写两者） |
+| 一次性选敌保持 | `AI/AIBehaviour.cs` 的 `hints.PreserveTarget` | 保留 |
+| 强制行军预判接进 AI 移动 | `hints.ForcedMarchImminent` | 保留 |
+| AEAssist 联动 | `BossModule/AIHintsBuilder.cs` 的 `_ae` | 保留 |
+| AOE 广播 IPC | `BossModule/BossModule.cs` 的 `CaptureExternalZones` / `DrawArenaMechanics` | 保留 |
+| 场地裁剪绘制 | `BossModule/ArenaBounds.cs` 的 `ClipCone` 等 | 保留 |
+| 博兹雅 2 CE + 2 遭遇战 | `CE43OnSerpentsWings` / `CE61LeanMeanMagitekMachines` / `ImAMechanicalMan` / `OfSteelAndFlame` | 保留 |
+| 博兹雅 CE 机制增强 | `CE11` / `CE13` / `CE21` / `CE22` / `CE23` / `CE32` / `CE42` / `CE53` / `CE54` / `CE64` | 保留 |
+| 危命任务动态场地 | `BossModule/SimpleBossModule.cs` 的 `OpenWorldFate` | 保留 |
+| 深想战 / 帝国湖岸堡攻城战 / 旗舰达尔里阿达号 等译名 | `Config/ModuleViewer.cs` | 保留 |
+
+### 11. 升级到上游 7.5.8.21（国服 7.5.8.19 本地化）
+
+以上游 `FFXIV-CombatReborn/BossmodReborn` 标签 `7.5.8.21` 与国服本地化版 7.5.8.19 为新基线（7.5.8.15 → 7.5.8.21），三方合并（基线 7.5.8.15、新上游 7.5.8.21、本合并树）：
+
+- 上游 7.5.8.15 → 7.5.8.19 完成目录大重构：`BossMod/AI`、`BossModule`、`RebornUI`、`Framework` 等整合为 `Automation/`、`Encounters/`、`Rendering/`、`Plugin/`、`UI/` 等新目录；并按 `git diff -M` 的重命名映射迁移本合并树的全部历史功能。
+- 上游 7.5.8.21 引入 `Loc` 本地化系统：`BossMod/Localization/Loc.cs`、`Localization/*.json`、`BossMod.SourceGen/LocalizationKeys.cs`、`Localization/Export.cs`。源码中的 `Loc.T/F/N` 参数与 `ConfigDisplay`/`PropertyDisplay` 等文本保持英文 key，中文翻译统一放在 `Localization/zh-Hans.json`。本轮合并版 `en.json` 与 `zh-Hans.json` 均为 1599 个 key，键集完全一致、无缺失。
+- 保留全部历史合并内容与中文：AEAssist 联动、AOE.Active 广播 IPC、PalacePal 陷阱刷新 + 自动万化药、回放记忆、斗兽奇弈（上游原生 `Modules/Dawntrail/Foray/Crucible/`）、博兹雅新增 2 CE + 2 遭遇战与 10 个 CE 增强、4 个黎明之途 FATE 增强、危命任务动态场地、`PreserveTarget`/`ClearTargetID`/`DesiredFacing`/`ForcedMarchImminent`/`LockedFacing`、`MinMaturity = WIP` 等；近战/远程最大距离拆分改为上游 7.5.8.21 的 `DistanceThresholds` / `TargetDistanceRange`（保留旧配置 `MinDistance`、`MaxDistanceToTarget` 迁移）。
+- 针对本轮用户指出的漏翻逐项补齐（优先国服 7.5.8.19 译法）：
+  - 导航栏 `Colors` → **颜色**、`Replays` → **回放**；
+  - 「支持的战斗」：`Global` → **通用**、`Uncategorized` → **未分类**（`ModuleViewer.EnsureInitialized` 中自定义）；
+  - `Replay Management` → **回放管理**、`Replay settings` → **回放设置**、`Supported fights` → **支持的战斗**；
+  - **整个 Replays 界面**：`ReplayDetailsWindow`、`ReplayTimelineWindow`、`ReplayRadarWindow`、`EventFeed`、`ColumnPlayerActions`、`ColumnPlayerDetails`、`ColumnPlayerGauge`、`ColumnEnemiesDetails`、`IPCList`、`OpList`、`ReplayLibrary`、`ReplayManagementWindow`、`ReplayManager`、`ReplayUploader`、`AnalysisManager`、`ReplayRecorder` 中硬编码英文已汉化并复查（`_work/replay_ui_extract.py` 仅剩品牌名、协议标识与已含中文的条目）。
+- 版本号同步为 **7.5.8.21**（csproj `Version`/`AssemblyVersion`、`manifest.json`、DalamudPlugins 仓库 `pluginmaster.json` 中的 BossModReborn 条目）；BossModRebornCN-SP 仓库不再保留 `pluginmaster.json`。
+- Release 构建 0 警告 0 错误。完整汉化流程见 [`汉化方案.md`](汉化方案.md)。
+
 ## 版本号说明
 
-插件版本为 **7.5.8.13**（与国服本地化版号保持一致），`BossModReborn.json` 的 `AssemblyVersion` 与 DLL 的 `AssemblyVersion` / `FileVersion` / `ProductVersion` 全部为 `7.5.8.13`。
+插件版本为 **7.5.8.21**（跟随上游源码基线；本地化对齐国服 7.5.8.19），`BossModReborn.json` 的 `AssemblyVersion` 与 DLL 的 `AssemblyVersion` / `FileVersion` / `ProductVersion` 全部为 `7.5.8.21`。
 
 卫月的 `PluginManifest.AssemblyVersion` 是 `System.Version` 类型，最多 4 段，因此不能使用 `7.5.8.1.1` 这类五段版本号（清单反序列化阶段会抛异常导致插件无法加载；MSBuild 的 `<Version>` 同样只接受 4 段，写成 5 段会让 NuGet 还原静默失败）。
 
@@ -234,7 +276,7 @@ public RelSimplifiedComplexPolygon ClipCone(WDir centerOffset, float innerRadius
 
 结果：45 个斗兽模块按盘分成 5 组，全部显示在「驯兽师」栏目下。
 
-### 与棋盘子模块合并成同一批分组
+### 与棋盘子模块合并成同一批分组（7.5.8.13 及更早的历史说明）
 
 棋盘子模块（`Modules\Global\CrucibleOfTheUnbroken\` 下 41 个模块）原本不写 `Expansion`，由 SourceGen 按命名空间第二层推断成 `Expansion.Global`（值 6）。而 `ModuleViewer` 的分组键是 `(expansion, category, groupId)`，于是同样 5 个 CFC 行被拆成两批共 10 个分组；又因为 `EnsureInitialized` 只对 `RealmReborn…Dawntrail` 调用过 `Customize(Expansion…)`，`Expansions[6].icon == 0`，这批分组的行首扩展图标显示为「？」。
 
@@ -254,8 +296,8 @@ public RelSimplifiedComplexPolygon ClipCone(WDir centerOffset, float innerRadius
 
 ## 已知行为
 
-- XBMB01–45 与 `Global\CrucibleOfTheUnbroken`（棋子棋盘）共用 `PrimaryActorOID`。`BossModuleRegistry` 采用先注册者胜，生成注册表的顺序为 `Dawntrail` 先于 `Global`，**运行时由 XBMB 模块接管**，与 7.5.6.17 斗兽版行为一致。编译期会因此产生 32 对 `BMSG005` 警告，属预期。
-- `RebornMaterial.dll` 与上游 7.5.8.13 的 `csproj` 引用一致（`RebornMaterial 7.5.8.7`，387 072 B），与国服版随附文件同源。
+- 从 7.5.8.15 起斗兽奇弈由上游原生实现（`Modules/Dawntrail/Foray/Crucible/`）独占，不再有早期移植的棋盘子模块共存，**编译期 0 条 `BMSG005`**。
+- `RebornMaterial.dll` 与上游 7.5.8.21 的 `csproj` 引用一致（RebornMaterial 7.5.8.22）。
 
 ## 复现构建
 

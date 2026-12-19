@@ -1,10 +1,10 @@
-﻿namespace BossMod.Shadowbringers.Foray.CriticalEngagement.CE24PatriotGames;
+namespace BossMod.Shadowbringers.Foray.CriticalEngagement.CE24PatriotGames;
 
 public enum OID : uint
 {
     Boss = 0x2E14, // R4.5
     MagitekBartizan = 0x2F02, // R1.0
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -84,7 +84,10 @@ sealed class LightningRod(BossModule module) : Components.GenericTowers(module)
     {
         var count = Towers.Count;
         if (count == 0)
+        {
             return;
+        }
+
         var party = Module.Raid.WithSlot(true, true, true);
         var len = party.Length;
         BitMask forbidden = default;

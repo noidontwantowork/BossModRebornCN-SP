@@ -1,4 +1,4 @@
-namespace BossMod.Heavensward.Dungeon.D09SaintMociannesArboretum.D091RoseGarden;
+﻿namespace BossMod.Heavensward.Dungeon.D09SaintMociannesArboretum.D091RoseGarden;
 
 public enum OID : uint
 {
@@ -6,8 +6,8 @@ public enum OID : uint
     RoseBud = 0x1430, // R0.9
     RoseHip = 0x1431, // R1.5
     ResinVoidzone = 0x1E9E38, // R0.5
-    Helper2 = 0x14C6,
-    Helper1 = 0x14C5
+    Helper2 = 0x14C6, // R=0.500
+    Helper1 = 0x14C5 // R=0.500
 }
 
 public enum AID : uint
@@ -210,7 +210,9 @@ sealed class ResinVoidzone(BossModule module) : Components.Voidzone(module, 5f, 
         var enemies = module.Enemies((uint)OID.ResinVoidzone);
         var count = enemies.Count;
         if (count == 0)
+        {
             return [];
+        }
 
         var voidzones = new Actor[count];
         var index = 0;
@@ -218,13 +220,13 @@ sealed class ResinVoidzone(BossModule module) : Components.Voidzone(module, 5f, 
         {
             var z = enemies[i];
             if (z.EventState != 7)
+            {
                 voidzones[index++] = z;
+            }
         }
         return voidzones[..index];
     }
 }
-
-sealed class BurrFester(BossModule module) : Components.RaidwideCast(module, (uint)AID.BurrFester);
 
 sealed class D091RoseGardenStates : StateMachineBuilder
 {
@@ -234,7 +236,6 @@ sealed class D091RoseGardenStates : StateMachineBuilder
             .ActivateOnEnter<ExtremelyBadBreathRotation>()
             .ActivateOnEnter<EarthyBreath>()
             .ActivateOnEnter<ResinVoidzone>()
-            .ActivateOnEnter<BurrFester>()
             .ActivateOnEnter<ExtremelyBadBreath>()
             .ActivateOnEnter<VineProbe>();
     }

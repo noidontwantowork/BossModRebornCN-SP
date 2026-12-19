@@ -2,8 +2,8 @@
   <PropertyGroup>
     <Authors>The Combat Reborn Team / NiGuangOwO(本地化&amp;适配) / KanoNoUta(斗兽奇弈支持) / COXOIDA(博兹雅支持)</Authors>
     <Company>The Combat Reborn Team</Company>
-    <Version>7.5.8.13</Version>
-    <AssemblyVersion>7.5.8.13</AssemblyVersion>
+    <Version>7.5.8.21</Version>
+    <AssemblyVersion>7.5.8.21</AssemblyVersion>
     <Description>结合上游原版、国服本地化版、斗兽版、博兹雅版等BMR的合并构建，保留国服本地化与全部独有功能，并额外包含「斗兽奇弈（驯兽师）」和「南方博兹雅战线 / 扎杜诺尔高原」的相关副本支持。</Description>
     <Copyright></Copyright>
     <PackageProjectUrl></PackageProjectUrl>
@@ -56,8 +56,14 @@
 
   <ItemGroup>
     <PackageReference Include="DalamudPackager" Version="15.0.0" />
-    <PackageReference Include="RebornMaterial" Version="7.5.8.7" />
+    <PackageReference Include="RebornMaterial" Version="7.5.8.22" />
     <PackageReference Include="TerraFX.Interop.Windows" Version="10.0.28000" />
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <AdditionalFiles Include="..\BannedSymbols.txt" />
+    <AdditionalFiles Include="..\Localization\en.json" />
     <Reference Include="FFXIVClientStructs">
       <HintPath>$(DalamudLibPath)FFXIVClientStructs.dll</HintPath>
       <Private>false</Private>
@@ -101,12 +107,6 @@
     <ProjectReference Include="..\BossMod.SourceGen\BossMod.SourceGen.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Update="DefaultRotationPresets.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
-
 	<ItemGroup>
 		<None Update="RebornPresets.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -114,12 +114,12 @@
 	</ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Framework\Shaders\Compiled\*">
+    <EmbeddedResource Include="Rendering\Shaders\Compiled\*">
     <LogicalName>BossMod.Shaders.Compiled.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Framework\Fonts\Compiled\*">
+    <EmbeddedResource Include="Rendering\Fonts\Compiled\*">
       <LogicalName>BossMod.Fonts.Compiled.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
@@ -127,14 +127,20 @@
     <EmbeddedResource Include="Pathfinding\ObstacleMaps\*" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="RebornUI\Images\*.png">
+    <EmbeddedResource Include="UI\Images\*.png">
       <LogicalName>BossMod.RebornUI.Images.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\Localization\*.json" Exclude="..\Localization\en.json" WithCulture="false">
+      <LogicalName>BossMod.Localization.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
 
   <Target Name="CleanupOutput" AfterTargets="Build" BeforeTargets="DalamudPackage">
     <ItemGroup>
-      <_ExtraOutputFiles Include="$(OutputPath)*" Exclude="$(OutputPath)BossModReborn.*;$(OutputPath)RebornMaterial.dll;$(OutputPath)DefaultRotationPresets.json;$(OutputPath)RebornPresets.json;" />
+      <_ExtraOutputFiles Include="$(OutputPath)*" Exclude="$(OutputPath)BossModReborn.*;$(OutputPath)RebornMaterial.dll;$(OutputPath)RebornPresets.json;" />
     </ItemGroup>
     <Delete Files="@(_ExtraOutputFiles)" />
   </Target>

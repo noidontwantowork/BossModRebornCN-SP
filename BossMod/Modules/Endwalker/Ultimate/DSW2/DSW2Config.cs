@@ -120,6 +120,18 @@ public sealed class DSW2Config() : ConfigNode()
     [PropertyDisplay("P3 点数塔：优先向逆时针塔机动（而非顺时针）")]
     public bool P3DarkdragonDiveCounterPreferCCWFlex = false;
 
+    public enum P5HeavensflameStrategy
+    {
+        [PropertyDisplay("LPDU：固定形状站位")]
+        LPDU,
+
+        [PropertyDisplay("NAUR / APD：末日标记为锚点，未被标记者调整")]
+        NAUR,
+    }
+
+    [PropertyDisplay("P5 天堂之死：PlayStation 手柄标记站位")]
+    public P5HeavensflameStrategy P5HeavensflamePositions = P5HeavensflameStrategy.LPDU;
+
     public enum P6MortalVow
     {
         [PropertyDisplay("不假设任何顺序")]
@@ -134,4 +146,15 @@ public sealed class DSW2Config() : ConfigNode()
 
     [PropertyDisplay("P6 灭杀的誓言 传递顺序")]
     public P6MortalVow P6MortalVowOrder = P6MortalVow.None;
+
+    [PropertyDisplay("P6 Wroth Flames: assign a personal NAUR spread/stack position")]
+    public bool P6WrothNaurAssignments = false;
+
+    [PropertyDisplay("P6 Wroth Flames: west-to-east priority within each debuff group")]
+    [GroupDetails(["1", "2", "3", "4", "5", "6", "7", "8"])]
+    [GroupPreset("NAUR: M1 M2 R1 R2 H1 H2 MT OT", [6, 7, 4, 5, 0, 1, 2, 3])]
+    public GroupAssignmentUnique P6WrothPriority = new() { Assignments = [6, 7, 4, 5, 0, 1, 2, 3] };
+
+    [PropertyDisplay("P6 Wroth Flames: respect overhead attack and bind/ignore markers")]
+    public bool P6WrothRespectSigns = true;
 }

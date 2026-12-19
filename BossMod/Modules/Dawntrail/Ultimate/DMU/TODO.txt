@@ -1,4 +1,4 @@
-﻿P1 notes:
+P1 notes:
 // TODO improvements
 //  1. Make opener better - most likely to do with RSR, but also make the player move as close as possible to the boss?
 //  2. Make hyperdrive move the player south like the other Tankbuster

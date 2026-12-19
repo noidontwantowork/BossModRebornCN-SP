@@ -1,4 +1,4 @@
-namespace BossMod.Heavensward.Dungeon.D15Xelphatol.D151NuzalHueloc;
+﻿namespace BossMod.Heavensward.Dungeon.D15Xelphatol.D151NuzalHueloc;
 
 public enum OID : uint
 {
@@ -32,8 +32,15 @@ sealed class Airstone(BossModule module) : BossComponent(module)
 {
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        if (Module.Enemies((uint)OID.Airstone).Any(x => !x.IsDead))
-            hints.Add("Destroy the airstones to remove invincibility!");
+        var stones = Module.Enemies((uint)OID.Airstone);
+        for (var i = 0; i < stones.Count; ++i)
+        {
+            if (!stones[i].IsDead)
+            {
+                hints.Add("Destroy the airstones to remove invincibility!");
+                return;
+            }
+        }
     }
 }
 
@@ -91,7 +98,7 @@ sealed class D151NuzalHuelocStates : StateMachineBuilder
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "The Combat Reborn Team (Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 182, NameID = 5265, SortOrder = 2)]
+[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "xan (ported from upstream and modified by The Combat Reborn Team - Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 182, NameID = 5265, SortOrder = 2)]
 
 public sealed class D151NuzalHueloc : BossModule
 {

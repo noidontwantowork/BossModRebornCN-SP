@@ -23,7 +23,7 @@ sealed class FellForces(DMU module) : Components.GenericBaitStack(module)
     {
         base.AddHints(slot, actor, hints);
 
-        if (!active || NumCasts >= expectedCasts || dmuConfig.P5Strat != DMUConfig.P5Strategy.KefkaBin)
+        if (!active || NumCasts >= expectedCasts || dmuConfig.FinalPhaseStrat != DMUConfig.P5Strategy.KefkaBin)
         {
             return;
         }
@@ -40,7 +40,7 @@ sealed class FellForces(DMU module) : Components.GenericBaitStack(module)
     {
         base.DrawArenaForeground(pcSlot, pc);
 
-        if (!active || NumCasts >= expectedCasts || dmuConfig.P5Strat != DMUConfig.P5Strategy.KefkaBin)
+        if (!active || NumCasts >= expectedCasts || dmuConfig.FinalPhaseStrat != DMUConfig.P5Strategy.KefkaBin)
         {
             return;
         }
@@ -270,7 +270,10 @@ sealed class ChaoticFlood(BossModule module) : Components.SimpleAOEs(module, (ui
                         }
                     }
                     if (other == waymark)
+                    {
                         continue;
+                    }
+
                     var otherWaymark = other - Module.Center;
                     clockwise = otherWaymark.X * (waymark - Module.Center).Z - otherWaymark.Z * (waymark - Module.Center).X > 0;
                     currentDirection = (waymark - Module.Center).Normalized();
@@ -385,11 +388,14 @@ sealed class MaddeningOrchestra(DMU module) : Components.GenericBaitAway(module,
         }
 
         if (targets.Count > 3)
+        {
             targets.RemoveRange(3, targets.Count - 3);
+        }
+
         BitMask forbiddenPlayers = default;
         var party = Raid.WithSlot(true, true, true);
         var slotsValid = partyConfig.SlotsPerAssignment(Raid).Length > 0;
-        var prioValid = dmuConfig.P5MaddeningOrchestraPriority.Validate();
+        var prioValid = dmuConfig.MaddeningOrchestraPriority.Validate();
         for (var i = 0; i < party.Length; ++i)
         {
             var p = party[i];
@@ -400,7 +406,7 @@ sealed class MaddeningOrchestra(DMU module) : Components.GenericBaitAway(module,
             else if (!p.Item2.IsDead)
             {
                 var prio = slotsValid && prioValid
-                    ? dmuConfig.P5MaddeningOrchestraPriority[partyConfig[Raid.Members[p.Item1].ContentId]]
+                    ? dmuConfig.MaddeningOrchestraPriority[partyConfig[Raid.Members[p.Item1].ContentId]]
                     : p.Item1;
                 _wave2Baiters.Add((p.Item1, prio));
             }
@@ -430,7 +436,7 @@ sealed class MaddeningOrchestra(DMU module) : Components.GenericBaitAway(module,
     {
         base.DrawArenaForeground(pcSlot, pc);
 
-        if (!active || dmuConfig.P5Strat == DMUConfig.P5Strategy.P5None)
+        if (!active || dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.P5None)
         {
             return;
         }
@@ -443,7 +449,7 @@ sealed class MaddeningOrchestra(DMU module) : Components.GenericBaitAway(module,
                 return;
             }
             var assignment = partyConfig[Raid.Members[pcSlot].ContentId];
-            var spot = dmuConfig.P5Strat == DMUConfig.P5Strategy.KefkaBin
+            var spot = dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.KefkaBin
                 ? assignment switch
                 {
                     PartyRolesConfig.Assignment.MT => new WPos(95.5f, 92.0f),
@@ -495,7 +501,7 @@ sealed class MaddeningOrchestra(DMU module) : Components.GenericBaitAway(module,
     {
         base.AddHints(slot, actor, hints);
 
-        if (!active || dmuConfig.P5Strat == DMUConfig.P5Strategy.P5None)
+        if (!active || dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.P5None)
         {
             return;
         }
@@ -632,7 +638,7 @@ sealed class ChaoticHolyFlareDiffusion(BossModule module) : Components.GenericBa
     {
         base.AddHints(slot, actor, hints);
 
-        if (dmuConfig.P5Strat == DMUConfig.P5Strategy.P5None || CurrentBaits.Count == 0)
+        if (dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.P5None || CurrentBaits.Count == 0)
         {
             return;
         }
@@ -655,7 +661,7 @@ sealed class ChaoticHolyFlareDiffusion(BossModule module) : Components.GenericBa
     {
         base.DrawArenaForeground(pcSlot, pc);
 
-        if (dmuConfig.P5Strat == DMUConfig.P5Strategy.P5None || CurrentBaits.Count == 0)
+        if (dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.P5None || CurrentBaits.Count == 0)
         {
             return;
         }
@@ -784,7 +790,9 @@ sealed class Celestriad(BossModule module) : Components.GenericTowers(module)
         for (var i = 0; i < debuffs.Length; ++i)
         {
             if (debuffs[i] != Elements.NONE)
+            {
                 ++numDebuffs;
+            }
         }
         if (numDebuffs == 6)
         {
@@ -843,10 +851,13 @@ sealed class Celestriad(BossModule module) : Components.GenericTowers(module)
             var a2 = (Towers[secondIdx].Position - Arena.Center).ToAngle();
             var cw12 = (a1 - a2).Normalized().Deg;
             if (cw12 < 0f)
+            {
                 cw12 += 360f;
+            }
+
             var cwFirst = cw12 < 180f ? firstIdx : secondIdx;
             var cwSecond = cw12 < 180f ? secondIdx : firstIdx;
-            dupeIndex = dmuConfig.P5Strat == DMUConfig.P5Strategy.LPDU ? cwFirst : cwSecond;
+            dupeIndex = dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.LPDU ? cwFirst : cwSecond;
         }
 
         // Set up the forbidden players for each tower
@@ -903,7 +914,7 @@ sealed class Celestriad(BossModule module) : Components.GenericTowers(module)
 
         if (debuff == Elements.NO_ELEMENT)
         {
-            hints.Add(dmuConfig.P5Strat == DMUConfig.P5Strategy.LPDU
+            hints.Add(dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.LPDU
                 ? "No Debuff -> 1st CW of double element"
                 : "No Debuff -> 2nd CW (1st CCW) of double element", false);
         }
@@ -1186,7 +1197,7 @@ sealed class P5ForsakenBait(BossModule module) : Components.GenericAOEs(module, 
     {
         base.AddHints(slot, actor, hints);
 
-        if (dmuConfig.P5Strat != DMUConfig.P5Strategy.KefkaBin || NumCasts >= 4 && castingCount == 0)
+        if (dmuConfig.FinalPhaseStrat != DMUConfig.P5Strategy.KefkaBin || NumCasts >= 4 && castingCount == 0)
         {
             return;
         }
@@ -1207,7 +1218,7 @@ sealed class P5ForsakenBait(BossModule module) : Components.GenericAOEs(module, 
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
-        if (dmuConfig.P5Strat != DMUConfig.P5Strategy.KefkaBin || NumCasts >= 4 && castingCount == 0)
+        if (dmuConfig.FinalPhaseStrat != DMUConfig.P5Strategy.KefkaBin || NumCasts >= 4 && castingCount == 0)
         {
             return;
         }
