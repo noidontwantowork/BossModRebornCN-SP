@@ -2,6 +2,7 @@ using BossMod.Data;
 
 namespace BossMod.ClassShared;
 
+[ConfigKey("actions.shared")]
 [ConfigDisplay(Name = "跨职业技能", Parent = typeof(ActionTweaksConfig), Order = -5)]
 public sealed class SharedActionsConfig : ConfigNode
 {

@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Savage.P10SPandaemonium;
+﻿namespace BossMod.Endwalker.Savage.P10SPandaemonium;
 
 sealed class WickedStep(BossModule module) : Components.GenericKnockback(module)
 {

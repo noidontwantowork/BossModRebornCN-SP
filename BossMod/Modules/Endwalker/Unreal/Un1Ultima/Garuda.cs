@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Unreal.Un1Ultima;
+﻿namespace BossMod.Endwalker.Unreal.Un1Ultima;
 
 sealed class Garuda(BossModule module) : BossComponent(module)
 {

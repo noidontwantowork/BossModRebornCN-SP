@@ -1,4 +1,4 @@
-namespace BossMod.Stormblood.Alliance.A14Argath;
+﻿namespace BossMod.Stormblood.Alliance.A14Argath;
 
 class CripplingBlow(BossModule module) : Components.SingleTargetCast(module, (uint)AID.CripplingBlow);
 class Raidwides(BossModule module) : Components.RaidwideCasts(module, [(uint)AID.DarkUltima, (uint)AID.FireIV, (uint)AID.UnholySacrifice, (uint)AID.Coldblood2]);

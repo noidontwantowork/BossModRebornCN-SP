@@ -1,4 +1,4 @@
-namespace BossMod.RealmReborn.Trial.T04PortaDecumana.Phase2;
+﻿namespace BossMod.RealmReborn.Trial.T04PortaDecumana.Phase2;
 
 public enum OID : uint
 {

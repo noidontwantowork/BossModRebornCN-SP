@@ -2,6 +2,7 @@ using Dalamud.Interface;
 
 namespace BossMod;
 
+[ConfigKey("actions.tweaks")]
 [ConfigDisplay(Name = "技能调整", Order = 4)]
 public sealed class ActionTweaksConfig : ConfigNode
 {

@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.VariantCriterion.C02AMR.C022Gorai;
+﻿namespace BossMod.Endwalker.VariantCriterion.C02AMR.C022Gorai;
 
 abstract class MalformedReincarnation(BossModule module, uint aid) : Components.CastCounter(module, aid);
 sealed class NMalformedReincarnation(BossModule module) : MalformedReincarnation(module, (uint)AID.NMalformedReincarnationAOE);

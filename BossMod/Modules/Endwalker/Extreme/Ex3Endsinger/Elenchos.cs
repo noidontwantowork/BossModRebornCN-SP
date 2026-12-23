@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Extreme.Ex3Endsigner;
+﻿namespace BossMod.Endwalker.Extreme.Ex3Endsigner;
 
 sealed class Elenchos(BossModule module) : BossComponent(module)
 {

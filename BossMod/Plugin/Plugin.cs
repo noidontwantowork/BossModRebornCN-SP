@@ -1,4 +1,5 @@
 using BossMod.Autorotation;
+using Dalamud.Bindings.ImGui;
 using Dalamud.Common;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin;
@@ -109,7 +110,6 @@ public sealed class Plugin : IAsyncDalamudPlugin
         Dx11ArenaRenderer.SetWorldOverlayNode(_worldOverlayNode);
         _contentsFinderIndicator = new();
 
-        Service.Config.Modified.Subscribe(() => Task.Run(() => Service.Config.SaveToFile(_dalamud.ConfigFile)));
 
         ActionDefinitions.Instance.UnlockCheck = QuestUnlocked; // ensure action definitions are initialized and set unlock check functor (we don't really store the quest progress in clientstate, for now at least)
 
@@ -150,6 +150,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
 
         _dalamud.UiBuilder.DisableAutomaticUiHide = true;
         _dalamud.UiBuilder.Draw += _frame.Run;
+        _dalamud.UiBuilder.Draw += UpdateConfig;
+        _dalamud.ActivePluginsChanged += OnActivePluginsChanged;
         _dalamud.UiBuilder.OpenMainUi += () => OpenSettings("");
         _dalamud.UiBuilder.OpenConfigUi += () => OpenSettings("");
     }
@@ -159,6 +161,8 @@ public sealed class Plugin : IAsyncDalamudPlugin
         await Service.Framework.RunOnFrameworkThread(() =>
         {
             _dalamud.UiBuilder.Draw -= _frame.Run;
+            _dalamud.UiBuilder.Draw -= UpdateConfig;
+            _dalamud.ActivePluginsChanged -= OnActivePluginsChanged;
             _wndBossmod.Dispose();
             Service.Condition.ConditionChange -= OnConditionChanged;
             Dx11ArenaRenderer.SetWorldOverlayNode(null);
@@ -191,7 +195,23 @@ public sealed class Plugin : IAsyncDalamudPlugin
         _bossmod.Dispose();
         _rsr.Dispose();
         _ae.Dispose();
+        Service.Config.Flush();
         GarbageCollection();
+    }
+
+    private static void UpdateConfig() => Service.Config.Update(ImGui.IsAnyItemActive());
+
+    private static void OnActivePluginsChanged(IActivePluginsChangedEventArgs args)
+    {
+        if (args.Kind is not PluginListInvalidationKind.Unloaded)
+        {
+            return;
+        }
+
+        foreach (var name in args.AffectedInternalNames)
+        {
+            Service.Config.ClearTemporary(name);
+        }
     }
 
     private static void OpenSettings(string page)

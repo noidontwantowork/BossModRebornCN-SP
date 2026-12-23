@@ -19,7 +19,8 @@ sealed class Ex7DoomtrainStates : StateMachineBuilder
                 }
                 return false;
             };
-        DeathPhase(1u, Phase2);
+        DeathPhase(1u, Phase2)
+            .ActivateOnEnter<Launchpad>();
     }
 
     private void Phase1(uint id)
@@ -27,7 +28,7 @@ sealed class Ex7DoomtrainStates : StateMachineBuilder
         Car1(id, 8.2f);
         Car2(id + 0x10000u, 2.2f);
         Car3p1(id + 0x20000u, 5.8f);
-        Intermission(id + 0x30000u, 10f);
+        Intermission(id + 0x30000u, 101.5f);
     }
 
     private void Phase2(uint id)
@@ -41,8 +42,6 @@ sealed class Ex7DoomtrainStates : StateMachineBuilder
             .SetHint(StateMachine.StateHint.Raidwide);
         Car3p2(id + 0x10u, 5.1f);
         Car4(id + 0x10000u, 5.2f);
-        Car5(id + 0x20000u, 18.3f);
-        Car6(id + 0x30000u, 10.6f);
     }
 
     private void Car1(uint id, float delay)
@@ -124,31 +123,31 @@ sealed class Ex7DoomtrainStates : StateMachineBuilder
         Targetable(id, true, delay, "Boss targetable")
             .ActivateOnEnter<LightningBurst>()
             .SetHint(StateMachine.StateHint.DowntimeEnd);
-        ComponentCondition<LightningBurst>(id + 0x10u, 2.6f, static comp => comp.NumCasts != 0, "Tankbusters")
+        ComponentCondition<LightningBurst>(id + 0x10u, 9.6f, static comp => comp.NumCasts != 0, "Tankbusters")
             .DeactivateOnExit<LightningBurst>()
             .SetHint(StateMachine.StateHint.Tankbuster);
-        Cast(id + 0x20u, AID.RunawayTrainVisual1, 8.5f, 5f, "列车冲撞转场");
-        Targetable(id + 0x30u, false, 0.2f, "首领不可选中")
+        Cast(id + 0x20u, AID.RunawayTrainVisual1, 7.7f, 5f, "列车冲撞转场");
+        Targetable(id + 0x30u, false, 3.7f, "首领不可选中")
             .SetHint(StateMachine.StateHint.DowntimeStart);
     }
 
     private void Intermission(uint id, float delay)
     {
-        Timeout(id + 0x10u, 75f + delay, "球体狂暴")
+        Timeout(id + 0x10u, delay, "球体狂暴")
             .ActivateOnEnter<AetherocharAetherosote>()
             .ActivateOnEnter<AetherialRay>();
     }
 
     private void Car3p2(uint id, float delay)
     {
-        Timeout(id, delay, "首领重新出现")
+        Timeout(id, delay, "首领再现")
             .ActivateOnEnter<Shockwave>()
             .SetHint(StateMachine.StateHint.DowntimeEnd);
-        ComponentCondition<Shockwave>(id + 0x10u, 13.1f, static comp => comp.NumCasts != 0, "Raidwide")
+        ComponentCondition<Shockwave>(id + 0x10u, 14.2f, static comp => comp.NumCasts != 0, "Raidwide")
             .ActivateOnEnter<LightningBurst>()
             .DeactivateOnExit<Shockwave>()
             .SetHint(StateMachine.StateHint.Raidwide);
-        Tankbusters(id + 0x20u, 10f, false);
+        Tankbusters(id + 0x20u, 9.9f, false);
         TowersAndDerail(id + 0x30u, 8.6f, 2.9f, 3, 5.2f);
     }
 
@@ -166,19 +165,44 @@ sealed class Ex7DoomtrainStates : StateMachineBuilder
             .DeactivateOnExit<HailOfThunder>()
             .DeactivateOnExit<DesignatedConductor>();
         HeadlightBreath(id + 0x200u, 12.8f);
-        ThirdRail(id + 0x210u, 6.3f);
-        Tankbusters(id + 0x220u, 8.6f);
-        TowersAndDerail(id + 0x230u, 10.7f, 3.9f, 4, 6.2f);
+
+        Dictionary<AID, (uint seqID, Action<uint> buildState)> fork = new()
+        {
+            [AID.LightningBurstVisual] = ((id >> 24) + 1u, Car4End),
+            [AID.DerailmentSiegeVisual2] = ((id >> 24) + 2u, Car4EndShort)
+        };
+        CastStartFork(id + 0x210u, fork, 9.3f, "地面范围攻击或踩塔")
+            .ActivateOnEnter<LightningBurst>()
+            .ActivateOnEnter<ThirdRailBait>()
+            .ActivateOnEnter<ThirdRail>()
+            .ActivateOnEnter<DerailmentSiege>()
+            .DeactivateOnExit<ThirdRailBait>()
+            .DeactivateOnExit<ThirdRail>();
+    }
+
+    private void Car4End(uint id)
+    {
+        Tankbusters(id, 5.6f, false);
+        TowersAndDerail(id + 0x10u, 10.7f, 3.9f, 4, 6.2f, false);
+        Car5(id + 0x20000u, 18.3f);
+        Car6(id + 0x30000u, 5.2f);
+    }
+
+    private void Car4EndShort(uint id)
+    {
+        TowersAndDerail(id + 0x10u, 7.1f, 3.9f, 4, 6.2f, false, true);
+        Car5(id + 0x20000u, 18.3f);
+        Car6(id + 0x30000u, 5.2f);
     }
 
     private void Car5(uint id, float delay)
     {
-        ComponentCondition<Plummet>(id, delay, static comp => comp.NumFinishedSpreads >= 2, "分散 1")
+        ComponentCondition<Plummet>(id, delay, static comp => comp.NumWaves >= 1, "分散 1")
             .ActivateOnEnter<Plummet>();
         ThirdRail(id + 0x10u, 5f);
-        ComponentCondition<Plummet>(id + 0x20u, 10.1f, static comp => comp.NumFinishedSpreads >= 5, "分散 2");
+        ComponentCondition<Plummet>(id + 0x20u, 10.1f, static comp => comp.NumWaves >= 2, "分散 2");
         Tankbusters(id + 0x30u, 6.6f);
-        ComponentCondition<Plummet>(id + 0x40u, 9.6f, static comp => comp.NumFinishedSpreads >= 10, "分散 3")
+        ComponentCondition<Plummet>(id + 0x40u, 9.6f, static comp => comp.NumWaves >= 3, "分散 3")
             .DeactivateOnExit<Plummet>();
         ThirdRail(id + 0x50u, 5f);
         TowersAndDerail(id + 0x60u, 12.3f, 4.9f, 5, 5.6f);
@@ -186,10 +210,13 @@ sealed class Ex7DoomtrainStates : StateMachineBuilder
 
     private void Car6(uint id, float delay)
     {
-        CastMulti(id, [AID.DeadMansOverdraughtSpread, AID.DeadMansOverdraughtStack], delay, 4f, "判定分散或分摊 1")
+        ComponentCondition<ZoomCounter>(id, delay, static comp => comp.NumCasts != 0)
+            .ActivateOnEnter<ZoomCounter>()
             .ActivateOnEnter<DeadMansOverdraught>()
             .ExecOnEnter<DeadMansOverdraught>(static comp => comp.AutoActivate = true)
-            .ActivateOnEnter<PlasmaBeam>();
+            .ActivateOnEnter<PlasmaBeam>()
+            .DeactivateOnExit<ZoomCounter>();
+        CastMulti(id + 0x2u, [AID.DeadMansOverdraughtSpread, AID.DeadMansOverdraughtStack], 5.1f, 4f, "判定分散或分摊 1");
         Cast(id + 0x10u, AID.TurretCrossing, 2.1f, 3f)
             .ActivateOnEnter<ElectrayShort>()
             .ActivateOnEnter<ElectrayMedium>()
@@ -201,7 +228,7 @@ sealed class Ex7DoomtrainStates : StateMachineBuilder
         HeadlightBreath(id + 0x21u, 4f, false);
         Lasers(id + 0x30u, 9.5f, "激光 2，货箱消失")
             .ActivateOnEnter<Plummet>();
-        ComponentCondition<Plummet>(id + 0x40u, 3.8f, static comp => comp.NumFinishedSpreads != 0, "Spreads")
+        ComponentCondition<Plummet>(id + 0x40u, 3.8f, static comp => comp.NumWaves != 0, "Spreads")
             .DeactivateOnExit<Plummet>();
         ThirdRail(id + 0x50u, 5f);
         Lasers(id + 0x60u, 8.3f, "激光 3")
@@ -245,15 +272,14 @@ sealed class Ex7DoomtrainStates : StateMachineBuilder
             .SetHint(StateMachine.StateHint.Tankbuster);
     }
 
-    private void TowersAndDerail(uint id, float delay, float towerDuration, int lastHit, float derailDelay)
+    private void TowersAndDerail(uint id, float delay, float towerDuration, int lastHit, float derailDelay, bool activate = true, bool skippedTankbusters = false)
     {
         ComponentCondition<DerailmentSiege>(id, delay, static comp => comp.NumCasts != 0, "踩塔结算 1")
-            .ActivateOnEnter<Launchpad>()
             .ActivateOnEnter<Derail>()
-            .ActivateOnEnter<DerailmentSiege>();
+            .ActivateOnEnter<DerailmentSiege>(activate)
+            .DeactivateOnEnter<LightningBurst>(skippedTankbusters);
         ComponentCondition<DerailmentSiege>(id + 1u, towerDuration, comp => comp.NumCasts >= lastHit, $"踩塔结算 {lastHit}");
         ComponentCondition<Derail>(id + 2u, derailDelay, static comp => comp.NumCasts != 0, "脱轨并前往下一节车厢")
-            .DeactivateOnExit<Launchpad>()
             .DeactivateOnExit<DerailmentSiege>()
             .DeactivateOnExit<Derail>()
             .ExecOnExit<ArenaChanges>(static comp => comp.NextCar());

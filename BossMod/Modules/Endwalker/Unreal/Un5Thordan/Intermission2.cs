@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Unreal.Un5Thordan;
+﻿namespace BossMod.Endwalker.Unreal.Un5Thordan;
 
 sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
 {

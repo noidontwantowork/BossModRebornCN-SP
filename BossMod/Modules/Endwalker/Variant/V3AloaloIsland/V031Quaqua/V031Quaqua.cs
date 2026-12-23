@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.VariantCriterion.V03Aloalo.V031Quaqua;
+﻿namespace BossMod.Endwalker.VariantCriterion.V03Aloalo.V031Quaqua;
 
 public enum OID : uint
 {

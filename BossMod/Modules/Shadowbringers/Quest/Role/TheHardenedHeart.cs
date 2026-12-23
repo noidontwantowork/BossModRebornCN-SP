@@ -1,4 +1,4 @@
-namespace BossMod.Shadowbringers.Quest.Role.TheHardenedHeart;
+﻿namespace BossMod.Shadowbringers.Quest.Role.TheHardenedHeart;
 
 public enum OID : uint
 {

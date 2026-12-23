@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Extreme.Ex6Golbez;
+﻿namespace BossMod.Endwalker.Extreme.Ex6Golbez;
 
 sealed class GaleSphere(BossModule module) : Components.GenericAOEs(module)
 {

@@ -1,4 +1,4 @@
-namespace BossMod.Stormblood.Alliance.A23Construct7;
+﻿namespace BossMod.Stormblood.Alliance.A23Construct7;
 
 class Destroy1(BossModule module) : Components.SingleTargetCast(module, (uint)AID.Destroy1);
 class Destroy2(BossModule module) : Components.SingleTargetCast(module, (uint)AID.Destroy2);

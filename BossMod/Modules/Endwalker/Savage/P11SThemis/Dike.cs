@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Savage.P11SThemis;
+﻿namespace BossMod.Endwalker.Savage.P11SThemis;
 
 sealed class Dike(BossModule module) : Components.CastCounter(module, (uint)AID.DikeSecond)
 {

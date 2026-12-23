@@ -2,6 +2,7 @@ using Dalamud.Interface;
 
 namespace BossMod;
 
+[ConfigKey("zonemodules")]
 [ConfigDisplay(Name = "完整任务自动化", Order = 6)]
 public sealed class ZoneModuleConfig : ConfigNode
 {

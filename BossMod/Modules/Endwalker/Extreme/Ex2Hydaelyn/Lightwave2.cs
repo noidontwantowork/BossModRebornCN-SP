@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Extreme.Ex2Hydaelyn;
+﻿namespace BossMod.Endwalker.Extreme.Ex2Hydaelyn;
 
 // component for second lightwave (3 waves, 5 crystals) + hero's glory mechanics
 sealed class Lightwave2(BossModule module) : LightwaveCommon(module)

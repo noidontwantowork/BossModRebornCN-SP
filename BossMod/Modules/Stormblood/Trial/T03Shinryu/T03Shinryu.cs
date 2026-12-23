@@ -1,4 +1,4 @@
-namespace BossMod.Stormblood.Trial.T03Shinryu;
+﻿namespace BossMod.Stormblood.Trial.T03Shinryu;
 
 public enum OID : uint
 {

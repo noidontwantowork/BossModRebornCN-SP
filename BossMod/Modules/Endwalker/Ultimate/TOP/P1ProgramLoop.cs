@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Ultimate.TOP;
+﻿namespace BossMod.Endwalker.Ultimate.TOP;
 
 sealed class P1ProgramLoop(BossModule module) : P1CommonAssignments(module)
 {

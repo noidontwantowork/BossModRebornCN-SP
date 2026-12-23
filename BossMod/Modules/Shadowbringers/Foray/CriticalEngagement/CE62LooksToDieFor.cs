@@ -50,7 +50,7 @@ sealed class ElectricFence(BossModule module) : Components.GenericAOEs(module)
     public override void AddHints(int slot, Actor actor, TextHints hints) { }
 }
 
-sealed class Thundercall(BossModule module) : Components.RaidwideCast(module, (uint)AID.Thundercall, "Raidwide + summon lighting orbs");
+sealed class Thundercall(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.Thundercall, (uint)AID.ThundercallAOE, 1.2d, "Raidwide + summon lighting orbs");
 
 sealed class LightningBoltDistantClap(BossModule module) : Components.GenericAOEs(module)
 {
@@ -140,7 +140,7 @@ sealed class CloudToGround(BossModule module) : Components.Exaflare(module, 5f)
     }
 }
 
-sealed class Flame(BossModule module) : Components.RaidwideCast(module, (uint)AID.Flame, "Raidwide + summon flame orbs");
+sealed class Flame(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.Flame, (uint)AID.FlameAOE, 1.2d, "Raidwide + summon flame orbs");
 
 sealed class Burn(BossModule module) : Components.GenericAOEs(module)
 {
@@ -190,7 +190,7 @@ sealed class Burn(BossModule module) : Components.GenericAOEs(module)
 
 sealed class Lash(BossModule module) : Components.SimpleAOEGroups(module, [(uint)AID.Forelash, (uint)AID.Backlash], new AOEShapeCone(40f, 90f.Degrees()));
 sealed class Charybdis(BossModule module) : Components.CastHint(module, (uint)AID.Charybdis, "Set hp to 1");
-sealed class Roar(BossModule module) : Components.RaidwideCast(module, (uint)AID.Roar);
+sealed class Roar(BossModule module) : Components.RaidwideCastDelay(module, (uint)AID.Roar, (uint)AID.RoarAOE, 1.2d);
 sealed class Levinbolt(BossModule module) : Components.SpreadFromCastTargets(module, (uint)AID.LevinboltAOE, 6f);
 sealed class SerpentsEdge(BossModule module) : Components.SingleTargetCast(module, (uint)AID.SerpentsEdge);
 

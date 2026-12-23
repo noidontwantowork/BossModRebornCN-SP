@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.VariantCriterion.C02AMR.C022Gorai;
+﻿namespace BossMod.Endwalker.VariantCriterion.C02AMR.C022Gorai;
 
 abstract class FightingSpirits(BossModule module, uint aid) : Components.SimpleKnockbacks(module, aid, 16f);
 sealed class NFightingSpirits(BossModule module) : FightingSpirits(module, (uint)AID.NFightingSpiritsAOE);

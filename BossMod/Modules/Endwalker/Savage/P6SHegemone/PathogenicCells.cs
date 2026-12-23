@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Savage.P6SHegemone;
+﻿namespace BossMod.Endwalker.Savage.P6SHegemone;
 
 // TODO: improve...
 sealed class PathogenicCells(BossModule module) : Components.CastCounter(module, (uint)AID.PathogenicCellsAOE)

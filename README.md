@@ -1,8 +1,8 @@
 # BossModReborn 合并版（国服本地化 + 斗兽奇弈 + 博兹雅）
 
-上游项目：[FFXIV-CombatReborn/BossmodReborn](https://github.com/FFXIV-CombatReborn/BossmodReborn) —— 本版本在其 **7.5.8.21** 源码基线之上构建，再合并国服本地化、斗兽奇弈支持与博兹雅增强。上游的一切功劳归 The Combat Reborn Team 及其贡献者。
+上游项目：[FFXIV-CombatReborn/BossmodReborn](https://github.com/FFXIV-CombatReborn/BossmodReborn) —— 本版本在其 **7.5.8.35** 源码基线之上构建，再合并国服本地化、斗兽奇弈支持与博兹雅增强。上游的一切功劳归 The Combat Reborn Team 及其贡献者。
 
-以 **7.5.8.19 国服本地化版**（[NiGuangOwO/DalamudPlugins](https://github.com/NiGuangOwO/DalamudPlugins/tree/main/plugins/BossModReborn)）为本地化与独有功能基线，合入 **7.5.6.17 斗兽版**独有的「斗兽奇弈（Crucible of the Unbroken / Beastmaster）」副本支持，以及 **7.5.6.21 博兹雅版**（[duyaxxx/BossmodRebornCN](https://github.com/duyaxxx/BossmodRebornCN)，分支 `codex/bzy-ce-fate-updates`）对南方博兹雅战线 / 扎杜诺尔高原的机制绘制与 AI 避让增强，产出一个可直接被卫月（Dalamud）加载的插件。
+以 **7.5.8.35 国服本地化版**（[NiGuangOwO/DalamudPlugins](https://github.com/NiGuangOwO/DalamudPlugins/tree/main/plugins/BossModReborn)）为本地化与独有功能基线，合入 **7.5.6.17 斗兽版**独有的「斗兽奇弈（Crucible of the Unbroken / Beastmaster）」副本支持，以及 **7.5.6.21 博兹雅版**（[duyaxxx/BossmodRebornCN](https://github.com/duyaxxx/BossmodRebornCN)，分支 `codex/bzy-ce-fate-updates`）对南方博兹雅战线 / 扎杜诺尔高原的机制绘制与 AI 避让增强，产出一个可直接被卫月（Dalamud）加载的插件。
 
 完整汉化方案见 [`汉化方案.md`](汉化方案.md)。
 
@@ -10,10 +10,10 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `BossModReborn.dll` | 主插件（约 108 MB，内嵌字体、着色器、寻路障碍图与 `BossMod.Localization.*.json` 本地化资源） |
-| `BossModReborn.json` | 插件清单（`InternalName` = `BossModReborn`，`AssemblyVersion` = `7.5.8.21`） |
+| `BossModReborn.dll` | 主插件（约 109 MB，内嵌字体、着色器、寻路障碍图与 `BossMod.Localization.*.json` 本地化资源） |
+| `BossModReborn.json` | 插件清单（`InternalName` = `BossModReborn`，`AssemblyVersion` = `7.5.8.35`） |
 | `BossModReborn.pdb` | 调试符号（可选，便于异常栈定位） |
-| `RebornMaterial.dll` | UI 材质依赖（RebornMaterial 7.5.8.22，与上游 7.5.8.21 一致） |
+| `RebornMaterial.dll` | UI 材质依赖（RebornMaterial 7.5.8.28，与上游 7.5.8.35 一致） |
 | `RebornPresets.json` | 附加预设（上游 7.5.8.19 起移除 `DefaultRotationPresets.json`） |
 
 安装：卫月 → 设置 → 插件 → 第三方插件，填入仓库链接 `https://raw.githubusercontent.com/noidontwantowork/DalamudPlugins/main/pluginmaster.json` ，即可在插件列表看到「BossMod Reborn」。
@@ -260,9 +260,19 @@ public RelSimplifiedComplexPolygon ClipCone(WDir centerOffset, float innerRadius
 - 版本号同步为 **7.5.8.21**（csproj `Version`/`AssemblyVersion`、`manifest.json`、DalamudPlugins 仓库 `pluginmaster.json` 中的 BossModReborn 条目）；BossModRebornCN-SP 仓库不再保留 `pluginmaster.json`。
 - Release 构建 0 警告 0 错误。完整汉化流程见 [`汉化方案.md`](汉化方案.md)。
 
+### 12. 升级到上游 7.5.8.35（国服 7.5.8.35 本地化）
+
+以上游 `FFXIV-CombatReborn/BossmodReborn` 标签 `7.5.8.35` 与国服本地化版 7.5.8.35 为新基线（7.5.8.21 → 7.5.8.35），三方合并（基线 7.5.8.21、新上游 7.5.8.35、本合并树）：
+
+- 上游本轮改动 197 个文件 / 31 个提交：配置系统重构（新增 `[ConfigKey("...")]` 属性与 `/bmr cfg` 命令及 `Config/ConfigCommand.cs`、`ConfigNodeState.cs`、`ConfigRoot.cs`、`ConfigFiles.cs`）、`Ch01CloudOfDarknessWTFDIG` 策略、`Ex7Doomtrain` / `T07Doomtrain` / `Q1FinalVerse` / `Ex7Leviathan` / `M10NDaringDevils` 机制更新、`RebornMaterial` 升级至 7.5.8.28。
+- 冲突解决原则：配置类冲突保留上游新增的 `[ConfigKey("...")]`、`[AllowTransparency]` 与新增属性，同时保留本合并版已汉化的 `ConfigDisplay` / `PropertyDisplay` 文本；`Ex7DoomtrainStates` / `T07DoomtrainStates` / `Q1FinalVerseStates` / `ConfigRoot` 取上游新逻辑后再按国服 7.5.8.35 译文补汉化；`SimpleBossModule` 保留本合并版危命任务动态场地覆盖；`CE62LooksToDieFor` 保留 `ElectricFence` 组件并合入上游新的 `Thundercall`；`Plugin.cs` 同时保留 `_ae.Dispose()` 与 `Service.Config.Flush()`；自建 `C032LalaConfig` 补 `[ConfigKey("encounter.c032lala")]`。
+- 本地化来源：优先国服 7.5.8.35 DLL 内嵌 `zh-Hans.json`（`_work\cn-75835\zh-Hans.embedded.json`）；新增的硬编码界面/提示/机制文案按国服 7.5.8.35 反编译源码中的中文或历史译法补齐（配置命令提示、Ex7/T07/Q1 状态、WTFDIG 备注与位置提示、Ex7Leviathan、M10NDaringDevils 等）。`Loc.T/F/N` 与 `[ConfigDisplay]` / `[PropertyDisplay]` 等文本走 `Localization/zh-Hans.json`。
+- 本轮 `en.json` 与 `zh-Hans.json` 均为 1626 个 key，键集完全一致、missing 0 / extra 0，占位符校验 0 处不符；用户指定的 `Colors`（颜色）、`Replays`（回放）、`Global`（通用）、`Uncategorized`（未分类）以及整个 Replays 界面的汉化保持有效。
+- 版本号同步为 **7.5.8.35**（csproj `Version` / `AssemblyVersion`、`manifest.json`）；Release 构建 0 警告 0 错误（`_work\build-75835-3.log`）。
+
 ## 版本号说明
 
-插件版本为 **7.5.8.21**（跟随上游源码基线；本地化对齐国服 7.5.8.19），`BossModReborn.json` 的 `AssemblyVersion` 与 DLL 的 `AssemblyVersion` / `FileVersion` / `ProductVersion` 全部为 `7.5.8.21`。
+插件版本为 **7.5.8.35**（跟随上游源码基线；本地化对齐国服 7.5.8.35），`BossModReborn.json` 的 `AssemblyVersion` 与 DLL 的 `AssemblyVersion` / `FileVersion` 为 `7.5.8.35`，`ProductVersion` 为 `7.5.8.35+12c1739e`（上游提交哈希）。
 
 卫月的 `PluginManifest.AssemblyVersion` 是 `System.Version` 类型，最多 4 段，因此不能使用 `7.5.8.1.1` 这类五段版本号（清单反序列化阶段会抛异常导致插件无法加载；MSBuild 的 `<Version>` 同样只接受 4 段，写成 5 段会让 NuGet 还原静默失败）。
 
@@ -297,7 +307,7 @@ public RelSimplifiedComplexPolygon ClipCone(WDir centerOffset, float innerRadius
 ## 已知行为
 
 - 从 7.5.8.15 起斗兽奇弈由上游原生实现（`Modules/Dawntrail/Foray/Crucible/`）独占，不再有早期移植的棋盘子模块共存，**编译期 0 条 `BMSG005`**。
-- `RebornMaterial.dll` 与上游 7.5.8.21 的 `csproj` 引用一致（RebornMaterial 7.5.8.22）。
+- `RebornMaterial.dll` 与上游 7.5.8.35 的 `csproj` 引用一致（RebornMaterial 7.5.8.28）。
 
 ## 复现构建
 
@@ -309,4 +319,4 @@ dotnet build "BossModReborn\BossMod\BossModReborn.csproj" -c Release -p:Platform
 
 - SDK：.NET 10（`net10.0-windows10.0.26100.0`），Dalamud API Level 15。
 - `DalamudLibPath` 必须指向国服运行时目录 `%APPDATA%\XIVLauncherCN\addon\Hooks\dev\`。
-- 输出目录 `BossModReborn\BossMod\bin\x64\Release\`，即上表 6 个文件。
+- 输出目录 `BossModReborn\BossMod\bin\x64\Release\`，即上表 5 个文件。

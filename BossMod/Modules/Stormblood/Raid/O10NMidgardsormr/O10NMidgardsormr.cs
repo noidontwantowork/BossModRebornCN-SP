@@ -1,4 +1,4 @@
-namespace BossMod.Stormblood.Raid.O10NMidgardsormr;
+﻿namespace BossMod.Stormblood.Raid.O10NMidgardsormr;
 
 public enum OID : uint
 {

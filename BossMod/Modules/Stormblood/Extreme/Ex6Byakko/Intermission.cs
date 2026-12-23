@@ -1,4 +1,4 @@
-namespace BossMod.Stormblood.Extreme.Ex6Byakko;
+﻿namespace BossMod.Stormblood.Extreme.Ex6Byakko;
 
 sealed class VoiceOfThunder(BossModule module) : BossComponent(module)
 {

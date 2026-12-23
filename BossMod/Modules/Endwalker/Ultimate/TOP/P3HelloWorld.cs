@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Ultimate.TOP;
+﻿namespace BossMod.Endwalker.Ultimate.TOP;
 
 sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
 {

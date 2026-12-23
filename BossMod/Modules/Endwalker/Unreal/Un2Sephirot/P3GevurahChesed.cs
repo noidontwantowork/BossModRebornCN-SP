@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Unreal.Un2Sephirot;
+﻿namespace BossMod.Endwalker.Unreal.Un2Sephirot;
 
 sealed class P3GevurahChesed(BossModule module) : Components.CastCounter(module, (uint)AID.LifeForce) // doesn't matter which spell to track
 {

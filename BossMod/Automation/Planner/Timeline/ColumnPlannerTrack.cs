@@ -1,4 +1,4 @@
-using BossMod.Autorotation;
+﻿using BossMod.Autorotation;
 using Dalamud.Bindings.ImGui;
 
 namespace BossMod;

@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Ultimate.TOP;
+﻿namespace BossMod.Endwalker.Ultimate.TOP;
 
 // note: this is all very tied to LPDU strat
 sealed class P5Sigma(BossModule module) : BossComponent(module)

@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Savage.P6SHegemone;
+﻿namespace BossMod.Endwalker.Savage.P6SHegemone;
 
 sealed class PteraIxou(BossModule module) : Components.CastCounter(module, (uint)AID.PteraIxouAOESnake) // doesn't matter which spell to track
 {

@@ -3,10 +3,14 @@ using Dalamud.Interface.Utility.Raii;
 
 namespace BossMod.Stormblood.Ultimate.UCOB;
 
+[ConfigKey("encounter.ucob")]
 [ConfigDisplay(Order = 0x200, Parent = typeof(StormbloodConfig))]
 public sealed class UCOBConfig() : ConfigNode()
 {
-    [PropertyDisplay("P1 火球 1：为坦克与治疗添加分摊规避提示")]
+    [PropertyDisplay("使用 NAUR 攻略（naurffxiv.com/ultimate/ucob）", tooltip: "需先分配小队职能。启用后覆盖下方相关设置。双坦和一名治疗不参与第一次火球分摊以积攒极限槽。进军按 THMR 站位，左组 MT/H1/M1/R1，右组 OT/H2/M2/R2。天地从奈尔脚下开始顺时针分配 R1～R4 塔，逆时针分配 L1～L4 塔。天地俯冲、连击的三重奏和群龙的八重奏沿用进军站位。小怪阶段由物理远程在西侧拘束装置内处理魔力爆散，法系补位。")]
+    public bool UseNAUR;
+
+    [PropertyDisplay("P1 火球 1：为双坦和一名治疗提示不要参与分摊", separator: true)]
     public bool P1Fireball1LBHints = true;
 
     [PropertyDisplay("P3 进军/天地三重奏：安全点分配（假设巴哈姆特为相对北/上，L 组向左；L1/R1 最靠近首领）")]
@@ -23,6 +27,16 @@ public sealed class UCOBConfig() : ConfigNode()
     [SectionStart("仅 AI 可用设置")]
     [PropertyDisplay("P1：被分配踩垂直下落的玩家（用于极限技）", renderer: typeof(RolesRenderer))]
     public BitMask P1PlummetTargets = new();
+
+    public bool Fireball1LBHints => UseNAUR || P1Fireball1LBHints;
+    public GroupAssignmentUnique QuickmarchTrioAssignments => UseNAUR ? UCOBNaur.Quickmarch : P3QuickmarchTrioAssignments;
+    public GroupAssignmentUnique HeavensfallTrioTowers => UseNAUR ? UCOBNaur.HeavensfallTowers : P3HeavensfallTrioTowers;
+
+    public override bool IsFieldEnabled(string fieldName) => !UseNAUR || fieldName switch
+    {
+        nameof(P1Fireball1LBHints) or nameof(P3QuickmarchTrioAssignments) or nameof(P3HeavensfallTrioTowers) => false,
+        _ => true
+    };
 }
 
 public sealed class RolesRenderer : PropertyRenderer

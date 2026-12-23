@@ -1,5 +1,6 @@
-namespace BossMod;
+﻿namespace BossMod;
 
+[ConfigKey("actions.whm")]
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class WHMConfig : ConfigNode
 {

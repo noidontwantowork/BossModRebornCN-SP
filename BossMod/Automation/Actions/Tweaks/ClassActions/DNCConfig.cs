@@ -1,5 +1,6 @@
-namespace BossMod;
+﻿namespace BossMod;
 
+[ConfigKey("actions.dnc")]
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class DNCConfig : ConfigNode
 {

@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Savage.P12S1Athena;
+﻿namespace BossMod.Endwalker.Savage.P12S1Athena;
 
 sealed class EngravementOfSoulsTethers(BossModule module) : Components.GenericBaitAway(module)
 {

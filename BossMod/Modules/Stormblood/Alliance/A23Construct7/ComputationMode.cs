@@ -1,4 +1,4 @@
-namespace BossMod.Stormblood.Alliance.A23Construct7;
+﻿namespace BossMod.Stormblood.Alliance.A23Construct7;
 
 sealed class ComputationMode(BossModule module) : Components.GenericAOEs(module)
 {

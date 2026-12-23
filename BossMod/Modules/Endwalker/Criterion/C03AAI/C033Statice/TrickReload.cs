@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.VariantCriterion.C03AAI.C033Statice;
+﻿namespace BossMod.Endwalker.VariantCriterion.C03AAI.C033Statice;
 
 sealed class TrickReload(BossModule module) : BossComponent(module)
 {

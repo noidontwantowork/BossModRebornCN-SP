@@ -1,4 +1,4 @@
-namespace BossMod.Dawntrail.Savage.M03SBruteBomber;
+﻿namespace BossMod.Dawntrail.Savage.M03SBruteBomber;
 
 sealed class InfernalSpin(BossModule module) : Components.GenericRotatingAOE(module)
 {

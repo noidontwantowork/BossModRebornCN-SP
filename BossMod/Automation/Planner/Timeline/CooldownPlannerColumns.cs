@@ -1,4 +1,4 @@
-using BossMod.Autorotation;
+﻿using BossMod.Autorotation;
 using BossMod.Replays.Visualization;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility;

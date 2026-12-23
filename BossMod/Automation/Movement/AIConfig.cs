@@ -29,6 +29,7 @@ readonly record struct TargetDistanceRange(float Minimum, float Maximum)
 
 readonly record struct RoleDistanceThresholds(TargetDistanceRange Tank, TargetDistanceRange Healer, TargetDistanceRange Melee, TargetDistanceRange Ranged);
 
+[ConfigKey("ai")]
 [ConfigDisplay(Name = "Automovement", Order = 7)]
 sealed class AIConfig : ConfigNode
 {
@@ -49,6 +50,10 @@ sealed class AIConfig : ConfigNode
     [PropertyDisplay("移动模式", tooltip: "完整：躲避机制、跟随所选队友或你的目标，并前往身位。\n仅身位：只在你已处于近战范围内时，让你绕目标移动至侧身或背后。它从不躲避机制、不跟随任何人、也不会把你带到目标身边，而且当你站在禁区里时不会干预你。")]
     [PropertyRadio]
     public AIMovementMode MovementMode = AIMovementMode.Full;
+
+    public AIMovementMode? MovementModeOverride { get; set; }
+
+    public AIMovementMode EffectiveMovementMode => MovementModeOverride ?? MovementMode;
 
     [PropertyDisplay("Pause movement", tooltip: "Stops all automovement. Targeting and the preset keep working. Other plugins can turn this on for a while.")]
     public bool ForbidMovement = false;

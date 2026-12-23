@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Savage.P8S2;
+﻿namespace BossMod.Endwalker.Savage.P8S2;
 
 sealed class EndOfDaysTethered(BossModule module) : BossComponent(module)
 {

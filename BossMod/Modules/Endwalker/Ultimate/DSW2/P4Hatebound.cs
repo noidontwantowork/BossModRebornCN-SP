@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Ultimate.DSW2;
+﻿namespace BossMod.Endwalker.Ultimate.DSW2;
 
 // TODO: hints?..
 sealed class P4Hatebound(BossModule module) : BossComponent(module)

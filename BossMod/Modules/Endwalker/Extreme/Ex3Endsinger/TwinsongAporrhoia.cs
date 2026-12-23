@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Extreme.Ex3Endsigner;
+﻿namespace BossMod.Endwalker.Extreme.Ex3Endsigner;
 
 sealed class TwinsongAporrhoia(BossModule module) : BossComponent(module)
 {

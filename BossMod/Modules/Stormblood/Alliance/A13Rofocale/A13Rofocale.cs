@@ -1,4 +1,4 @@
-namespace BossMod.Stormblood.Alliance.A13Rofocale;
+﻿namespace BossMod.Stormblood.Alliance.A13Rofocale;
 
 class CrushHelm(BossModule module) : Components.SingleTargetCast(module, (uint)AID.CrushHelm1);
 class Chariot(BossModule module) : Components.BaitAwayChargeCast(module, (uint)AID.Chariot, 5f);

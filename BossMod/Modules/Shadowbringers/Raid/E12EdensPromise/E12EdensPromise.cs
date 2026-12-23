@@ -1,4 +1,4 @@
-namespace BossMod.Shadowbringers.Raid.E12EdensPromise;
+﻿namespace BossMod.Shadowbringers.Raid.E12EdensPromise;
 
 public enum OID : uint
 {

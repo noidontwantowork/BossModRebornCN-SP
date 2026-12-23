@@ -1,4 +1,4 @@
-namespace BossMod.Dawntrail.Savage.M02SHoneyBLovely;
+﻿namespace BossMod.Dawntrail.Savage.M02SHoneyBLovely;
 
 sealed class RottenHeart(BossModule module) : Components.CastCounter(module, (uint)AID.RottenHeartAOE);
 

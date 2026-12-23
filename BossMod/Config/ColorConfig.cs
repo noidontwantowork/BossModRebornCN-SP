@@ -2,6 +2,8 @@ using Dalamud.Interface;
 
 namespace BossMod;
 
+[ConfigKey("colors")]
+[AllowTransparency]
 [ConfigDisplay(Name = "配色方案", Order = -1)]
 public sealed class ColorConfig : ConfigNode
 {

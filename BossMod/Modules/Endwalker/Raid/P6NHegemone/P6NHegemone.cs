@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Raid.P6NHegemone;
+﻿namespace BossMod.Endwalker.Raid.P6NHegemone;
 
 public enum OID : uint
 {

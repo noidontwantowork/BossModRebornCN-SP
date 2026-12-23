@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Unreal.Un5Thordan;
+﻿namespace BossMod.Endwalker.Unreal.Un5Thordan;
 
 sealed class HiemalStormSpread(BossModule module) : Components.UniformStackSpread(module, 0, 6)
 {

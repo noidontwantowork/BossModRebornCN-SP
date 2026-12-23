@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Savage.P12S2PallasAthena;
+﻿namespace BossMod.Endwalker.Savage.P12S2PallasAthena;
 
 sealed class Gaiaochos(BossModule module) : Components.SimpleAOEs(module, (uint)AID.GaiaochosTransition, new AOEShapeDonut(7f, 30f));
 

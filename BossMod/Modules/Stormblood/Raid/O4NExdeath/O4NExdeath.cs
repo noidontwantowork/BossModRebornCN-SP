@@ -1,4 +1,4 @@
-namespace BossMod.Stormblood.Raid.O4NExdeath;
+﻿namespace BossMod.Stormblood.Raid.O4NExdeath;
 
 public enum OID : uint
 {

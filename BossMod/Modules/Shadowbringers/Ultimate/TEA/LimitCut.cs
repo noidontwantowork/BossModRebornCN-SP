@@ -1,4 +1,4 @@
-namespace BossMod.Shadowbringers.Ultimate.TEA;
+﻿namespace BossMod.Shadowbringers.Ultimate.TEA;
 
 abstract class LimitCut(BossModule module, double alphaDelay) : Components.GenericBaitAway(module)
 {

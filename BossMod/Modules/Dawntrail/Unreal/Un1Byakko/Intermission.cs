@@ -1,4 +1,4 @@
-namespace BossMod.Dawntrail.Unreal.Un1Byakko;
+﻿namespace BossMod.Dawntrail.Unreal.Un1Byakko;
 
 sealed class VoiceOfThunder(BossModule module) : BossComponent(module)
 {

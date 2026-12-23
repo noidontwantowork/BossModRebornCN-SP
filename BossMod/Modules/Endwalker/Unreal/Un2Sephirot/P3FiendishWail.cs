@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Unreal.Un2Sephirot;
+﻿namespace BossMod.Endwalker.Unreal.Un2Sephirot;
 
 sealed class P3FiendishWail(BossModule module) : Components.CastCounter(module, (uint)AID.FiendishWailAOE)
 {

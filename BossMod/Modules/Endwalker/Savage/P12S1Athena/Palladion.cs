@@ -1,4 +1,4 @@
-namespace BossMod.Endwalker.Savage.P12S1Athena;
+﻿namespace BossMod.Endwalker.Savage.P12S1Athena;
 
 // general mechanic tracking
 sealed class Palladion(BossModule module) : BossComponent(module)
